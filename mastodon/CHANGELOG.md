@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 4.7.6-ls227 (2026-11-30)
+
+Upstream image rebuild (`v4.7.6-ls226` → `v4.7.6-ls227`) — packaging / base-image refresh, no application changes (Mastodon **4.7.6**).
+
+
 ## 4.7.6-ls226 (2026-11-27)
 
 Upstream image rebuild (`v4.7.6-ls225` → `v4.7.6-ls226`) — packaging / base-image refresh, no application changes (Mastodon **4.7.6**).
