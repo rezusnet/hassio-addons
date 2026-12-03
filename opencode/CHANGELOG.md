@@ -1,6 +1,33 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 2.4.4 (2026-12-03)
+
+Updated to upstream OpenCode **2.4.4**:
+
+### Highlights
+
+- **Custom Model Responses in HTTP Hooks**: Plugins using the `session.http.request` hook can now set `event.response` to answer model HTTP requests directly, making custom gateways, mocks, and request interception straightforward. ([#67635](https://github.com/anomalyco/opencode/pull/67635))
+- **Pop-Out Settings and Swatch Theme Picker**: Pop Settings into its own window with live cross-window sync, and browse themes in a searchable popover with 5-color swatches and live preview. ([#67759](https://github.com/anomalyco/opencode/pull/67759), [#67752](https://github.com/anomalyco/opencode/pull/67752))
+- **Jump to Sessions by ID and Deep Links**: Paste a session ID into the Command Palette in Desktop or TUI to jump straight to any session across servers, or open sessions directly via `opencode://session/<id>` deep links. ([#67779](https://github.com/anomalyco/opencode/pull/67779), [#64180](https://github.com/anomalyco/opencode/pull/64180))
+### Core
+
+#### Improvements
+
+- Enabled each model's recommended API from `models.dev` by default and removed the `recommended_api` flag. ([#67250](https://github.com/anomalyco/opencode/pull/67250))
+- Added `experimental.tool.auto` and `experimental.permission.save` managed policy actions, with required prompts for unparseable shell commands when shell deny policies are active. ([#67687](https://github.com/anomalyco/opencode/pull/67687), [#67867](https://github.com/anomalyco/opencode/pull/67867))
+- Kept both the start and end of long shell output when truncating, renamed the shell result field `outputPath` to `fullOutputPath`, and stopped deleting saved shell output when old commands are evicted. ([#67159](https://github.com/anomalyco/opencode/pull/67159), [#67421](https://github.com/anomalyco/opencode/pull/67421), [#67666](https://github.com/anomalyco/opencode/pull/67666))
+- Filtered OpenRouter models using account preferences and loaded Sign in with ChatGPT models and speeds from the account's model list. ([#67375](https://github.com/anomalyco/opencode/pull/67375), [#67469](https://github.com/anomalyco/opencode/pull/67469))
+- Increased the default header timeout for Gemini and DeepSeek models to 10 minutes, and added OAuth token revocation when removing GitLab, xAI, and DigitalOcean sign-ins. ([#67243](https://github.com/anomalyco/opencode/pull/67243), [#67406](https://github.com/anomalyco/opencode/pull/67406))
+- Allowed `session.http.request` plugin hooks to answer model HTTP requests directly by setting `event.response`. Thanks @nv-nedelman-1. ([#67635](https://github.com/anomalyco/opencode/pull/67635))
+- Allowed versioned MCP skills to run without asking by default and included attached MCP clients in MCP instructions. ([#67384](https://github.com/anomalyco/opencode/pull/67384), [#67382](https://github.com/anomalyco/opencode/pull/67382))
+- Added `opencode machine update` for remote worker updates and tightened workspace sandbox confinement and per-OS path case-sensitivity. ([#67315](https://github.com/anomalyco/opencode/pull/67315), [#67202](https://github.com/anomalyco/opencode/pull/67202), [#67211](https://github.com/anomalyco/opencode/pull/67211), [#67632](https://github.com/anomalyco/opencode/pull/67632))
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/anomalyco/opencode/releases/tag/v2.4.4)
+
+
 ## 2.4.3 (2026-11-30)
 
 Updated to upstream OpenCode **2.4.3**:
