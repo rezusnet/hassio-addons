@@ -1,6 +1,67 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 5.0.0-ls228 (2026-12-04)
+
+Updated to upstream Mastodon **5.0.0** (image `v5.0.0-ls228`):
+
+<h1><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./lib/assets/wordmark.dark.png?raw=true">
+  <source media="(prefers-color-scheme: light)" srcset="./lib/assets/wordmark.light.png?raw=true">
+  <img alt="Mastodon" src="./lib/assets/wordmark.light.png?raw=true" height="34">
+</picture></h1>
+
+### Upgrade overview
+
+This release contains upgrade notes that deviate from the norm:
+
+ℹ️ Requires assets recompilation\
+ℹ️ Requires streaming server restart\
+ℹ️ Requires database migrations
+
+For more information, view the complete release notes and scroll down to the upgrade instructions section.
+
+### Changelog
+
+### New web interface
+
+**Mastodon has a new look!**
+
+This version contains a redesign of Mastodon's web interface. This includes a refreshed visual design (with a new color theme setting to personalise it further), a new page layout and a new composer.
+
+This is only the start of the journey and this version is laying out the basis for many new things to come.
+
+You can read all about it in our [dedicated blog post](https://blog.joinmastodon.org/2026/10/5.0-a-closer-look/).
+
+### Security
+
+- Fix LD-Signature verification bypass ([GHSA-5j82-r5fw-73xp](https://github.com/mastodon/mastodon/security/advisories/GHSA-5j82-r5fw-73xp))
+
+### Added
+
+- **Add creator controls for relays** (#41636 by @Gargron)
+  - When your admin has configured opt-in relays on your server, you can decide whether to share your public posts with them using the controls in the "Privacy and reach" area of the settings. You can change your choice at any time. If you stop sharing, the relay is notified via a block activity so it can clean up data if needed.
+  - For setup steps and a list of suggested relays, see additional guidance [in new Relays documentation page](https://docs.joinmastodon.org/admin/relays/)
+- Add `ES_API_KEY` environment variable for authenticating to Elasticsearch with an API key (#41836 by @e-nomem)
+- Add forwarding of activities with FEP-8b32 Object Integrity Proofs (#41856 by @ClearlyClaire)
+- Add ability to opt out of interaction stats in feeds (#41561 by @ClearlyClaire)
+- Add admin setting for customizing robots.txt, and add more AI user agents to the default one (#41496 by @Gargron)
+- Add [schema.org](http://schema.org/) markup to SEO-enabled profiles and replies (#41505 and #41656 by @Gargron)
+- Add collection limits to `/api/v2/instance` (#41680 by @oneiros)
+- Add a setting to pick a color theme for the web interface (#41088, #41094, #41153 by @diondiondion and @ClearlyClaire)
+- Add a user setting to have the Content Warning field on by default (#40824 by @ClearlyClaire)
+- Add a user setting to hide your own posts and boosts (#40813 and #40867 by @arte7)
+  - Your own boosts are now hidden by default.
+- Add ability to follow hashtag from the menu (#40640 by @ChaosExAnima)
+- **Add new Server Health admin page** (#41101, #41282, #41792, #41750 and #41943 by @jhbabon and @mjankowski)
+  - Includes a new API endpoint: `/api/v2/admin/server_checks`
+- **Add bloom filters to limit which servers account deletion notices are sent to** (#40283 by @ClearlyClaire)
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/mastodon/mastodon/releases/tag/v5.0.0)
+
+
 ## 4.7.6-ls227 (2026-11-30)
 
 Upstream image rebuild (`v4.7.6-ls226` → `v4.7.6-ls227`) — packaging / base-image refresh, no application changes (Mastodon **4.7.6**).
