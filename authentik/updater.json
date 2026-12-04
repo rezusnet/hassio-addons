@@ -4,10 +4,10 @@
   "tag_strategy": "direct",
   "tag_keep_v": false,
   "upstream_repo": "goauthentik/authentik",
-  "upstream_version": "2026.8.7",
+  "upstream_version": "2026.11.0",
   "app_repo": "goauthentik/authentik",
   "app_name": "Authentik",
-  "last_update": "2026-11-26",
+  "last_update": "2026-12-04",
   "paused": false,
   "build_suffix": "-r2"
 }
