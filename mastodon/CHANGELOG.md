@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 5.0.0-ls229 (2026-12-05)
+
+Upstream image rebuild (`v5.0.0-ls228` → `v5.0.0-ls229`) — packaging / base-image refresh, no application changes (Mastodon **5.0.0**).
+
+
 ## 5.0.0-ls228 (2026-12-04)
 
 Updated to upstream Mastodon **5.0.0** (image `v5.0.0-ls228`):
