@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 7.0.3.10918-ls330 (2026-12-07)
+
+Upstream image rebuild (`7.0.3.10918-ls329` → `7.0.3.10918-ls330`) — packaging / base-image refresh, no application changes (Radarr **7.0.3.10918**).
+
+
 ## 7.0.3.10918-ls329 (2026-11-30)
 
 Updated to upstream Radarr **7.0.3.10918** (image `7.0.3.10918-ls329`):

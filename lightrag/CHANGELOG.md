@@ -1,6 +1,42 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 1.5.9rc1 (2026-12-07)
+
+Updated to upstream LightRAG **1.5.9rc1**:
+
+### Important Notes
+
+> v1.5.9rc1 is a release candidate. Please test it on a copy of your data before upgrading production.
+
+### Highlights
+
+**1. `lightrag`, a command-line client for a running server**
+
+The new `lightrag` command talks to a running `lightrag-server` over its REST API. It uploads and inserts documents, runs queries, reads document and pipeline status (with `--wait` until processing ends), and deletes or clears documents behind `--yes`. Every command prints one JSON document and returns a meaningful exit code, so it fits scripts, CI jobs and coding agents.
+
+* It is also published as its own package, **`lightrag-cli`**, whose only dependency is `aiohttp`: `pip install lightrag-cli` installs the client without the server stack. `lightrag-hku` depends on the `lightrag-cli` release of the same version, so a server installation has the command too.
+* It authenticates with the server's API key (`--api-key` or `LIGHTRAG_API_KEY`). A server protected only by `AUTH_ACCOUNTS` needs `LIGHTRAG_API_KEY` set as well.
+* See [`docs/ClientCLI.md`](https://github.com/HKUDS/LightRAG/blob/main/docs/ClientCLI.md).
+
+**2. Embedding token limits counted with the embedding model's own tokenizer**
+
+`EMBEDDING_TOKEN_LIMIT` used to be checked with a tokenizer that is not the embedding model's, which undercounts for many models (about 1.3x on Latin text for `bge-m3`, `multilingual-e5` and `jina-embeddings-v3`). A chunk LightRAG considered within the limit could still be rejected by the embedding endpoint.
+
+* The limit is now enforced with the embedding function's own counter everywhere a text is sized for embedding: the final ingestion split, entity and relation vectors, summaries, the semantic chunker and custom chunks.
+* New **`EMBEDDING_TOKENIZER`** setting (`--embedding-tokenizer`): `hf:<name>` or `hf:/absolute/path` for a local Hugging Face `tokenizer.json`, `tiktoken:<encoding>`, or `tiktoken-model:<model>`. Left unset, the counter is the tiktoken encoding of an OpenAI `EMBEDDING_MODEL`, and `cl100k_base` for every other model.
+* Both Docker images bundle the `BAAI/bge-m3` tokenizer, so `EMBEDDING_TOKENIZER=hf:BAAI/bge-m3` works in a container with no further setup. For a source run, fetch it with `lightrag-download-cache --hf-tokenizers` (needs the `hf-tokenizer` extra). The server never downloads a tokenizer at runtime.
+* LightRAG compares its local count with the token usage the provider reports, and logs a warning when texts are at risk of exceeding the model's real limit. That warning is the signal to set `EMBEDDING_TOKENIZER`.
+* The setting only measures texts. It can be changed at any time, and stored vectors stay valid.
+* See *Embedding Tokenizer* in [`docs/LightRAG-API-Server.md`](https://github.com/HKUDS/LightRAG/blob/main/docs/LightRAG-API-Server.md).
+
+**3. Ingestion survives provider rate limits**
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/HKUDS/LightRAG/releases/tag/v1.5.9rc1)
+
+
 ## 1.5.8 (2026-11-24)
 
 Updated to upstream LightRAG **1.5.8**:
