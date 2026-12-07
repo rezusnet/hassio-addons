@@ -1,6 +1,33 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## RELEASE.2026-12-07T07-00-00Z.2 (2026-12-07)
+
+Updated to upstream MinIO **RELEASE.2026-12-07T07-00-00Z**:
+
+**SILO Server 20261207** (`RELEASE.2026-12-07T07-00-00Z`, package `20261207070000.0.0`, Helm chart `7.3.0`) is a security, multi-pool consistency, storage reliability, and Kubernetes deployment release following `20261112`, built from [`ce33110a0f5b`](https://github.com/pgsty/silo/commit/ce33110a0f5b7a16a162846ade0e1b07117266c8) on **Go `1.27.4`** with embedded **SILO Console `v2.8.2`**, **mcli `20261207`** (`RELEASE.2026-12-07T07-00-00Z`), **silo-pkg `v3.17.3`**, and optional external **KES `20261207`** (`RELEASE.2026-12-07T07-00-00Z`).
+
+[Source Tag](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z) · [Full Changelog](https://github.com/pgsty/silo/blob/RELEASE.2026-12-07T07-00-00Z/CHANGELOG.md) · [Diff since 20261112](https://github.com/pgsty/silo/compare/RELEASE.2026-11-12T00-00-00Z...RELEASE.2026-12-07T07-00-00Z) · [Release Notes (EN)](https://silo.pgsty.com/release/silo-20261207/) · [Release Notes (ZH)](https://silo.pgsty.com/zh/release/silo-20261207/) · [Component Matrix](https://silo.pgsty.com/compatibility/versions/#server-20261207)
+
+### Coordinated Stack
+
+| Component | Version | Commit / Reference |
+| --- | --- | --- |
+| SILO Server | `RELEASE.2026-12-07T07-00-00Z` (`20261207070000.0.0`) | [`ce33110a0f5b`](https://github.com/pgsty/silo/commit/ce33110a0f5b7a16a162846ade0e1b07117266c8) |
+| Embedded / Standalone Console | `v2.8.2` | [`2e9e7c17f5ef`](https://github.com/pgsty/silo-console/commit/2e9e7c17f5efe584b9119f51d498b7284eaa2f5e) |
+| Bundled / Standalone `mcli` | `RELEASE.2026-12-07T07-00-00Z` (`20261207070000.0.0`) | [`3713ca1e713e`](https://github.com/pgsty/mc/commit/3713ca1e713edd143c588bc6d97167fe07b00e99) |
+| Shared Package (`silo-pkg`) | `v3.17.3` | [`69d06355f82b`](https://github.com/pgsty/silo-pkg/commit/69d06355f82ba891824278f25721edfa9e29d69f) |
+| Optional External KES | `RELEASE.2026-12-07T07-00-00Z` (`20261207070000.0.0`) | [`227f3239e0d1`](https://github.com/pgsty/kes/commit/227f3239e0d13592ab7cced8f31c8e455e38aaf9) |
+| Standalone Helm Chart | `helm/silo 7.3.0` | [`helm/silo`](https://github.com/pgsty/silo/tree/RELEASE.2026-12-07T07-00-00Z/helm/silo) |
+| Go / Upstream S3 SDK | Go `1.27.4` / `minio-go/v7` | `v7.4.2-0.20261201125331-e5ff8843d678` |
+
+### Security, KMS & IAM Authorization
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-12-07T07-00-00Z)
+
+
 ## RELEASE.2026-11-12T00-00-00Z.2 (2026-11-12)
 
 Updated to upstream MinIO **RELEASE.2026-11-12T00-00-00Z**:
