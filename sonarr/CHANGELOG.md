@@ -1,6 +1,40 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## develop-5.0.0.3119-ls215 (2026-12-08)
+
+Updated to upstream Sonarr **5.0.0.3119** (image `develop-5.0.0.3119-ls215`):
+
+<!-- Release notes generated using configuration in .github/release.yml at 5c6c271fdabaf3f6dda17511672f1f2ad7596ec5 -->
+
+### What's Changed
+### Changes
+* Translations update from Servarr Weblate by @ServarrAdmin in https://github.com/Sonarr/Sonarr/pull/9336
+* Fixed: Duplicate extra file entries by @markus101 in https://github.com/Sonarr/Sonarr/pull/9338
+* Fixed: WDTV and Roksbox metadata claiming unrelated XML files by @markus101 in https://github.com/Sonarr/Sonarr/pull/9339
+* Fixed: Going back reset paged tables to page 1 by @markus101 in https://github.com/Sonarr/Sonarr/pull/9340
+* Fixed: Fetch TMDb account lists by newest added by @mynameisbogdan in https://github.com/Sonarr/Sonarr/pull/9341
+* Fixed: Scheduled tasks stopping after in-app restarts by @IonBazan in https://github.com/Sonarr/Sonarr/pull/9345
+* Fixed: Add timeout to ffprobe calls by @IonBazan in https://github.com/Sonarr/Sonarr/pull/9346
+* Fixed: Tag list not updating after adding or deleting a tag by @ljlongwing in https://github.com/Sonarr/Sonarr/pull/9347
+* add namedseason tag to kodi/emby nfo by @stevietv in https://github.com/Sonarr/Sonarr/pull/9357
+* Fixed: Parsing year in series title with multiple 4-digit numbers by @flo1t in https://github.com/Sonarr/Sonarr/pull/9360
+* Fix NRE for removing unparseable release from queue by @mynameisbogdan in https://github.com/Sonarr/Sonarr/pull/9368
+* feat: allow tv show matching via `TmdbId` by @tYiZQMr93eYPp in https://github.com/Sonarr/Sonarr/pull/9374
+* Fixed: Repeatedly sending releases rejected by download client by @markus101 in https://github.com/Sonarr/Sonarr/pull/9382
+* Add reason to on file delete for custom script by @mynameisbogdan in https://github.com/Sonarr/Sonarr/pull/9388
+* Update Trakt OAuth URL by @markus101 in https://github.com/Sonarr/Sonarr/pull/9396
+* Retry failing real HttpClient test by @mynameisbogdan in https://github.com/Sonarr/Sonarr/pull/9397
+
+### New Contributors
+* @flo1t made their first contribution in https://github.com/Sonarr/Sonarr/pull/9360
+* @tYiZQMr93eYPp made their first contribution in https://github.com/Sonarr/Sonarr/pull/9374
+
+**Full Changelog**: https://github.com/Sonarr/Sonarr/compare/v5.0.0.3041...v5.0.0.3119
+
+[Full release notes](https://github.com/Sonarr/Sonarr/releases/tag/v5.0.0.3119)
+
+
 ## 4.0.20.3014-ls8 (2026-12-05)
 
 Upstream image rebuild (`4.0.20.3014-ls7` → `4.0.20.3014-ls8`) — packaging / base-image refresh, no application changes (Sonarr **4.0.20.3014**).
