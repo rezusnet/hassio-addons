@@ -1,6 +1,45 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 8.1.13 (2026-12-09)
+
+Updated to upstream Valkey **8.1.13**:
+
+Valkey 8.1.13  -  Released Wed 09 December 2026
+-----------------------------------------------
+
+Upgrade urgency SECURITY: This release includes security fixes we recommend you apply as soon as possible.
+
+### Security Fixes
+* CVE-2026-125939: Add a test for the script debugger use-after-free when the enabling client disconnects by @roshkhatri, @madolson (#5828)
+* CVE-2026-125941: Fix a heap buffer overflow in the argument splitter on arguments over 4 GiB, reachable through FUNCTION RESTORE by @roshkhatri, @madolson (#5823)
+* CVE-2026-125944: Fix Sentinel hello messages disclosing the primary's password and redirecting monitoring to an attacker address by @roshkhatri, @madolson (#5826)
+* CVE-2026-125945: Fix Sentinel configuration injection through a newline in a hello hostname by @roshkhatri, @madolson (#5827)
+
+### Bug Fixes
+* Fix replicas and the AOF diverging from the primary when `SET` with `GET` uses an `IFEQ` comparison value spelled `GET` by @madolson (#5090)
+* Redact user data from the crash log when `hide-user-data-from-log` is enabled and a module fails to handle an RDB load error by @YueTang-Vanessa (#2274)
+* Fix the dual channel replication RDB channel not announcing itself at `replica-announce-ip`, which left a stale replica entry for Sentinel by @jdheyburn (#2846)
+* Fix config rewrite producing negative values for unsigned memory configs by @enjoy-binbin (#3440)
+* Replicas now retry PSYNC when the primary replies -BUSY instead of downgrading to legacy SYNC, which broke WAIT, PSYNC and FAILOVER by @enjoy-binbin (#4140)
+* Fix wrong results or debug-build assertions in cluster mode when the server inspects keys outside the executing command's slot, such as WATCHed keys checked during EXEC by @nitaicaro (#4380)
+* Fix `ValkeyModule_GetClusterNodeInfo` failing or reading out of bounds when given a node ID that is not null terminated by @deepakrn (#2933)
+* Reject CLUSTER ADDSLOTS/DELSLOTS/ADDSLOTSRANGE/DELSLOTSRANGE/FLUSHSLOTS on replicas, preventing an assertion failure on a later CLUSTER REPLICATE by @enjoy-binbin (#4020)
+* Fix dual-channel replication so a replica aborts and resyncs when the primary link breaks while it applies its local buffer, instead of reporting a successful sync on a dead link by @shohamazon (#5417)
+* Fix an uninitialized memory read in `ValkeyModule_CloseKey` when a module changes the type of an open key through `ValkeyModule_Call` by @Baraa-Hasheesh (#5358)
+* Fix a use-after-free that could crash a cluster node receiving a cluster bus forgotten-node extension in which the sender names itself by @roshkhatri (#4675)
+* Fix cluster nodes adopting stale replica claims that form a replication cycle in their cluster view, which could trigger an assertion crash in builds with debug assertions by @Baraa-Hasheesh (#5452)
+* Fix a possible assertion crash with IO threads when more data arrives for a client that has a partially received command and is pending close by @aradz44 (#3245)
+* Fix `valkey-check-rdb` and server startup hanging forever on an RDB file truncated inside a module value by @Baraa-Hasheesh (#5476)
+* Fix client-side caching keeping stale values after `SWAPDB` by sending an invalidation to all tracking clients by @cueon (#5690)
+* Fix `BITFIELD` not being propagated to replicas and the AOF when `OVERFLOW FAIL` rejects every write but the key is created or grown by @xhon-pelushi (#5611)
+* Fix incorrect `COMMANDLOG` metrics for commands executed inside scripts by @soloestoy (#2565)
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/valkey-io/valkey/releases/tag/8.1.13)
+
+
 ## 8.1.12 (2026-11-19)
 
 Updated to upstream Valkey **8.1.12**:

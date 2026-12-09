@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 4.1.4-r0-ls373 (2026-12-09)
+
+Upstream image rebuild (`4.1.4-r0-ls372` → `4.1.4-r0-ls373`) — packaging / base-image refresh, no application changes (Transmission **4.1.4**).
+
+
 ## 4.1.4-r0-ls372 (2026-12-03)
 
 Upstream image rebuild (`4.1.4-r0-ls371` → `4.1.4-r0-ls372`) — packaging / base-image refresh, no application changes (Transmission **4.1.4**).

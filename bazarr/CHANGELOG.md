@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 1.6.2-ls376 (2026-12-09)
+
+Upstream image rebuild (`v1.6.2-ls375` → `v1.6.2-ls376`) — packaging / base-image refresh, no application changes (Bazarr **1.6.2**).
+
+
 ## 1.6.2-ls375 (2026-12-03)
 
 Upstream image rebuild (`v1.6.2-ls374` → `v1.6.2-ls375`) — packaging / base-image refresh, no application changes (Bazarr **1.6.2**).
