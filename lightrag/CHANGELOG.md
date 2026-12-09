@@ -1,6 +1,47 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 1.5.9rc2 (2026-12-09)
+
+Updated to upstream LightRAG **1.5.9rc2**:
+
+### Important Notes
+
+> v1.5.9rc2 is a release candidate. Please test it on a copy of your data before upgrading production.
+>
+> These notes cover the changes since v1.5.9rc1. When upgrading from v1.5.8 or earlier, read the [v1.5.9rc1 notes](https://github.com/HKUDS/LightRAG/releases/tag/v1.5.9rc1) first: their Breaking Changes and Upgrade Notes still apply.
+
+### Highlights
+
+**1. `lightrag-mcp`, an MCP adapter for a running server**
+
+`lightrag-cli` gains an optional [Model Context Protocol](https://modelcontextprotocol.io/) adapter. `pip install 'lightrag-cli[mcp]'` provides `lightrag-mcp`, a local stdio MCP server that lets MCP hosts without a shell (such as Claude Desktop) work with a running `lightrag-server`.
+
+* Ten read-only tools are exposed by default: server and pipeline status, query (answer with references), raw retrieval, graph label search and subgraph, and document listing, status, failures and accepted file types.
+* The two write tools (insert text, upload a file) are off until `--allow-write` or `LIGHTRAG_MCP_ALLOW_WRITE=true` is set. With writes enabled, the model can upload any file the adapter's user account can read, so enable them only for a host and a server you trust with those files. Delete and clear are never exposed.
+* It uses the same connection settings as the `lightrag` CLI (`--url`, `LIGHTRAG_API_KEY`) and installs without the server stack.
+* See [`docs/MCPServer.md`](https://github.com/HKUDS/LightRAG/blob/main/docs/MCPServer.md).
+
+**2. Move a workspace from JSON files to PostgreSQL without re-indexing**
+
+The new offline tool `python -m lightrag.tools.migrate_kv_storage` moves one workspace's document data from `JsonKVStorage` / `JsonDocStatusStorage` to `PGKVStorage` / `PGDocStatusStorage`.
+
+* It moves the parsed documents, chunks, per-document recovery anchors, chunk tracking and document status as one unit, so the deletion recovery state arrives complete.
+* The LLM cache, the graph, the vectors and the configuration storage are not moved by this tool. Each has its own: `lightrag-migrate-llm-cache`, `migrate_graph_storage`, `lightrag-rebuild-vdb` and `lightrag-migrate-config`.
+* Stop every LightRAG process that serves the workspace before running it.
+* See [`lightrag/tools/README_MIGRATE_KV_STORAGE.md`](https://github.com/HKUDS/LightRAG/blob/main/lightrag/tools/README_MIGRATE_KV_STORAGE.md).
+
+**3. DOCX smart heading: correct nesting for numbered outlines, and Korean documents**
+
+Ten fixes in this release go to `smart_heading`, the opt-in heading detection of the native DOCX parser (`DOCX_SMART_HEADING=true`, or `native(smart_heading)` in a parser rule). It rebuilds the heading outline of a document whose Word outline is missing or unreliable, and the outline decides the heading path every chunk carries. Much of this work adapts it to Korean documents, which it used to level incorrectly in several common layouts.
+
+*Korean documents*
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/HKUDS/LightRAG/releases/tag/v1.5.9rc2)
+
+
 ## 1.5.9rc1 (2026-12-07)
 
 Updated to upstream LightRAG **1.5.9rc1**:
