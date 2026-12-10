@@ -1,12 +1,12 @@
 {
-  "last_update": "2026-12-08",
+  "last_update": "2026-12-10",
   "paused": false,
   "repository": "rezusnet/hassio-addons",
   "slug": "prowlarr",
   "source": "github",
   "tag_strategy": "lsio-latest",
   "upstream_repo": "linuxserver/docker-prowlarr",
-  "upstream_version": "develop-3.2.0.5840-ls286",
+  "upstream_version": "3.1.0.5799-ls172",
   "app_repo": "Prowlarr/Prowlarr",
   "app_name": "Prowlarr"
 }
