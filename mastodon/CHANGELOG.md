@@ -1,6 +1,82 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 5.0.1-ls231 (2026-12-11)
+
+Updated to upstream Mastodon **5.0.1** (image `v5.0.1-ls231`):
+
+<h1><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./lib/assets/wordmark.dark.png?raw=true">
+  <source media="(prefers-color-scheme: light)" srcset="./lib/assets/wordmark.light.png?raw=true">
+  <img alt="Mastodon" src="./lib/assets/wordmark.light.png?raw=true" height="34">
+</picture></h1>
+
+### Upgrade overview
+
+This release contains upgrade notes that deviate from the norm:
+
+ℹ️ Requires assets recompilation
+
+For more information, view the complete release notes and scroll down to the upgrade instructions section.
+
+### Changelog
+
+This release features various bugfixes and a few user interface tweaks. We are aware that there is more to do, and we are working on it.
+
+### Security
+
+- Fix open redirect ([GHSA-38fc-4fgh-83hr](https://github.com/mastodon/mastodon/security/advisories/GHSA-38fc-4fgh-83hr), low severity, #42218 by @ClearlyClaire)
+- Update dependencies
+
+### Addded
+
+- Add vendored file for VCDI 2.0 JSON-LD context (#42144 by @ClearlyClaire)
+
+### Fixed
+
+- Fix missing navigation link to Wrapstodon (#42256 by @ChaosExAnima)
+- Fix single-column width limit not applying to menu items (#42034 by @mjankowski)
+- Fix account handles appearing reversed in right-to-left languages (#42143 by @ijeffreyboyi-dot)
+- Fix non-functional users being allowed to change quote interaction policies and revoke existing quotes (#42215 and #42231 by @ClearlyClaire and @RealThanhNguyxn)
+- Fix mascot overlaping with controls in standalone composer (#42208 by @ChaosExAnima)
+- Fix content warning/filter toggle keyboard shortcut (`x`) (#42213 by @ChaosExAnima)
+- Fix inserting emojis in empty profile fields (#42207 by @ChaosExAnima)
+- Fix profile field values suggested length limit being used as a hard limit (#42199 by @mjankowski)
+- Fix conversations not always being sorted consistently (#42073 by @ChaosExAnima)
+- Fix lost focus after mobile menu actions (#42182 by @rollecode)
+- Fix the link to view all followed tags (#42179 by @CyberTailor)
+- Fix `recommended` label in form component (#42120 by @mjankowski)
+- Fix error when Redis password or username contains `/`, `?` or `#` (#42142 by @ClearlyClaire)
+- Fix "0 unread" count on notifications page when "Mark as read" is available (#42141 by @diondiondion)
+- Fix boost menu not allowing quote of posts received through public timeline streaming (#42096 by @FFederi)
+- Fix some buttons shifting slightly when loading (#42119 by @diondiondion)
+- Fix page scrolling to top when opening inline search (#42110 by @diondiondion)
+- Fix invisible navigation sidebar on iPad Mini (#42105 and #42118 by @diondiondion)
+- Fix long e-mail addresses overflowing in about page (#42076 by @mjankowski)
+
+### Changed
+
+- Change alt text modal to autofocus text entry (#42241 by @ChaosExAnima)
+- Change icon and label of the “Share” button when it offers copying (#42190 by @ChaosExAnima)
+- Change order of moderation/administration sidebar links and add them to the collapsed sidebar (#42140 by @ClearlyClaire)
+- Change keyboard shortcuts (`/` or `s`) to open inline search (#42117 by @diondiondion)
+
+### Upgrade notes
+
+To get the code for v5.0.1, use `git fetch && git checkout v5.0.1`.
+
+> [!NOTE]
+> As always, make sure you have backups of the database before performing any upgrades. If you are using docker-compose, this is how a backup command might look: `docker exec mastodon_db_1 pg_dump -Fc -U postgres postgres > name_of_the_backup.dump`
+
+### Dependencies
+
+External dependencies have not changed since v5.0.0.
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/mastodon/mastodon/releases/tag/v5.0.1)
+
+
 ## 5.0.0-ls229 (2026-12-05)
 
 Upstream image rebuild (`v5.0.0-ls228` → `v5.0.0-ls229`) — packaging / base-image refresh, no application changes (Mastodon **5.0.0**).
