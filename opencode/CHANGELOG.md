@@ -1,6 +1,15 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## process-daemon-v0.6.1 (2026-12-12)
+
+Updated to upstream OpenCode **process-daemon-v0.6.1**:
+
+opencode-pty 0.6.1 (protocol 9) from packages/process-daemon, published to npm as @opencode/pty@0.6.1.
+
+[Full release notes](https://github.com/anomalyco/opencode/releases/tag/process-daemon-v0.6.1)
+
+
 ## 2.5.1 (2026-12-10)
 
 Updated to upstream OpenCode **2.5.1**:
