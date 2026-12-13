@@ -1,6 +1,36 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 4.1.5-r0-ls374 (2026-12-13)
+
+Updated to upstream Transmission **4.1.5** (image `4.1.5-r0-ls374`):
+
+### Transmission 4.1.5
+
+This is Transmission 4.1.5, a security and bugfix release. It fixes several security vulnerabilities, the most serious of which affects 32-bit builds. We are not aware of any of them being exploited, but we recommend that all users upgrade promptly, especially on 32-bit systems such as 32-bit Raspberry Pi OS and some NAS devices and routers. This release also fixes UI freezes in the macOS app and other bugs.
+
+### What's New in 4.1.5
+
+### Security
+
+These vulnerabilities were found through automated analysis and by security researchers, who reported them to us privately. We are not aware of any of them being exploted in the wild. To report a security issue in Transmission, please use GitHub's [private vulnerability reporting](https://github.com/transmission/transmission/security/advisories/new).
+
+* Fixed a memory corruption vulnerability in 32-bit builds that a malicious peer could trigger. Reported by @silverdel (Min P. Hong, SEWORKS). ([GHSA-g78f-m68j-jpcj](https://github.com/transmission/transmission/security/advisories/GHSA-g78f-m68j-jpcj))
+* Fixed several ways that a malicious peer or crafted network traffic could crash Transmission or make it use excessive memory:
+  * [GHSA-qf4r-2hpj-q78p](https://github.com/transmission/transmission/security/advisories/GHSA-qf4r-2hpj-q78p), reported by @Nambers (found with afb) and independently by @D7EAD and @silverdel
+  * [GHSA-mg49-3ff7-v2jx](https://github.com/transmission/transmission/security/advisories/GHSA-mg49-3ff7-v2jx), reported by @afldl (the diff/ambidiff security research effort) and independently by @anitaguptaoffice (allyin)
+  * [GHSA-mqww-q6jr-6r8w](https://github.com/transmission/transmission/security/advisories/GHSA-mqww-q6jr-6r8w), reported by @silverdel (Min P. Hong, SEWORKS)
+  * [GHSA-64w6-85q6-37g8](https://github.com/transmission/transmission/security/advisories/GHSA-64w6-85q6-37g8), reported by @afldl (the diff/ambidiff security research effort)
+* Fixed a crash that a malformed RPC request could cause in builds with assertions enabled. Reported by @mzfr. ([GHSA-87jf-vg7p-vwjc](https://github.com/transmission/transmission/security/advisories/GHSA-87jf-vg7p-vwjc))
+* Updated the bundled [miniupnpc](http://miniupnp.free.fr/) from 2.3.3 to 2.3.5 to pick up an upstream security fix, which @silverdel brought to our attention. ([#9278](https://github.com/transmission/transmission/pull/9278))
+
+### All Platforms
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/transmission/transmission/releases/tag/4.1.5)
+
+
 ## 4.1.4-r0-ls373 (2026-12-09)
 
 Upstream image rebuild (`4.1.4-r0-ls372` → `4.1.4-r0-ls373`) — packaging / base-image refresh, no application changes (Transmission **4.1.4**).
