@@ -1,12 +1,12 @@
 {
-  "last_update": "2026-12-09",
+  "last_update": "2026-12-14",
   "paused": false,
   "repository": "rezusnet/hassio-addons",
   "slug": "bazarr",
   "source": "github",
   "tag_strategy": "lsio-latest",
   "upstream_repo": "linuxserver/docker-bazarr",
-  "upstream_version": "v1.6.2-ls376",
+  "upstream_version": "v1.6.3-ls377",
   "app_repo": "morpheus65535/bazarr",
   "app_name": "Bazarr"
 }

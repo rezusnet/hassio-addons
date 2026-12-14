@@ -1,6 +1,33 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 1.6.3-ls377 (2026-12-14)
+
+Updated to upstream Bazarr **1.6.3** (image `v1.6.3-ls377`):
+
+From newest to oldest:
+- Fixed forced subtitles being tagged HI and replaced by upgrades. #3813 [63233e5](https://github.com/morpheus65535/bazarr/commit/63233e50926eee5386efdf1e179bc594b4214727)
+- Fixed Assrt provider for anime season packs and 30002 search errors [285b181](https://github.com/morpheus65535/bazarr/commit/285b1814566fd7d9a34ec779ab63e01af7740176)
+- Fixed Zimuku selecting the wrong Chinese variant from a shared subtitle archive [8477ca5](https://github.com/morpheus65535/bazarr/commit/8477ca513a56fa0ccc1584edc603fd81efe5d4c0)
+- Improved SubDL provider series search by TMDB ID, API key handling and limit messages [ec256e5](https://github.com/morpheus65535/bazarr/commit/ec256e51f9d12afe3faaa0e777deafc0b476122a)
+- Improved SubDL provider handling of dl.subdl.com download refusals [bd8e32b](https://github.com/morpheus65535/bazarr/commit/bd8e32b11c104ad77db2c29dc2231b46cef9dc35)
+- Fixed SubSource rate limiting with a shared schedule and stopped caching failed or empty searches. #3792 [35017a4](https://github.com/morpheus65535/bazarr/commit/35017a4f6ed27d37b9801ffe258831ad2840f63b)
+- Fixed SignalR restart keeping old Sonarr and Radarr connections after API key change, and added a negotiate timeout. #3782 [32f62f3](https://github.com/morpheus65535/bazarr/commit/32f62f3de36d749a089733794a5a63db31af5330)
+- Fixed Socket.IO refused behind HTTPS reverse proxy by trusting forwarded headers from configurable Trusted Networks. #3776 [95812d5](https://github.com/morpheus65535/bazarr/commit/95812d50f1c615d1a476cf37535e381158a119ac)
+- Fixed embedded subtitles discarding complete tracks based on frame count. #3775 [6247e99](https://github.com/morpheus65535/bazarr/commit/6247e99b861abcea514c4abb5760b8af76c84108)
+- Improved Jellyfin reliably in finding and refreshing the episode instead of whole libraries. #3770 [e18b9e9](https://github.com/morpheus65535/bazarr/commit/e18b9e92f486dddad37ac25a0e9aee91a2eff0f2)
+- Fixed translator language code conversion to check custom languages before babelfish, so Latin American Spanish maps to `es-419`/`es-MX` and produces correct subtitle filenames. #3774 [a6a820f](https://github.com/morpheus65535/bazarr/commit/a6a820f4a99949695a49bbebece85d30780d3ca1)
+- Fixed Lingarr translator to map the `ea` language code to `es-MX`, so Latin American Spanish is passed correctly to the service. #3773 [13286a6](https://github.com/morpheus65535/bazarr/commit/13286a609d967c98ab55f0fd9be1cbac251d9d61)
+- Fixed Assrt provider to fall back to alternative titles and series names when the main title search returns no results, and added tests for the fallback behavior. #3772 [8c380dc](https://github.com/morpheus65535/bazarr/commit/8c380dc0fd3248d2f7ec4817904391c611970bbf)
+- Added a Host header allowlist middleware that refuses requests for unlisted host names and protect against DNS rebinding attacks. [dca8c3a](https://github.com/morpheus65535/bazarr/commit/dca8c3aac72aa02ddc823db39781c2b965dfd661)
+- Fixed Subsource provider to drop non-forced subtitles when only the forced variant of a language is requested. #3764 [1db3705](https://github.com/morpheus65535/bazarr/commit/1db3705cd31381e8dc995a313f6dafe16c5f6ea0)
+- Added AltyaziDB subtitles provider [5d2ee19](https://github.com/morpheus65535/bazarr/commit/5d2ee19214fa01bb685fdf7611265c231612965d)
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/morpheus65535/bazarr/releases/tag/v1.6.3)
+
+
 ## 1.6.2-ls376 (2026-12-09)
 
 Upstream image rebuild (`v1.6.2-ls375` → `v1.6.2-ls376`) — packaging / base-image refresh, no application changes (Bazarr **1.6.2**).
