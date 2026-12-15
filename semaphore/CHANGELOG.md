@@ -1,6 +1,12 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 2.20.25-r2 (2026-12-15)
+
+- Update to upstream v2.20.25
+- Upstream release notes: https://github.com/semaphoreui/semaphore/releases
+
+
 ## 2.20.23-r2 (2026-11-10)
 
 - Update to upstream v2.20.23
