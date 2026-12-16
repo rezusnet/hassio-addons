@@ -1,6 +1,59 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## RELEASE.2026-12-16T00-00-00Z.2 (2026-12-16)
+
+Updated to upstream MinIO **RELEASE.2026-12-16T00-00-00Z**:
+
+### Before upgrading
+
+- When using KES with Vault or OpenBao Transit, upgrade every KES node
+  and close the rollback window before rotating the wrapping key.
+  KES 20261207070000 cannot read entries wrapped with Transit v2 or later.
+  Keep earlier wrapping key versions available for existing entries.
+- A stored object such as `reports` can have independent children such as
+  `reports/2025.csv`. Listings, usage scans and lifecycle rules can now see
+  previously omitted children. Check expiration rules and quota headroom
+  before starting the server. Pause mirrors in both directions, upgrade
+  both sites and clients, then rebuild inventories from page one. Compare
+  destination-only keys with independent records before resuming jobs.
+  ([#396](https://github.com/pgsty/silo/pull/396))
+- If the latest object or a mutable version is ambiguous, reads can return
+  HTTP 503. Restore the unavailable drives or pools and retry. A known,
+  immutable version can still be read when its history is verifiable.
+- Plan a maintenance window. Pause writes, install the same verified
+  binary on all storage peers and restart them together. A single upgraded
+  node can wait indefinitely for peers with matching binaries. Reserve
+  rolling restarts for maintenance on the same version.
+- Before restoring traffic, confirm that every node is ready and all
+  drives are online. Run two consecutive rounds of signed S3 writes and
+  cross-node readbacks through every node. Check the current version
+  before retrying a timed-out write. Run a fresh mirror dry run in each
+  direction before enabling automatic removal.
+- If the backend policy restricts probes to the exact key `probeobject`,
+  allow writes, reads and deletes on `probeobject-*` under the configured
+  tier prefix. Unversioned buckets need no additional API permissions.
+  For S3 and MinIO, each SILO deployment reuses a small set of probe keys.
+  If bucket versioning is suspended, deleting a probe by key can leave a
+  delete marker with version ID `null`.
+- S3 requests with bodies and no header or query signature, including
+  form-signed POST uploads, share a per-node concurrency limit. Reduce
+  concurrency and retry with backoff if the server returns HTTP 429.
+- Snowball imports use the import time for versioned, versioning-suspended
+  and object-locked buckets. Check version order before resuming jobs that
+  compare object timestamps. Unversioned imports can retain archive times.
+- Fan-out uploads inherit retention from the signed form or bucket default.
+  Check each result before retrying. Entries that specify `retention` or
+  `retainUntil` individually fail without invalidating successful entries.
+
+
+[Source and upgrade notes](https://github.com/pgsty/silo/blob/863e1f307ed264f79dbb4a54f49e31d99c9c9e2e/CHANGELOG.md)
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-12-16T00-00-00Z)
+
+
 ## RELEASE.2026-12-07T07-00-00Z.2 (2026-12-07)
 
 Updated to upstream MinIO **RELEASE.2026-12-07T07-00-00Z**:

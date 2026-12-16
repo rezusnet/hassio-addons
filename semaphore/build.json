@@ -1,6 +1,6 @@
 {
   "build_from": {
-    "aarch64": "docker.io/semaphoreui/semaphore:v2.20.25",
-    "amd64": "docker.io/semaphoreui/semaphore:v2.20.25"
+    "aarch64": "docker.io/semaphoreui/semaphore:v2.20.26",
+    "amd64": "docker.io/semaphoreui/semaphore:v2.20.26"
   }
 }

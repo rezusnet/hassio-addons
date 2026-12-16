@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 4.1.5-r0-ls375 (2026-12-16)
+
+Upstream image rebuild (`4.1.5-r0-ls374` → `4.1.5-r0-ls375`) — packaging / base-image refresh, no application changes (Transmission **4.1.5**).
+
+
 ## 4.1.5-r0-ls374 (2026-12-13)
 
 Updated to upstream Transmission **4.1.5** (image `4.1.5-r0-ls374`):
