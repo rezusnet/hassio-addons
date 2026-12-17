@@ -9,5 +9,6 @@
   "upstream_repo": "anomalyco/opencode",
   "upstream_version": "v1.18.32",
   "app_repo": "anomalyco/opencode",
-  "app_name": "OpenCode"
+  "app_name": "OpenCode",
+  "build_suffix": ".1"
 }

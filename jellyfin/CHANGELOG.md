@@ -1,4 +1,12 @@
 <!-- markdownlint-disable -->
+
+## 10.11.8.1 (2026-12-17)
+
+- Remove unused `host_dbus` privilege.
+- Correct the Ports documentation (fixed host ports under host networking).
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
 ## 10.11.8 (28-04-2026)

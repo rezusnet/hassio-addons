@@ -107,7 +107,7 @@ When using the bundled PostgreSQL, data is stored in `/data/postgres` inside the
 
 - Ensure port `8788` is not blocked by a firewall
 - Verify the URL in Readarr's **Settings → Development** matches `http://<your-ha-ip>:8788`
-- Try accessing `http://<your-ha-ip>:8788/health` directly — it should return a 200 response
+- Try accessing `http://<your-ha-ip>:8788/` directly — it should return a 200 response; there is no dedicated `/health` route, so the container health check simply hits `/` (the swagger UI)
 
 ### Metadata not loading
 

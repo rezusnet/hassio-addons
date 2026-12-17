@@ -1,4 +1,12 @@
 <!-- markdownlint-disable -->
+
+## 1.1.0-r2-ls44.1 (2026-12-17)
+
+- Make the documented mount features work: add `SYS_ADMIN`/`DAC_READ_SEARCH` capabilities, a custom AppArmor profile, and a read-only `homeassistant_config` mapping for the Home Assistant log.
+- Document networking and capabilities.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
 ## 1.1.0-r2-ls44 (2026-09-26)

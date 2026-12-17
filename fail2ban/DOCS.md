@@ -65,6 +65,12 @@ Refer to the generated `/config/fail2ban/README.md` from the upstream image for 
 - `NET_ADMIN` is required to modify iptables/nftables rules
 - `NET_RAW` is required for raw socket and interface operations
 
+## Privileges
+
+- The add-on requests `NET_ADMIN` and `NET_RAW` so Fail2ban can apply firewall bans on the host
+- It also runs with the `SYS_ADMIN` and `DAC_READ_SEARCH` privileges and a custom AppArmor profile so the optional `localdisks` / `networkdisks` mounts and the Home Assistant log mount work
+- The `homeassistant_config` mapping is **read-only**, giving the container access to the Home Assistant configuration directory at `/homeassistant/` (including `home-assistant.log`)
+
 ## Troubleshooting
 
 ### Add-on won't start

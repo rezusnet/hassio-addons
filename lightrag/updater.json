@@ -9,5 +9,7 @@
   "upstream_repo": "HKUDS/LightRAG",
   "upstream_version": "v1.5.7",
   "app_repo": "HKUDS/LightRAG",
-  "app_name": "LightRAG"
+  "app_name": "LightRAG",
+  "github_beta": true,
+  "build_suffix": ".1"
 }

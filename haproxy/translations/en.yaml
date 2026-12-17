@@ -1,0 +1,23 @@
+configuration:
+  default_http_backend:
+    name: Default HTTP backend
+    description: Host and port for unmatched HTTP traffic (e.g., 127.0.0.1:8080).
+  default_https_backend:
+    name: Default HTTPS backend
+    description: Host and port for unmatched HTTPS traffic (e.g., 127.0.0.1:8443).
+  routes:
+    name: Routes
+    description: List of domain suffixes and their backend servers.
+    fields:
+      domain_suffix:
+        name: Domain suffix
+        description: Domain suffix to match (e.g., .example.com). Must start with a dot.
+      backend_host:
+        name: Backend host
+        description: IP address or hostname of the backend server.
+      backend_http_port:
+        name: Backend HTTP port
+        description: Port for HTTP traffic on the backend.
+      backend_https_port:
+        name: Backend HTTPS port
+        description: Port for HTTPS traffic on the backend.

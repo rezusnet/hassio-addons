@@ -1,4 +1,12 @@
 <!-- markdownlint-disable -->
+
+## 2.19.12-r2 (2026-12-17)
+
+- Fix the add-on icon: `icon.svg` is not rendered by Home Assistant; replaced with a 128×128 `icon.png`.
+- Correct the AppArmor profile name to match the add-on slug.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
 ## 2.19.12-r1 (2026-09-28)

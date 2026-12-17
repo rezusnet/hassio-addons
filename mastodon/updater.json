@@ -8,5 +8,6 @@
   "upstream_repo": "linuxserver/docker-mastodon",
   "upstream_version": "v4.7.2-ls214",
   "app_repo": "mastodon/mastodon",
-  "app_name": "Mastodon"
+  "app_name": "Mastodon",
+  "build_suffix": ".1"
 }

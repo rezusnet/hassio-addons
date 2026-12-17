@@ -1,6 +1,6 @@
 #include <tunables/global>
 
-profile valkey flags=(attach_disconnected,mediate_deleted) {
+profile valkey8 flags=(attach_disconnected,mediate_deleted) {
     #include <abstractions/base>
 
     capability chown,

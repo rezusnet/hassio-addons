@@ -1,0 +1,86 @@
+configuration:
+  env_vars:
+    name: Environment variables
+    description: Additional environment variables (name/value pairs) passed to Mastodon.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+  PGID:
+    name: Group ID
+    description: Group ID (GID) used for file permission handling in the data directory.
+  PUID:
+    name: User ID
+    description: User ID (UID) used for file permission handling in the data directory.
+  data_location:
+    name: Data location
+    description: Path where Mastodon stores its data, nginx configuration, secrets, and user uploads (e.g. /share/mastodon).
+  TZ:
+    name: Timezone
+    description: Timezone for the add-on (e.g. Europe/Bucharest).
+  LOCAL_DOMAIN:
+    name: Local domain
+    description: The public domain of your Mastodon server (e.g. social.example.com); it cannot be changed later.
+  DB_HOST:
+    name: Database host
+    description: Hostname or IP address of the external PostgreSQL server.
+  DB_PORT:
+    name: Database port
+    description: Port of the external PostgreSQL server (default 5432).
+  DB_USER:
+    name: Database user
+    description: PostgreSQL user account Mastodon connects with.
+  DB_NAME:
+    name: Database name
+    description: PostgreSQL database Mastodon uses.
+  DB_PASS:
+    name: Database password
+    description: Password of the PostgreSQL user account.
+  REDIS_HOST:
+    name: Redis host
+    description: Hostname or IP address of the external Redis server.
+  REDIS_PORT:
+    name: Redis port
+    description: Port of the external Redis server (default 6379).
+  SECRET_KEY_BASE:
+    name: Secret key base
+    description: Secret used to sign browser sessions; auto-generated and persisted when left empty.
+  OTP_SECRET:
+    name: OTP secret
+    description: Secret used for one-time password (2FA) encryption; auto-generated and persisted when left empty.
+  VAPID_PRIVATE_KEY:
+    name: VAPID private key
+    description: Private key for Web Push notifications; auto-generated and persisted when left empty.
+  VAPID_PUBLIC_KEY:
+    name: VAPID public key
+    description: Public key for Web Push notifications; auto-generated and persisted when left empty.
+  ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY:
+    name: Encryption primary key
+    description: Primary key for ActiveRecord encrypted attributes; auto-generated and persisted when left empty.
+  ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY:
+    name: Encryption deterministic key
+    description: Deterministic key for ActiveRecord encrypted attributes; auto-generated and persisted when left empty.
+  ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT:
+    name: Encryption key derivation salt
+    description: Salt used to derive ActiveRecord encryption keys; auto-generated and persisted when left empty.
+  SMTP_SERVER:
+    name: SMTP server
+    description: Hostname of the mail server used to deliver emails (required for sign-ups and notifications).
+  SMTP_PORT:
+    name: SMTP port
+    description: Port of the mail server (default 587).
+  SMTP_LOGIN:
+    name: SMTP login
+    description: Username for authenticating with the mail server.
+  SMTP_PASSWORD:
+    name: SMTP password
+    description: Password for authenticating with the mail server.
+  SMTP_FROM_ADDRESS:
+    name: Sender address
+    description: Email address that Mastodon sends emails from (e.g. mastodon@example.com).
+  ES_ENABLED:
+    name: Elasticsearch
+    description: Enable Elasticsearch-powered full-text search.

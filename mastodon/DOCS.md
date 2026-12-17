@@ -7,7 +7,7 @@ Mastodon requires two external services that must be running before the add-on s
 
 You can use any compatible add-on or external server. Recommended:
 
-- PostgreSQL: `plesník/postgresql` or `musl/mariadb` community add-ons, or an external managed database
+- PostgreSQL: a PostgreSQL community add-on (e.g. `plesník/postgresql`), or an external managed database — Mastodon requires PostgreSQL; MariaDB is not compatible
 - Redis: `eguenodi/redis` community add-on, or an external Redis instance
 
 ## Getting Started
@@ -131,15 +131,28 @@ For your Mastodon instance to federate with other servers:
 1. **Domain DNS**: Point your `LOCAL_DOMAIN` DNS record to your HA host's public IP
 2. **Reverse proxy**: Set up a reverse proxy (nginx, Caddy, Traefik) on your network that forwards HTTPS (443) to the add-on's port 443
 3. **SSL certificate**: Obtain a valid SSL certificate (e.g., via Let's Encrypt)
-4. **Enable port 443**: In the add-on Configuration tab, set the `443/tcp` port to a host port (e.g., `4433`) and configure your reverse proxy accordingly
+4. **TLS certificate (optional)**: The add-on runs with host networking, so its ports are fixed on the host — nginx serves HTTP on host port 80 and HTTPS on host port 443 (when a TLS certificate is configured). They cannot be remapped in the UI (e.g. to `4433`); obtain a valid SSL certificate (e.g., via Let's Encrypt) and point your reverse proxy at the HA host's port 443 (or 80) directly
 
 The HA Ingress provides **admin and web UI access only**. Federation requires proper DNS, SSL, and external access configured separately.
 
 ## Ports
 
-| Port  | Protocol | Default  | Description                             |
-| ----- | -------- | -------- | --------------------------------------- |
-| `443` | TCP      | Disabled | HTTPS interface (enable for federation) |
+The add-on runs with host networking, so its ports are bound directly on the
+host and cannot be remapped in the add-on's Network tab:
+
+| Port  | Protocol | Description                                     |
+| ----- | -------- | ----------------------------------------------- |
+| `80`  | TCP      | HTTP interface (also used by the HA ingress)    |
+| `443` | TCP      | HTTPS interface (active when TLS is configured) |
+
+## Privileges
+
+This add-on currently requests the `SYS_ADMIN` and `DAC_READ_SEARCH`
+privileges and ships a custom AppArmor profile (`apparmor.txt`), following
+the repository's mount-capable pattern. Note that this add-on does not
+(yet) expose `localdisks`/`networkdisks` options, so no mount feature
+depends on these privileges today; they can be revoked in a future
+release without functional impact.
 
 ## File Structure
 

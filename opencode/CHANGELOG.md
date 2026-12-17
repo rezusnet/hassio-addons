@@ -1,4 +1,11 @@
 <!-- markdownlint-disable -->
+
+## 1.18.32.1 (2026-12-17)
+
+- Fix startup crash when the `env_vars` option was set (or empty): the environment variable loop aborted the startup script before the server started.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
 ## 1.18.32 (2026-09-22)

@@ -33,6 +33,8 @@ options:
   chunk_size: 1200
   max_async: 4
   webui_title: My Graph KB
+  auth_accounts: ""
+  token_secret: ""
   env_vars: []
 panel_admin: true
 panel_icon: mdi:graph-outline
@@ -68,4 +70,4 @@ schema:
       value: str?
 slug: lightrag
 url: https://github.com/HKUDS/LightRAG
-version: "1.5.7"
+version: "1.5.7.1"

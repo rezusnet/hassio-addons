@@ -52,6 +52,21 @@ the server can observe transferred data.
 | ------ | -------- | -------- | ------------------------------ |
 | `3000` | TCP      | Disabled | Web UI (enable in Network tab) |
 
+## Troubleshooting
+
+- **UI unreachable** — make sure the add-on is running, then check port
+  `3000`: open the HA sidebar (ingress) first, and if the direct
+  `http://<host>:3000` URL does not load, enable port `3000` in the add-on's
+  Network tab.
+- **Transfers fail** — PairDrop transfers require WebRTC; some browsers, VPNs,
+  or restrictive firewalls block it. Enable the `ws_fallback` option to relay
+  traffic through the server instead.
+- **Devices missing** — both devices must have PairDrop open in a browser tab
+  on the same local network; opening the page over a different network or a
+  VPN hides peers.
+- **Changed options not taking effect** — restart the add-on after changing
+  any options.
+
 ## Upstream Documentation
 
 - [PairDrop GitHub](https://github.com/schlagmichdoch/PairDrop)

@@ -1,0 +1,44 @@
+configuration:
+  env_vars:
+    name: Environment Variables
+    description: Custom environment variables passed to Jellyfin as name/value pairs.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+  PGID:
+    name: Group ID
+    description: Group ID (GID) used for file permissions on mounted data. Defaults to 0 (root).
+  PUID:
+    name: User ID
+    description: User ID (UID) used for file permissions on mounted data. Defaults to 0 (root).
+  data_location:
+    name: Data Location
+    description: Folder where Jellyfin stores its configuration, cache, and transcodes. Defaults to /share/jellyfin.
+  TZ:
+    name: Timezone
+    description: Timezone of the container, e.g. Europe/Bucharest. Leave empty to use the system default.
+  localdisks:
+    name: Local Disks
+    description: Comma-separated list of local disks to mount (e.g. sda1,sdb1), mounted under /mnt.
+  networkdisks:
+    name: Network Disks
+    description: Comma-separated list of SMB/CIFS network shares to mount, e.g. //192.168.1.100/media.
+  cifsusername:
+    name: SMB Username
+    description: Username used to authenticate to the SMB/CIFS network shares.
+  cifspassword:
+    name: SMB Password
+    description: Password used to authenticate to the SMB/CIFS network shares.
+  cifsdomain:
+    name: SMB Domain
+    description: Domain used to authenticate to the SMB/CIFS network shares. Optional.
+  DOCKER_MODS:
+    name: Docker Mods
+    description: LinuxServer Docker Mods to install extra features, e.g. linuxserver/mods:jellyfin-opencl-intel.
+network:
+  8096/tcp: HTTP web interface (fixed host port; the add-on runs with host networking).
+  8920/tcp: HTTPS web interface (only used when an SSL certificate is configured).

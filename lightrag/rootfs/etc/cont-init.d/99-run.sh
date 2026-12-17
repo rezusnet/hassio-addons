@@ -109,15 +109,11 @@ fi
 
 if bashio::config.has_value 'env_vars'; then
     bashio::log.info "Setting custom environment variables"
-    ENV_VARS=$(bashio::config 'env_vars')
-    for env_var in $ENV_VARS; do
-        VAR_NAME=$(echo "$env_var" | jq -r '.name')
-        VAR_VALUE=$(echo "$env_var" | jq -r '.value // empty')
-        if [ -n "$VAR_NAME" ] && [ -n "$VAR_VALUE" ]; then
-            echo "${VAR_NAME}=${VAR_VALUE}" >> "$ENV_FILE"
-            bashio::log.info "Added env var: $VAR_NAME"
-        fi
-    done
+    while IFS=$'\t' read -r VAR_NAME VAR_VALUE; do
+        [ -z "${VAR_NAME}" ] && continue
+        echo "${VAR_NAME}=${VAR_VALUE}" >> "$ENV_FILE"
+        bashio::log.info "Added env var: $VAR_NAME"
+    done < <(jq -r '(.env_vars // []) | .[] | [(.name // ""), (.value // "")] | @tsv' /data/options.json)
 fi
 
 for folders in /etc/services.d /etc/s6-overlay; do

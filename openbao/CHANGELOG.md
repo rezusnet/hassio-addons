@@ -1,4 +1,12 @@
 <!-- markdownlint-disable -->
+
+## 2.7.0.1 (2026-12-17)
+
+- Fix the add-on config folder mapping: `addon_configs:rw` was not a valid mapping type and was silently ignored, so the documented init.json publication never happened. Now mapped via `all_addon_configs:rw`.
+- Resize `icon.png` to the store-standard 128×128.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
 ## 2.7.0 (2026-09-24)

@@ -5,5 +5,6 @@
   "source": "dockerhub",
   "tag_strategy": "lsio-latest",
   "upstream_repo": "blampe/rreading-glasses",
-  "upstream_version": "latest"
+  "upstream_version": "latest",
+  "build_suffix": ".1"
 }

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 # shellcheck shell=bash
+# Auto-update pipeline — config-driven via each add-on's updater.json.
+# Full schema, tag strategies and versioning rules:
+#   https://github.com/rezusnet/hassio-addons/wiki/Updater-Pipeline
 set -euo pipefail
 
 DRY_RUN="${DRY_RUN:-false}"
@@ -32,6 +35,7 @@ fetch_github_release_version() {
     local repo="$1"
     local include_prerelease="$2"
     local major_version="${3:-}"
+    local minor_version="${4:-}"
     local endpoint
 
     if [ "$include_prerelease" = "true" ]; then
@@ -52,8 +56,10 @@ fetch_github_release_version() {
         while IFS= read -r tag; do
             [ -z "$tag" ] && continue
             [[ "$tag" =~ -(rc|beta|alpha|dev|pre) ]] && continue
+            [[ "$tag" =~ ^(develop|dev) ]] && continue
             [[ "$tag" =~ ^nightly ]] && continue
             matches_major_version "$tag" "$major_version" || continue
+            matches_minor_version "$tag" "$minor_version" || continue
             echo "$tag"
             return 0
         done <<< "$releases"
@@ -68,6 +74,8 @@ fetch_github_release_version() {
 fetch_github_tags_version() {
     local repo="$1"
     local major_version="${2:-}"
+    local minor_version="${3:-}"
+    local include_prerelease="${4:-false}"
 
     local response
     response=$(github_api "repos/${repo}/tags?per_page=100") || return 1
@@ -77,11 +85,18 @@ fetch_github_tags_version() {
     tags=$(echo "$response" | jq -r '.[].name' 2> /dev/null) || return 1
     [ -z "$tags" ] && return 1
 
+    if [ "$include_prerelease" = "true" ]; then
+        echo "$tags" | head -1
+        return 0
+    fi
+
     while IFS= read -r tag; do
         [ -z "$tag" ] && continue
         [[ "$tag" =~ -(rc|beta|alpha|dev|pre) ]] && continue
+        [[ "$tag" =~ ^(develop|dev) ]] && continue
         [[ "$tag" =~ ^nightly ]] && continue
         matches_major_version "$tag" "$major_version" || continue
+        matches_minor_version "$tag" "$minor_version" || continue
         echo "$tag"
         return 0
     done <<< "$tags"
@@ -93,6 +108,7 @@ fetch_dockerhub_version() {
     local repo="$1"
     local tag_filter="$2"
     local major_version="${3:-}"
+    local minor_version="${4:-}"
 
     local api_url="https://hub.docker.com/v2/repositories/${repo}/tags?page_size=100&ordering=last_updated"
     local response
@@ -119,6 +135,11 @@ for tag in data.get('results', []):
         m = re.match(r'v?(\d+)', name)
         if m and m.group(1) != major_version:
             continue
+    minor_version = '${minor_version}'
+    if minor_version:
+        m = re.match(r'v?(\d+\.\d+)', name)
+        if m and m.group(1) != minor_version:
+            continue
     print(name)
     break
 " 2> /dev/null) || return 1
@@ -141,6 +162,16 @@ matches_major_version() {
     local ver="${tag#v}"
     local tag_major="${ver%%.*}"
     [ "$tag_major" = "$major" ]
+}
+
+matches_minor_version() {
+    local tag="$1"
+    local minor="$2"
+    [ -z "$minor" ] && return 0
+    local ver="${tag#v}"
+    local tag_minor
+    tag_minor="$(echo "$ver" | grep -oP '^\d+\.\d+' || echo "")"
+    [ "$tag_minor" = "$minor" ]
 }
 
 compute_config_version() {
@@ -344,7 +375,9 @@ for addon_dir in */; do
     TAG_KEEP_V=$(jq -r '.tag_keep_v // false' "$UPDATER_FILE")
     CONFIG_EXTRACT=$(jq -r '.config_extract // ""' "$UPDATER_FILE")
     MAJOR_VERSION=$(jq -r '.major_version // ""' "$UPDATER_FILE")
+    MINOR_VERSION=$(jq -r '.minor_version // ""' "$UPDATER_FILE")
     BUILD_SUFFIX=$(jq -r '.build_suffix // ""' "$UPDATER_FILE")
+    GITHUB_BETA=$(jq -r '.github_beta // false' "$UPDATER_FILE")
     APP_REPO=$(jq -r '.app_repo // .upstream_repo // ""' "$UPDATER_FILE")
     APP_NAME=$(jq -r '.app_name // ""' "$UPDATER_FILE")
     CHANGELOG_URL=$(jq -r '.changelog_url // ""' "$UPDATER_FILE")
@@ -368,22 +401,21 @@ for addon_dir in */; do
 
     case "$SOURCE" in
         github)
-            GITHUB_BETA=$(jq -r '.github_beta // false' "$UPDATER_FILE")
-            NEW_VERSION=$(fetch_github_release_version "$UPSTREAM_REPO" "$GITHUB_BETA" "$MAJOR_VERSION") || {
-                warn "  Failed to fetch GitHub releases for $UPSTREAM_REPO"
+            NEW_VERSION=$(fetch_github_release_version "$UPSTREAM_REPO" "$GITHUB_BETA" "$MAJOR_VERSION" "$MINOR_VERSION") || {
+                warn "  No matching release found (or fetch failed) for $UPSTREAM_REPO — check version pins"
                 NEW_VERSION=""
             }
             ;;
         github_tags)
-            NEW_VERSION=$(fetch_github_tags_version "$UPSTREAM_REPO" "$MAJOR_VERSION") || {
-                warn "  Failed to fetch GitHub tags for $UPSTREAM_REPO"
+            NEW_VERSION=$(fetch_github_tags_version "$UPSTREAM_REPO" "$MAJOR_VERSION" "$MINOR_VERSION" "$GITHUB_BETA") || {
+                warn "  No matching tag found (or fetch failed) for $UPSTREAM_REPO — check version pins"
                 NEW_VERSION=""
             }
             ;;
         dockerhub)
             DOCKERHUB_FILTER=$(jq -r '.dockerhub_tag_filter // ""' "$UPDATER_FILE")
-            NEW_VERSION=$(fetch_dockerhub_version "$UPSTREAM_REPO" "$DOCKERHUB_FILTER" "$MAJOR_VERSION") || {
-                warn "  Failed to fetch Docker Hub tags for $UPSTREAM_REPO"
+            NEW_VERSION=$(fetch_dockerhub_version "$UPSTREAM_REPO" "$DOCKERHUB_FILTER" "$MAJOR_VERSION" "$MINOR_VERSION") || {
+                warn "  No matching Docker Hub tag found (or fetch failed) for $UPSTREAM_REPO — check version pins"
                 NEW_VERSION=""
             }
             ;;
@@ -405,7 +437,12 @@ for addon_dir in */; do
         continue
     }
 
-    CONFIG_VERSION=$(compute_config_version "$NEW_VERSION" "$CONFIG_EXTRACT" "$BUILD_SUFFIX")
+    CONFIG_VERSION=$(compute_config_version "$NEW_VERSION" "$CONFIG_EXTRACT" "")
+    if [ -n "$BUILD_SUFFIX" ]; then
+        # An upstream bump supersedes any local build_suffix — the local
+        # rebuild counter never survives an upstream release.
+        log "  Clearing local build_suffix '${BUILD_SUFFIX}' (superseded by upstream bump)"
+    fi
     TAG_VERSION=$(compute_tag_version "$NEW_VERSION" "$TAG_KEEP_V")
 
     IMAGE_PREFIX=$(get_image_prefix "$addon_dir" "$TAG_STRATEGY")
@@ -432,7 +469,7 @@ for addon_dir in */; do
             --version "$NEW_VERSION" \
             --prev-version "$CURRENT_VERSION" \
             --lsio "$LSIO" \
-            --build-suffix "$BUILD_SUFFIX" \
+            --build-suffix="${BUILD_SUFFIX}" \
             --app-name "$APP_NAME" \
             --url-file "$URL_FILE" 2> /dev/null); then
             NOTES_URL=$(cat "$URL_FILE" 2> /dev/null || true)
@@ -453,7 +490,7 @@ for addon_dir in */; do
 
     if [ "$DRY_RUN" != "true" ]; then
         DATE=$(date '+%Y-%m-%d')
-        jq --arg d "$DATE" --arg v "$NEW_VERSION" '.last_update = $d | .upstream_version = $v' "$UPDATER_FILE" > tmp.json && mv tmp.json "$UPDATER_FILE"
+        jq --arg d "$DATE" --arg v "$NEW_VERSION" 'del(.build_suffix) | .last_update = $d | .upstream_version = $v' "$UPDATER_FILE" > tmp.json && mv tmp.json "$UPDATER_FILE"
 
         update_build_json "$addon_dir" "$TAG_STRATEGY" "$IMAGE_PREFIX" "$TAG_VERSION" "$TAG_SUFFIX"
 

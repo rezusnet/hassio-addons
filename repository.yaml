@@ -1,0 +1,4 @@
+# https://developers.home-assistant.io/docs/add-ons/repository/
+name: HA Add-ons by rezusnet
+url: https://github.com/rezusnet/hassio-addons
+maintainer: rezusnet

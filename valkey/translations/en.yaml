@@ -1,0 +1,34 @@
+configuration:
+  TZ:
+    name: Timezone
+    description: Timezone for the server (e.g. Europe/Amsterdam), leave empty for UTC.
+  password:
+    name: Password
+    description: Password clients must provide with AUTH before running commands, leave empty to disable authentication.
+  port:
+    name: Port
+    description: TCP port Valkey listens on inside the container; keep the default 6379 since the host port mapping and the built-in health check are fixed to 6379.
+  databases:
+    name: Databases
+    description: Number of logical databases, numbered from 0 to one less than this value.
+  save_enabled:
+    name: RDB persistence
+    description: Periodically save RDB snapshots to /data/dump.rdb.
+  maxmemory:
+    name: Max memory
+    description: Memory usage limit (e.g. 256mb or 1gb), leave empty for unlimited memory.
+  maxmemory_policy:
+    name: Eviction policy
+    description: Which keys are evicted when the max memory limit is reached.
+  env_vars:
+    name: Environment variables
+    description: Additional environment variables passed to the server as name/value pairs.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+network:
+  6379/tcp: Valkey/Redis compatible port exposed on the host.

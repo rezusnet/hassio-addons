@@ -11,5 +11,6 @@
   "upstream_repo": "filebrowser/filebrowser",
   "upstream_version": "v2.63.23",
   "app_repo": "filebrowser/filebrowser",
-  "app_name": "File Browser"
+  "app_name": "File Browser",
+  "build_suffix": ".1"
 }

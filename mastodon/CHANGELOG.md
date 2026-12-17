@@ -1,4 +1,12 @@
 <!-- markdownlint-disable -->
+
+## 4.7.2-ls214.1 (2026-12-17)
+
+- Fix `build.json` pinning Mastodon 4.5.9 while the add-on version claimed 4.7.2-ls214: builds now track the latest upstream image, matching the `lsio-latest` update strategy.
+- Correct documentation: fixed host ports under host networking, PostgreSQL prerequisite, privileges note.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
 ## 4.7.2-ls214 (2026-09-25)

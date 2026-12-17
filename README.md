@@ -59,15 +59,20 @@ https://github.com/rezusnet/hassio-addons
 3. Click **Start**
 4. Access via the sidebar (Ingress) or at `<your-ip>:<port>`
 
+## Documentation
+
+- **Per add-on:** the **Documentation** tab in Home Assistant (each add-on folder's `DOCS.md`) and the add-on's [catalog entry](https://github.com/rezusnet/hassio-addons/wiki/Add-on-Catalog).
+- **Repository wiki:** [github.com/rezusnet/hassio-addons/wiki](https://github.com/rezusnet/hassio-addons/wiki) — add-on catalog, installation, troubleshooting, and the full development guides (structure, manifest, Dockerfile pattern, updater pipeline, CI, HA patterns).
+
 ## Developing Addons
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for full development guidelines.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) — the quick reference that links into the [development guides on the wiki](https://github.com/rezusnet/hassio-addons/wiki).
 
 ### CI/CD Pipeline
 
 - **Push to master** with `config.*` changes triggers the builder
 - **PRs** are validated: linted + test-built (no push)
-- **Super-Linter** runs shellcheck, hadolint, markdownlint, shfmt, gitleaks, jscpd on changed files
+- **Super-Linter** runs shellcheck, hadolint, markdownlint, gitleaks on changed files; shfmt runs in the lint-changes job (details: [CI Workflows](https://github.com/rezusnet/hassio-addons/wiki/CI-Workflows))
 - **CodeQL** scans GitHub Actions workflows for security issues
 - **OpenSSF Scorecard** evaluates repo security posture
 - **Scheduled** updater checks upstream for new versions and triggers builder

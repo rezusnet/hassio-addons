@@ -24,20 +24,20 @@ You can create multiple libraries (e.g., one for audiobooks, one for podcasts) a
 
 **Audio:**
 
-| Format | Notes |
-|--------|-------|
-| MP3 | Universally supported. Some seeking issues with very long files. |
-| M4B, M4A | Convenient: one file per book with chapter support. |
-| FLAC, OGG, OPUS | Supported via ffprobe. Opus works for streaming but Apple devices cannot download for offline playback. |
-| Any audio format | If ffprobe can detect it, Audiobookshelf can use it. |
+| Format           | Notes                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------- |
+| MP3              | Universally supported. Some seeking issues with very long files.                                        |
+| M4B, M4A         | Convenient: one file per book with chapter support.                                                     |
+| FLAC, OGG, OPUS  | Supported via ffprobe. Opus works for streaming but Apple devices cannot download for offline playback. |
+| Any audio format | If ffprobe can detect it, Audiobookshelf can use it.                                                    |
 
 **Ebooks:**
 
-| Format | Progress tracking |
-|--------|-------------------|
-| EPUB | Full support |
-| PDF | Supported |
-| CBR, CBZ | Supported |
+| Format     | Progress tracking             |
+| ---------- | ----------------------------- |
+| EPUB       | Full support                  |
+| PDF        | Supported                     |
+| CBR, CBZ   | Supported                     |
 | AZW3, MOBI | Limited, no progress tracking |
 
 ### Directory Structure
@@ -87,66 +87,74 @@ All options are configured in the Home Assistant add-on **Configuration** tab.
 
 ### Library Paths
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `audiobooks_path` | string | `/media/audiobooks` | Directory for audiobook files. Create as a library in the web UI after first launch. |
-| `podcasts_path` | string | `/media/podcasts` | Directory for podcast files. Create as a library in the web UI after first launch. |
-| `backup_path` | string | _(empty)_ | Custom path for database backups. When empty, backups are stored in the add-on config volume (`/data/metadata/backups`). |
+| Option            | Type   | Default             | Description                                                                                                              |
+| ----------------- | ------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `audiobooks_path` | string | `/media/audiobooks` | Directory for audiobook files. Create as a library in the web UI after first launch.                                     |
+| `podcasts_path`   | string | `/media/podcasts`   | Directory for podcast files. Create as a library in the web UI after first launch.                                       |
+| `backup_path`     | string | _(empty)_           | Custom path for database backups. When empty, backups are stored in the add-on config volume (`/data/metadata/backups`). |
 
 ### Podcast
 
-| Option | Type | Default | Env var | Description |
-|--------|------|---------|---------|-------------|
-| `podcast_download_timeout` | int (1–300) | `30` | `PODCAST_DOWNLOAD_TIMEOUT` | Timeout in seconds to wait for a podcast RSS feed download to start. |
-| `max_failed_episode_checks` | int | `24` | `MAX_FAILED_EPISODE_CHECKS` | Maximum consecutive failed episode auto-download checks before auto-download is disabled for a podcast. Set to `0` to never auto-disable. Leave empty to use the upstream default (24). |
+| Option                      | Type        | Default | Env var                     | Description                                                                                                                                                                             |
+| --------------------------- | ----------- | ------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `podcast_download_timeout`  | int (1–300) | `30`    | `PODCAST_DOWNLOAD_TIMEOUT`  | Timeout in seconds to wait for a podcast RSS feed download to start.                                                                                                                    |
+| `max_failed_episode_checks` | int         | `24`    | `MAX_FAILED_EPISODE_CHECKS` | Maximum consecutive failed episode auto-download checks before auto-download is disabled for a podcast. Set to `0` to never auto-disable. Leave empty to use the upstream default (24). |
 
 ### Network
 
-| Option | Type | Default | Env var | Description |
-|--------|------|---------|---------|-------------|
-| `router_base_path` | string | `/audiobookshelf` | `ROUTER_BASE_PATH` | Base URL path prefix for all routes. Change only if you use a reverse proxy serving Audiobookshelf under a different subpath. The default `/audiobookshelf` works with direct port access. |
-| `allow_cors` | bool | `false` | `ALLOW_CORS` | Enable Cross-Origin Resource Sharing. Needed if a separate web app or browser extension accesses the Audiobookshelf API. |
-| `exp_proxy_support` | bool | `false` | `EXP_PROXY_SUPPORT` | Enable experimental proxy support. Respects `HTTP_PROXY`/`HTTPS_PROXY` environment variables for outbound requests. **Warning:** This also disables the SSRF request filter. |
+| Option              | Type   | Default           | Env var             | Description                                                                                                                                                                                |
+| ------------------- | ------ | ----------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `router_base_path`  | string | `/audiobookshelf` | `ROUTER_BASE_PATH`  | Base URL path prefix for all routes. Change only if you use a reverse proxy serving Audiobookshelf under a different subpath. The default `/audiobookshelf` works with direct port access. |
+| `allow_cors`        | bool   | `false`           | `ALLOW_CORS`        | Enable Cross-Origin Resource Sharing. Needed if a separate web app or browser extension accesses the Audiobookshelf API.                                                                   |
+| `exp_proxy_support` | bool   | `false`           | `EXP_PROXY_SUPPORT` | Enable experimental proxy support. Respects `HTTP_PROXY`/`HTTPS_PROXY` environment variables for outbound requests. **Warning:** This also disables the SSRF request filter.               |
 
 ### Security
 
-| Option | Type | Default | Env var | Description |
-|--------|------|---------|---------|-------------|
-| `allow_iframe` | bool | `true` | `ALLOW_IFRAME` | Allow the UI to be embedded in iframes. Enabled by default for HA iframe panels and Dashboard cards. |
-| `disable_ssrf_filter` | bool | `false` | `DISABLE_SSRF_REQUEST_FILTER` | Disable Server-Side Request Forgery protection. May be needed if self-hosting podcasts on the same server. |
-| `ssrf_whitelist` | string | _(empty)_ | `SSRF_REQUEST_FILTER_WHITELIST` | Comma-separated domain hostnames to exclude from the SSRF filter (e.g., `localhost,internal.example.com`). Only effective when the SSRF filter is enabled. |
-| `rate_limit_auth_window` | int | `600000` | `RATE_LIMIT_AUTH_WINDOW` | Rate limiting window in **milliseconds** for authentication endpoints. Default is 10 minutes. Leave empty to use the upstream default. |
-| `rate_limit_auth_max` | int | `40` | `RATE_LIMIT_AUTH_MAX` | Maximum authentication attempts per IP within the rate limit window. Set to `0` to disable rate limiting entirely. Leave empty for the upstream default. |
-| `access_token_expiry` | int | `3600` | `ACCESS_TOKEN_EXPIRY` | Access token expiration in **seconds**. Default is 1 hour. Shorter values are more secure but require more frequent re-authentication. Leave empty for the upstream default. |
-| `refresh_token_expiry` | int | `2592000` | `REFRESH_TOKEN_EXPIRY` | Refresh token expiration in **seconds**. Default is 30 days. Leave empty for the upstream default. |
+| Option                   | Type   | Default   | Env var                         | Description                                                                                                                                                                  |
+| ------------------------ | ------ | --------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `allow_iframe`           | bool   | `true`    | `ALLOW_IFRAME`                  | Allow the UI to be embedded in iframes. Enabled by default for HA iframe panels and Dashboard cards.                                                                         |
+| `disable_ssrf_filter`    | bool   | `false`   | `DISABLE_SSRF_REQUEST_FILTER`   | Disable Server-Side Request Forgery protection. May be needed if self-hosting podcasts on the same server.                                                                   |
+| `ssrf_whitelist`         | string | _(empty)_ | `SSRF_REQUEST_FILTER_WHITELIST` | Comma-separated domain hostnames to exclude from the SSRF filter (e.g., `localhost,internal.example.com`). Only effective when the SSRF filter is enabled.                   |
+| `rate_limit_auth_window` | int    | `600000`  | `RATE_LIMIT_AUTH_WINDOW`        | Rate limiting window in **milliseconds** for authentication endpoints. Default is 10 minutes. Leave empty to use the upstream default.                                       |
+| `rate_limit_auth_max`    | int    | `40`      | `RATE_LIMIT_AUTH_MAX`           | Maximum authentication attempts per IP within the rate limit window. Set to `0` to disable rate limiting entirely. Leave empty for the upstream default.                     |
+| `access_token_expiry`    | int    | `3600`    | `ACCESS_TOKEN_EXPIRY`           | Access token expiration in **seconds**. Default is 1 hour. Shorter values are more secure but require more frequent re-authentication. Leave empty for the upstream default. |
+| `refresh_token_expiry`   | int    | `2592000` | `REFRESH_TOKEN_EXPIRY`          | Refresh token expiration in **seconds**. Default is 30 days. Leave empty for the upstream default.                                                                           |
 
 ### Media Delivery
 
-| Option | Type | Default | Env var | Description |
-|--------|------|---------|---------|-------------|
+| Option        | Type | Default | Env var       | Description                                                                                                                             |
+| ------------- | ---- | ------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `use_x_accel` | bool | `false` | `USE_X_ACCEL` | Enable Nginx `X-Accel-Redirect` headers for optimized file serving. Enable only if using an Nginx reverse proxy in front of the add-on. |
 
 ### Advanced
 
-| Option | Type | Default | Env var | Description |
-|--------|------|---------|---------|-------------|
-| `skip_binaries_check` | bool | `false` | `SKIP_BINARIES_CHECK` | Skip the automatic ffmpeg/ffprobe binary download and version check at startup. The upstream Docker image already includes these. |
-| `query_logging` | string | _(empty)_ | `QUERY_LOGGING` | SQL query logging level. Set to `log` to log all SQL queries, or `benchmark` to log queries with execution times. Leave empty for no logging. Useful for debugging performance issues. |
-| `sqlite_cache_size` | int | _(empty)_ | `SQLITE_CACHE_SIZE` | Set the `cache_size` pragma for the SQLite database. Controls the number of database pages held in memory. Higher values use more RAM but can improve query performance. Leave empty for the SQLite default. |
-| `sqlite_mmap_size` | int | _(empty)_ | `SQLITE_MMAP_SIZE` | Set the `mmap_size` pragma for the SQLite database. Memory-mapped I/O can improve read performance on supported systems. Leave empty for the SQLite default. |
-| `sqlite_temp_store` | int (0–3) | _(empty)_ | `SQLITE_TEMP_STORE` | Set the `temp_store` pragma: `0` or `1` = file-based temp storage, `2` or `3` = memory-based. Leave empty for the SQLite default. |
-| `env_vars` | list | `[]` | _(varies)_ | Custom environment variables passed directly to Audiobookshelf. Each entry has a `name` and optional `value`. Useful for setting variables not exposed as dedicated options (e.g., `TZ`, `HTTP_PROXY`). |
+| Option                | Type      | Default   | Env var               | Description                                                                                                                                                                                                  |
+| --------------------- | --------- | --------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `skip_binaries_check` | bool      | `false`   | `SKIP_BINARIES_CHECK` | Skip the automatic ffmpeg/ffprobe binary download and version check at startup. The upstream Docker image already includes these.                                                                            |
+| `query_logging`       | string    | _(empty)_ | `QUERY_LOGGING`       | SQL query logging level. Set to `log` to log all SQL queries, or `benchmark` to log queries with execution times. Leave empty for no logging. Useful for debugging performance issues.                       |
+| `sqlite_cache_size`   | int       | _(empty)_ | `SQLITE_CACHE_SIZE`   | Set the `cache_size` pragma for the SQLite database. Controls the number of database pages held in memory. Higher values use more RAM but can improve query performance. Leave empty for the SQLite default. |
+| `sqlite_mmap_size`    | int       | _(empty)_ | `SQLITE_MMAP_SIZE`    | Set the `mmap_size` pragma for the SQLite database. Memory-mapped I/O can improve read performance on supported systems. Leave empty for the SQLite default.                                                 |
+| `sqlite_temp_store`   | int (0–3) | _(empty)_ | `SQLITE_TEMP_STORE`   | Set the `temp_store` pragma: `0` or `1` = file-based temp storage, `2` or `3` = memory-based. Leave empty for the SQLite default.                                                                            |
+| `env_vars`            | list      | `[]`      | _(varies)_            | Custom environment variables passed directly to Audiobookshelf. Each entry has a `name` and optional `value`. Useful for setting variables not exposed as dedicated options (e.g., `TZ`, `HTTP_PROXY`).      |
 
 ### Auto-managed Variables
 
 The following environment variables are set automatically by the add-on and cannot be overridden through configuration:
 
-| Env var | Value | Purpose |
-|---------|-------|---------|
-| `CONFIG_PATH` | `/data/config` | Database and settings. Must be on local storage. |
-| `METADATA_PATH` | `/data/metadata` | Cache, streams, covers, downloads, logs. |
-| `PORT` | `8133` | Listening port. Fixed for the add-on. |
-| `SOURCE` | `docker` | Installation source identifier. |
+| Env var         | Value            | Purpose                                          |
+| --------------- | ---------------- | ------------------------------------------------ |
+| `CONFIG_PATH`   | `/data/config`   | Database and settings. Must be on local storage. |
+| `METADATA_PATH` | `/data/metadata` | Cache, streams, covers, downloads, logs.         |
+| `PORT`          | `8133`           | Listening port. Fixed for the add-on.            |
+| `SOURCE`        | `docker`         | Installation source identifier.                  |
+
+---
+
+## Ports
+
+| Container Port | Host Port | Purpose        |
+| -------------- | --------- | -------------- |
+| `8133/tcp`     | `8133`    | Web UI and API |
 
 ---
 
@@ -154,11 +162,11 @@ The following environment variables are set automatically by the add-on and cann
 
 The add-on maps the following Home Assistant directories with read/write access:
 
-| HA directory | Container path | Typical use |
-|-------------|---------------|-------------|
-| Add-on config | `/data` | Database, settings, metadata |
-| Media | `/media` | Audiobooks, podcasts |
-| Share | `/share` | Alternative media storage, backups |
+| HA directory  | Container path | Typical use                        |
+| ------------- | -------------- | ---------------------------------- |
+| Add-on config | `/data`        | Database, settings, metadata       |
+| Media         | `/media`       | Audiobooks, podcasts               |
+| Share         | `/share`       | Alternative media storage, backups |
 
 Upload files via the **Samba** add-on, **Filebrowser** add-on, or SSH. Then set the library path in the Audiobookshelf web UI to the **container path** (e.g., `/media/audiobooks`), not the host path.
 

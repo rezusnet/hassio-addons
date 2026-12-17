@@ -1,0 +1,43 @@
+configuration:
+  PGID:
+    name: Group ID
+    description: Group ID (GID) used for file permissions.
+  PUID:
+    name: User ID
+    description: User ID (UID) used for file permissions.
+  TZ:
+    name: Timezone
+    description: Timezone used by Bookshelf (e.g., Europe/Berlin); leave empty for the system default.
+  cifsdomain:
+    name: SMB Domain
+    description: Domain of the SMB/CIFS network share, if one is required.
+  cifspassword:
+    name: SMB Password
+    description: Password for the SMB/CIFS network share.
+  cifsusername:
+    name: SMB Username
+    description: Username for the SMB/CIFS network share.
+  data_location:
+    name: Data Location
+    description: Path where Bookshelf stores its configuration and database (e.g., /share/bookshelf).
+  env_vars:
+    name: Environment Variables
+    description: Custom environment variables passed to Bookshelf as name/value pairs.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+  localdisks:
+    name: Local Disks
+    description: Comma-separated list of local disks to mount (e.g., sda1,sdb1).
+  metadata_url:
+    name: Metadata URL
+    description: URL of a self-hosted rreading-glasses instance; leave empty to use the public metadata service.
+  networkdisks:
+    name: Network Disks
+    description: Comma-separated list of SMB/CIFS shares to mount (e.g., //SERVER/SHARE).
+network:
+  8787/tcp: Web interface port.
