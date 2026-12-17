@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 3.1.0.5799-ls173 (2026-12-17)
+
+Upstream image rebuild (`3.1.0.5799-ls172` → `3.1.0.5799-ls173`) — packaging / base-image refresh, no application changes (Prowlarr **3.1.0.5799**).
+
+
 ## 3.1.0.5799-ls172 (2026-12-10)
 
 Updated to upstream Prowlarr **3.1.0.5799** (image `3.1.0.5799-ls172`):
