@@ -1,13 +1,13 @@
 {
   "github_beta": false,
-  "last_update": "2026-12-17",
+  "last_update": "2026-12-18",
   "paused": false,
   "repository": "rezusnet/hassio-addons",
   "slug": "opencode",
   "source": "github",
   "tag_strategy": "dockerfile",
   "upstream_repo": "anomalyco/opencode",
-  "upstream_version": "v2.6.0",
+  "upstream_version": "v2.6.3",
   "app_repo": "anomalyco/opencode",
   "app_name": "OpenCode"
 }
