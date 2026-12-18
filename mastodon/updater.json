@@ -1,12 +1,12 @@
 {
-  "last_update": "2026-12-15",
+  "last_update": "2026-12-18",
   "paused": false,
   "repository": "rezusnet/hassio-addons",
   "slug": "mastodon",
   "source": "github",
   "tag_strategy": "lsio-latest",
   "upstream_repo": "linuxserver/docker-mastodon",
-  "upstream_version": "v5.0.2-ls232",
+  "upstream_version": "v5.0.3-ls233",
   "app_repo": "mastodon/mastodon",
   "app_name": "Mastodon"
 }
