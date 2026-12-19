@@ -1,6 +1,12 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 3.5.1 (2026-12-19)
+
+- Update to upstream v3.5.1
+- Upstream release notes: https://www.mail-archive.com/search?l=haproxy%40formilux.org&q=%223.5.1%22
+
+
 ## 3.2.29 (2026-12-18)
 
 - Update to upstream v3.2.29

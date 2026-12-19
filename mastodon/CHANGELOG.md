@@ -1,6 +1,79 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 5.0.4-ls234 (2026-12-19)
+
+Updated to upstream Mastodon **5.0.4** (image `v5.0.4-ls234`):
+
+<h1><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./lib/assets/wordmark.dark.png?raw=true">
+  <source media="(prefers-color-scheme: light)" srcset="./lib/assets/wordmark.light.png?raw=true">
+  <img alt="Mastodon" src="./lib/assets/wordmark.light.png?raw=true" height="34">
+</picture></h1>
+
+### Upgrade overview
+
+This release contains upgrade notes that deviate from the norm:
+
+ℹ️ Requires assets recompilation
+
+For more information, view the complete release notes and scroll down to the upgrade instructions section.
+
+### Changelog
+
+### Security
+- Update Node.js version in containers to 26.15.1 to fix [a critical vulnerability](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability). If you are not using the official containers and run Node.js 26, please update your Node.js version to get the fix.
+
+### Fixed
+
+- Fix images in media gallery grid are stacked vertically (#42435 by @diondiondion)
+- Fix bad contrast in highlighted search suggestions (#42442 by @diondiondion)
+- Fix missing back button on search page/column (#42438 by @diondiondion)
+- Fix column title focus ring shown in cases it should not (#42425 by @diondiondion)
+
+### Upgrade notes
+
+To get the code for v5.0.4, use `git fetch && git checkout v5.0.4`.
+
+> [!NOTE]
+> As always, make sure you have backups of the database before performing any upgrades. If you are using docker-compose, this is how a backup command might look: `docker exec mastodon_db_1 pg_dump -Fc -U postgres postgres > name_of_the_backup.dump`
+
+### Dependencies
+
+External dependencies have not changed since v5.0.0.
+
+- Ruby: 4.0
+- PostgreSQL: 14 or newer
+- Elasticsearch (recommended, for full-text search): 7.x (OpenSearch should also work)
+- LibreTranslate (optional, for translations): 1.3.3 or newer
+- Redis: 7.2 or newer
+- Node: 24 or newer
+- libvips: 8.13 or newer
+- FFMpeg: 5.1 or newer
+
+### Update steps
+
+The following instructions are for updating from 5.0.3.
+
+If you are upgrading directly from an earlier release, please carefully read the upgrade notes for the skipped releases as well, as they often require extra steps such as database migrations. In particular, it is very important to read the [5.0.0 release notes](https://github.com/mastodon/mastodon/releases/tag/v5.0.0).
+
+### Non-Docker
+
+> [!TIP]
+> The `charlock_holmes` gem may fail to build on some systems with recent versions of gcc.
+If you run into this issue, try `BUNDLE_BUILD__CHARLOCK_HOLMES="--with-cxxflags=-std=c++17" bundle install`.
+
+1. Install dependencies with `bundle install` and `yarn install --immutable`
+2. Precompile the assets: `RAILS_ENV=production bundle exec rails assets:precompile`
+3. Restart all Mastodon processes.
+
+### When using Docker
+
+1. Restart all Mastodon processes.
+
+[Full release notes](https://github.com/mastodon/mastodon/releases/tag/v5.0.4)
+
+
 ## 5.0.3-ls233 (2026-12-18)
 
 Updated to upstream Mastodon **5.0.3** (image `v5.0.3-ls233`):
