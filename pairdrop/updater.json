@@ -1,12 +1,12 @@
 {
-  "last_update": "2026-12-13",
+  "last_update": "2026-12-20",
   "paused": false,
   "repository": "rezusnet/hassio-addons",
   "slug": "pairdrop",
   "source": "github",
   "tag_strategy": "lsio-latest",
   "upstream_repo": "linuxserver/docker-pairdrop",
-  "upstream_version": "v1.11.3-ls152",
+  "upstream_version": "v1.11.3-ls153",
   "app_repo": "schlagmichdoch/PairDrop",
   "app_name": "PairDrop"
 }

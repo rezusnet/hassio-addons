@@ -1,6 +1,48 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## develop-5.0.0.3190-ls218 (2026-12-20)
+
+Updated to upstream Sonarr **5.0.0.3190** (image `develop-5.0.0.3190-ls218`):
+
+<!-- Release notes generated using configuration in .github/release.yml at f8e9c8e6c363f4d8a225332f772afcff858f1109 -->
+
+### What's Changed
+### Changes
+* Translations update from Servarr Weblate by @ServarrAdmin in https://github.com/Sonarr/Sonarr/pull/9404
+* Fixed: Indexers disabled longer than Retry-After by @bakerboy448 in https://github.com/Sonarr/Sonarr/pull/9362
+* Fix key uniqueness for series delete and organize modals by @mynameisbogdan in https://github.com/Sonarr/Sonarr/pull/9402
+* Bump .NET to 10.0.16 by @mynameisbogdan in https://github.com/Sonarr/Sonarr/pull/9406
+* Hide Slack webhook URLs in logs by @jayhemnani9910 in https://github.com/Sonarr/Sonarr/pull/9409
+* New: MDBList Import List by @linaspurinis in https://github.com/Sonarr/Sonarr/pull/9281
+* New: Custom OIDC Provider name for login button by @GiorgioMendieta in https://github.com/Sonarr/Sonarr/pull/9326
+* Prevent update check failures from stopping all health checks from running by @kris-anderson in https://github.com/Sonarr/Sonarr/pull/9334
+* Proxy health check failing when Sonarr's services return an error by @kris-anderson in https://github.com/Sonarr/Sonarr/pull/9335
+* Fixed: Slow mount health check with large libraries by @AtakanUk in https://github.com/Sonarr/Sonarr/pull/9356
+* Fixed: Stack TheTVDB source details on small screens by @NickWick13 in https://github.com/Sonarr/Sonarr/pull/9390
+* Fixed: Season and episode monitored status not updating after toggling a season by @ljlongwing in https://github.com/Sonarr/Sonarr/pull/9400
+* Statistics chart fixes by @chodeus in https://github.com/Sonarr/Sonarr/pull/9411
+* Fixed: Episode order when selecting episodes for multiple files in Manual Import by @Ugoyo in https://github.com/Sonarr/Sonarr/pull/9414
+* New: Write original language to Kodi (XBMC) / Emby series NFO by @sfmeijer in https://github.com/Sonarr/Sonarr/pull/9422
+* Fixed: Slow housekeeping when cleaning up conflicting metadata files by @markus101 in https://github.com/Sonarr/Sonarr/pull/9429
+* Fixed: Email notifications failing on macOS by @markus101 in https://github.com/Sonarr/Sonarr/pull/9431
+* Fixed: Parsing release names with multiple alternate titles by @markus101 in https://github.com/Sonarr/Sonarr/pull/9432
+
+### New Contributors
+* @linaspurinis made their first contribution in https://github.com/Sonarr/Sonarr/pull/9281
+* @GiorgioMendieta made their first contribution in https://github.com/Sonarr/Sonarr/pull/9326
+* @kris-anderson made their first contribution in https://github.com/Sonarr/Sonarr/pull/9334
+* @AtakanUk made their first contribution in https://github.com/Sonarr/Sonarr/pull/9356
+* @NickWick13 made their first contribution in https://github.com/Sonarr/Sonarr/pull/9390
+* @chodeus made their first contribution in https://github.com/Sonarr/Sonarr/pull/9411
+* @Ugoyo made their first contribution in https://github.com/Sonarr/Sonarr/pull/9414
+* @sfmeijer made their first contribution in https://github.com/Sonarr/Sonarr/pull/9422
+
+**Full Changelog**: https://github.com/Sonarr/Sonarr/compare/v5.0.0.3119...v5.0.0.3190
+
+[Full release notes](https://github.com/Sonarr/Sonarr/releases/tag/v5.0.0.3190)
+
+
 ## 4.0.20.3014-ls10 (2026-12-19)
 
 Upstream image rebuild (`4.0.20.3014-ls9` → `4.0.20.3014-ls10`) — packaging / base-image refresh, no application changes (Sonarr **4.0.20.3014**).
