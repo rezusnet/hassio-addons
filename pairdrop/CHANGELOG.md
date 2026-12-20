@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 1.11.3-ls153 (2026-12-20)
+
+Upstream image rebuild (`v1.11.3-ls152` → `v1.11.3-ls153`) — packaging / base-image refresh, no application changes (PairDrop **1.11.3**).
+
+
 ## 1.11.3-ls152 (2026-12-13)
 
 Upstream image rebuild (`v1.11.3-ls151` → `v1.11.3-ls152`) — packaging / base-image refresh, no application changes (PairDrop **1.11.3**).
