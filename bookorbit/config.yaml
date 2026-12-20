@@ -1,0 +1,67 @@
+arch:
+  - aarch64
+  - amd64
+description: >-
+  Self-hosted library management and reading platform: ebooks, PDFs, comics,
+  audiobooks and DJVU in one space. Manage your collection with a web UI,
+  read in-browser with progress tracking, fetch books with a built-in search,
+  generate covers and metadata, sync to Kobo and KOReader. Requires an
+  external PostgreSQL database with pgvector (e.g. a PostgreSQL community
+  add-on).
+environment:
+  PGID: "0"
+  PUID: "0"
+homeassistant: 2025.5.0
+icon: icon.png
+image: ghcr.io/rezusnet/bookorbit-{arch}
+init: true
+map:
+  - addon_config:rw
+  - media:rw
+name: BookOrbit
+options:
+  PGID: 0
+  PUID: 0
+  books_path: /media/books
+  db_host: ""
+  db_name: bookorbit
+  db_password: ""
+  db_port: 5432
+  db_user: bookorbit
+  app_url: ""
+  jwt_secret: ""
+  setup_bootstrap_token: ""
+  TZ: ""
+  node_max_old_space_size: 1024
+  trust_proxy: ""
+  disable_local_auth: false
+  env_vars: []
+panel_admin: true
+panel_icon: mdi:book-open-variant
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: BookOrbit web UI and API
+schema:
+  PGID: int
+  PUID: int
+  books_path: str
+  db_host: str
+  db_name: str
+  db_password: password
+  db_port: port
+  db_user: str
+  app_url: str
+  jwt_secret: password
+  setup_bootstrap_token: password
+  TZ: str?
+  node_max_old_space_size: int(256,65536)
+  trust_proxy: str?
+  disable_local_auth: bool
+  env_vars:
+    - name: match(^[A-Za-z0-9_]+$)
+      value: str?
+slug: bookorbit
+url: https://bookorbit.app
+version: "3.13.0"
+watchdog: true
