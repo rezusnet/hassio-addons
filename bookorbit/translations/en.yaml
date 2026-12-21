@@ -1,0 +1,58 @@
+configuration:
+  PGID:
+    name: Group ID
+    description: Group ID (GID) used for files written by the application. 0 uses the container default.
+  PUID:
+    name: User ID
+    description: User ID (UID) used for files written by the application. 0 uses the container default.
+  books_path:
+    name: Books Path
+    description: Library folder on the media share (default /media/books); the app sees it as /books — create a library pointing at /books in the web UI.
+  db_host:
+    name: Database Host
+    description: PostgreSQL hostname with pgvector (e.g. core-postgres from a PostgreSQL community add-on, or an external server address). Required.
+  db_port:
+    name: Database Port
+    description: PostgreSQL port (default 5432).
+  db_user:
+    name: Database User
+    description: PostgreSQL user for the BookOrbit database (default bookorbit).
+  db_name:
+    name: Database Name
+    description: PostgreSQL database name (default bookorbit).
+  db_password:
+    name: Database Password
+    description: Password of the PostgreSQL user. Required.
+  app_url:
+    name: Application URL
+    description: Public URL of this add-on (e.g. http://192.168.1.1:3000). Used for emails, Kobo endpoints and OIDC. Required.
+  jwt_secret:
+    name: JWT Secret
+    description: Signing key for login tokens. Auto-generated on first start if empty; set a stable value to survive data loss and multi-instance setups.
+  setup_bootstrap_token:
+    name: Setup Bootstrap Token
+    description: One-time token that seeds the setup wizard. Auto-generated if empty; paste it as x-setup-token when completing first-run setup.
+  TZ:
+    name: Timezone
+    description: IANA timezone for dates and scheduling (empty uses UTC).
+  node_max_old_space_size:
+    name: Node Heap Size
+    description: Node.js JavaScript heap limit in MB (default 1024). Raise for very large libraries (250K+ books).
+  trust_proxy:
+    name: Trust Proxy
+    description: TRUST_PROXY value for reverse-proxy deployments (true, yes, or a proxy IP/CIDR). Empty disables.
+  disable_local_auth:
+    name: Disable Local Auth
+    description: Turn off local username/password auth so only SSO/OIDC providers can sign in.
+  env_vars:
+    name: Environment Variables
+    description: Custom environment variables passed to BookOrbit as name/value pairs.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+network:
+  3000/tcp: BookOrbit Web UI and API.
