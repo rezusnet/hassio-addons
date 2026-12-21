@@ -12,7 +12,7 @@
 
 [Silo](https://silo.pigsty.io) (by [Pigsty](https://pigsty.io)) is an open source S3-compatible object storage server — an active community fork of MinIO. It provides a fully compatible Amazon S3 API with a built-in web console for managing buckets, objects, and access policies.
 
-This add-on is based on the [pgsty/minio](https://hub.docker.com/r/pgsty/minio) Docker image.
+This add-on is based on the [pgsty/silo](https://hub.docker.com/r/pgsty/silo) Docker image.
 
 **Key features:**
 
@@ -33,39 +33,4 @@ This add-on is based on the [pgsty/minio](https://hub.docker.com/r/pgsty/minio) 
 4. Start the add-on.
 5. Open the web console from the HA sidebar.
 
-## Configuration
-
-| Option          | Type     | Default        | Description                  |
-| --------------- | -------- | -------------- | ---------------------------- |
-| `access_key`    | string   | `minioadmin`   | Root access key (username)   |
-| `secret_key`    | password | `minioadmin`   | Root secret key (password)   |
-| `data_location` | string   | `/share/minio` | Storage path for objects     |
-| `TZ`            | string   |                | Timezone                     |
-| `env_vars`      | list     | `[]`           | Custom environment variables |
-
-### Example
-
-```yaml
-access_key: myaccesskey
-secret_key: mysecretkey123
-data_location: /share/minio
-TZ: Europe/Brussels
-```
-
-## Ports
-
-| Container Port | Host Port | Purpose                                           |
-| -------------- | --------- | ------------------------------------------------- |
-| 9000 (TCP)     | 19000     | S3 API endpoint — use this in client applications |
-| 9001           | 19001     | Web console — accessible via HA ingress sidebar   |
-
-## Using with other add-ons
-
-Other add-ons or services can connect to MinIO via the S3 API:
-
-- **From HA add-ons (host_network)**: `http://localhost:19000`
-- **From LAN clients**: `http://YOUR-HA-IP:19000`
-- **Access key**: your configured `access_key`
-- **Secret key**: your configured `secret_key`
-
-Compatible with `aws cli`, `mc` (MinIO Client), `s3cmd`, and any S3-compatible client library.
+Full configuration details are in the **Documentation** tab of the add-on.

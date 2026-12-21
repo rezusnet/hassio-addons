@@ -9,5 +9,6 @@
   "upstream_repo": "valkey-io/valkey",
   "upstream_version": "9.2.2",
   "app_repo": "valkey-io/valkey",
-  "app_name": "Valkey"
+  "app_name": "Valkey",
+  "minor_version": "9.1"
 }

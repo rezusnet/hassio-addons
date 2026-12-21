@@ -1,0 +1,76 @@
+configuration:
+  audiobooks_path:
+    name: Audiobooks Path
+    description: Directory containing audiobook files (default /media/audiobooks); create it as a library in the web UI after first launch.
+  podcasts_path:
+    name: Podcasts Path
+    description: Directory containing podcast files (default /media/podcasts); create it as a library in the web UI after first launch.
+  backup_path:
+    name: Backup Path
+    description: Custom directory for database backups; when empty, backups are stored in the add-on config volume (/data/metadata/backups).
+  podcast_download_timeout:
+    name: Podcast Download Timeout
+    description: Seconds to wait for a podcast RSS feed download to start (1-300, default 30).
+  max_failed_episode_checks:
+    name: Max Failed Episode Checks
+    description: Consecutive failed episode auto-download checks before auto-download is disabled for a podcast; 0 never disables, empty uses the upstream default (24).
+  allow_cors:
+    name: Allow CORS
+    description: Enable Cross-Origin Resource Sharing so separate web apps or browser extensions can access the API.
+  allow_iframe:
+    name: Allow Iframe
+    description: Allow the UI to be embedded in iframes (enabled by default for Home Assistant iframe panels and dashboard cards).
+  disable_ssrf_filter:
+    name: Disable SSRF Filter
+    description: Turn off Server-Side Request Forgery protection; may be needed when self-hosting podcasts on the same server.
+  ssrf_whitelist:
+    name: SSRF Whitelist
+    description: Comma-separated hostnames excluded from the SSRF filter, e.g. localhost,internal.example.com; only effective while the filter is enabled.
+  rate_limit_auth_window:
+    name: Auth Rate Limit Window
+    description: Rate limiting window in milliseconds for authentication endpoints (default 600000 = 10 minutes).
+  rate_limit_auth_max:
+    name: Auth Rate Limit Max
+    description: Maximum authentication attempts per IP within the rate limit window; 0 disables rate limiting, empty uses the upstream default (40).
+  access_token_expiry:
+    name: Access Token Expiry
+    description: Access token expiration in seconds (default 3600 = 1 hour).
+  refresh_token_expiry:
+    name: Refresh Token Expiry
+    description: Refresh token expiration in seconds (default 2592000 = 30 days).
+  router_base_path:
+    name: Router Base Path
+    description: Base URL path prefix for all routes (default /audiobookshelf); change only if a reverse proxy serves a different subpath.
+  exp_proxy_support:
+    name: Experimental Proxy Support
+    description: Respect HTTP_PROXY/HTTPS_PROXY environment variables for outbound requests; also disables the SSRF request filter.
+  use_x_accel:
+    name: Use X-Accel
+    description: Enable Nginx X-Accel-Redirect headers for optimized media delivery behind an Nginx reverse proxy.
+  skip_binaries_check:
+    name: Skip Binaries Check
+    description: Skip the automatic ffmpeg/ffprobe binary download and version check at startup.
+  query_logging:
+    name: Query Logging
+    description: SQL query logging level - log for all queries, benchmark to include execution times; empty disables logging.
+  sqlite_cache_size:
+    name: SQLite Cache Size
+    description: SQLite cache_size pragma - database pages held in memory; higher values use more RAM but can improve query performance. Empty uses the SQLite default.
+  sqlite_mmap_size:
+    name: SQLite Mmap Size
+    description: SQLite mmap_size pragma - memory-mapped I/O that can improve read performance. Empty uses the SQLite default.
+  sqlite_temp_store:
+    name: SQLite Temp Store
+    description: SQLite temp_store pragma - 0 or 1 stores temporary data in files, 2 or 3 in memory. Empty uses the SQLite default.
+  env_vars:
+    name: Environment Variables
+    description: Custom environment variables passed to Audiobookshelf as name/value pairs.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+network:
+  8133/tcp: Audiobookshelf Web UI and API.

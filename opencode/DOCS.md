@@ -69,6 +69,15 @@ repositories:
     path: /homeassistant/repos/hassio-addons
 ```
 
+## Ports
+
+| Container Port | Host Port | Purpose                                                    |
+| -------------- | --------- | ---------------------------------------------------------- |
+| `8080/tcp`     | —         | Landing page (internal only, not published to the host)    |
+| `8081/tcp`     | `8230`    | OpenCode web UI; also the Ingress endpoint (sidebar entry) |
+
+The landing page served on container port 8080 opens the full OpenCode UI at the published host port `8230` in a new browser tab -- OpenCode cannot run inside an iframe. For sidebar access the Home Assistant Ingress proxies into the add-on; to work in the UI, use the landing page link or `http://<your-ha-ip>:8230` directly in a full browser tab.
+
 ## Git Authentication
 
 ### SSH

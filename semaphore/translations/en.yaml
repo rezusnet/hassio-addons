@@ -1,0 +1,58 @@
+configuration:
+  admin_username:
+    name: Admin username
+    description: Login name of the first-run administrator account.
+  admin_name:
+    name: Admin display name
+    description: Display name of the first-run administrator account.
+  admin_email:
+    name: Admin email
+    description: Email address of the first-run administrator account.
+  admin_password:
+    name: Admin password
+    description: Password of the first-run administrator; if empty, a random password is generated and written to /data/semaphore/admin_credentials.txt (only used on first start).
+  max_parallel_tasks:
+    name: Maximum parallel tasks
+    description: Maximum number of tasks that can run simultaneously (1-100).
+  non_admin_can_create_project:
+    name: Non-admins can create projects
+    description: Allow non-admin users to create new projects.
+  password_login_disable:
+    name: Disable password login
+    description: Disable password-based logins; only enable this once another authentication method is configured.
+  email_alert:
+    name: Email alerts
+    description: Send task failure alerts via email.
+  email_sender:
+    name: Email sender
+    description: Sender address for alert emails.
+  email_host:
+    name: SMTP host
+    description: Hostname of the SMTP server used for alert emails.
+  email_port:
+    name: SMTP port
+    description: Port of the SMTP server used for alert emails.
+  email_username:
+    name: SMTP username
+    description: Username for authenticating with the SMTP server.
+  email_password:
+    name: SMTP password
+    description: Password for authenticating with the SMTP server.
+  email_secure:
+    name: SMTP secure
+    description: Use TLS when connecting to the SMTP server.
+  additional_requirements:
+    name: Additional requirements
+    description: Python packages (one per line) installed into the runner on every start, for example pyvmomi or dnspython.
+  env_vars:
+    name: Environment variables
+    description: Additional environment variables (name/value pairs) passed to the Semaphore server process.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+network:
+  3000/tcp: Semaphore UI web interface and API port.

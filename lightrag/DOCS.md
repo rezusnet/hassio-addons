@@ -55,6 +55,14 @@ max_async: 4
 webui_title: My Graph KB
 ```
 
+## Ports
+
+| Container Port | Host Port           | Purpose      |
+| -------------- | ------------------- | ------------ |
+| `9621/tcp`     | Disabled by default | Web UI + API |
+
+The Web UI and API listen on container port `9621`. Home Assistant Ingress (sidebar) uses this port internally, so no port mapping is needed for sidebar access; the host mapping is disabled by default and only needs to be enabled for direct LAN access to the API. The add-on maps the Home Assistant `share` directory (`/share`) read-write, which can be used for document storage.
+
 ## Storage Paths
 
 The add-on stores local data under `/data` inside the container:

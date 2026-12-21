@@ -10,5 +10,6 @@
   "upstream_repo": "advplyr/audiobookshelf",
   "upstream_version": "v3.0.0",
   "app_repo": "advplyr/audiobookshelf",
-  "app_name": "Audiobookshelf"
+  "app_name": "Audiobookshelf",
+  "build_suffix": ".1"
 }

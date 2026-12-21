@@ -1,0 +1,26 @@
+configuration:
+  access_key:
+    name: Access key
+    description: Root user name for the S3 API and the web console.
+  secret_key:
+    name: Secret key
+    description: Root password for the S3 API and the web console (change the default minioadmin).
+  data_location:
+    name: Data location
+    description: Filesystem path where objects are stored, by default /share/minio on the add-on share.
+  TZ:
+    name: Timezone
+    description: Timezone for the server (e.g. Europe/Amsterdam), leave empty for UTC.
+  env_vars:
+    name: Environment variables
+    description: Additional MinIO environment variables passed to the server as name/value pairs.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+network:
+  9000/tcp: S3 API endpoint exposed on the host (default host port 19000).
+  9001/tcp: Web console exposed on the host (default host port 19001), also available through the sidebar ingress.

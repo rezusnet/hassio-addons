@@ -1,6 +1,13 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 8.1.13.1 (2026-12-21)
+
+- Correct the AppArmor profile name to match the add-on slug.
+- Document that the host port mapping and health check are fixed to 6379.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 ## 8.1.13 (2026-12-09)
 
 Updated to upstream Valkey **8.1.13**:

@@ -24,7 +24,7 @@ homeassistant: 2025.5.0
 image: ghcr.io/rezusnet/filebrowser-{arch}
 ingress: true
 ingress_port: 8080
-init: true
+init: false
 map:
   - addon_config:rw
   - media:rw
@@ -33,7 +33,7 @@ map:
   - addons:rw
   - backup:rw
   - share:rw
-  - ssl:rw
+  - ssl
 icon: icon.png
 name: Filebrowser
 options:
@@ -78,4 +78,4 @@ schema:
 slug: filebrowser
 udev: true
 url: https://filebrowser.org
-version: "2.63.23"
+version: "2.63.23.1"

@@ -1,0 +1,47 @@
+configuration:
+  custom_packages:
+    name: Custom Packages
+    description: Extra apt packages to install at startup, e.g. ripgrep,jq.
+  dev_profile:
+    name: Dev Profiles
+    description: Development toolchains to install at startup (minimal, python, node, full); profiles can be combined.
+  env_vars:
+    name: Environment Variables
+    description: Custom environment variables passed to OpenCode as name/value pairs.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+  git_ssh_key:
+    name: Git SSH Key
+    description: OpenSSH private key used to authenticate git operations over SSH.
+  git_token:
+    name: Git Token
+    description: GitHub token used to authenticate git operations over HTTPS.
+  repositories:
+    name: Repositories
+    description: Git repositories cloned or updated in the workspace at startup; each entry has a url, optional branch, and local path.
+    fields:
+      url:
+        name: URL
+        description: Repository URL to clone.
+      branch:
+        name: Branch
+        description: Branch to check out.
+      path:
+        name: Path
+        description: Local path for the clone.
+  server_password:
+    name: Server Password
+    description: Password protecting the OpenCode web UI; leave empty for an unsecured UI.
+  TZ:
+    name: Timezone
+    description: Timezone of the container, e.g. Europe/Bucharest. Leave empty to use the system default.
+  workspace:
+    name: Workspace
+    description: Working directory for OpenCode (default /homeassistant).
+network:
+  8081/tcp: OpenCode web UI, published on host port 8230.

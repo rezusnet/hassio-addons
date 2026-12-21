@@ -757,9 +757,14 @@ jobs:
           docker run -d "${RUN_ARGS[@]}" "${IMAGE}"
 
           # Resolve the ephemeral host port assigned for the health endpoint.
+          # host_network containers publish nothing — they listen on the runner directly.
           PUBLISHED_PORT=""
-          if [ -n "${HEALTH_PORT}" ]; then
-            PUBLISHED_PORT=$(docker port "inttest-${ADDON}" "${HEALTH_PORT}/tcp" 2>/dev/null | head -1 | sed 's/^.*://')
+          if [ "${HOST_NETWORK}" = "true" ]; then
+            PUBLISHED_PORT="${HEALTH_PORT}"
+          elif [ -n "${HEALTH_PORT}" ]; then
+            PUBLISHED_PORT=$(docker port "inttest-${ADDON}" "${HEALTH_PORT}/tcp" 2>/dev/null | head -1 | sed 's/^.*://' || true)
+          fi
+          if [ -n "${PUBLISHED_PORT}" ]; then
             echo "Health endpoint: container ${HEALTH_PORT} -> host ${PUBLISHED_PORT}"
           fi
 

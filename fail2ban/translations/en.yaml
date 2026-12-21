@@ -1,0 +1,48 @@
+configuration:
+  PUID:
+    name: User ID
+    description: User ID used by the container.
+  PGID:
+    name: Group ID
+    description: Group ID used by the container.
+  TZ:
+    name: Timezone
+    description: Timezone of the add-on (e.g., Europe/Berlin).
+  VERBOSITY:
+    name: Verbosity
+    description: Container log verbosity (-v to -vvvv).
+  env_vars:
+    name: Environment variables
+    description: Custom environment variables (name/value pairs).
+    fields:
+      name:
+        name: Name
+        description: Environment variable name.
+      value:
+        name: Value
+        description: Environment variable value.
+  localdisks:
+    name: Local disks
+    description: Optional local disks to mount.
+  networkdisks:
+    name: Network disks
+    description: Optional SMB shares to mount.
+  cifsusername:
+    name: SMB username
+    description: Username used to authenticate to the SMB shares.
+  cifspassword:
+    name: SMB password
+    description: Password used to authenticate to the SMB shares.
+  cifsdomain:
+    name: SMB domain
+    description: SMB domain (or workgroup) used for the network shares.
+  log_paths:
+    name: Log paths
+    description: Named log directories to mount under /remotelogs.
+    fields:
+      name:
+        name: Name
+        description: Mount name; appears under /remotelogs/<name>.
+      path:
+        name: Path
+        description: Absolute path of the log directory on the Home Assistant host.

@@ -13,6 +13,7 @@ image: ghcr.io/rezusnet/fail2ban-{arch}
 init: false
 map:
   - addon_config:rw
+  - homeassistant_config
   - share:rw
 name: Fail2ban
 options:
@@ -31,6 +32,8 @@ panel_icon: mdi:shield-lock
 privileged:
   - NET_ADMIN
   - NET_RAW
+  - SYS_ADMIN
+  - DAC_READ_SEARCH
 schema:
   PUID: int
   PGID: int
@@ -49,4 +52,4 @@ schema:
       path: match(^/.+$)
 slug: fail2ban
 url: https://www.fail2ban.org/
-version: "1.1.0-r2-ls53"
+version: "1.1.0-r2-ls53.1"

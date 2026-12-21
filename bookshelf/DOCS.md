@@ -58,12 +58,12 @@ cifspassword: "mypassword"
 
 The add-on maps the following HA directories:
 
-| HA Path            | Container Path                   | Access     |
-| ------------------ | -------------------------------- | ---------- |
-| `/share/bookshelf` | Configurable via `data_location` | Read/Write |
-| `/media/`          | `/media/`                        | Read/Write |
-| `/share/`          | `/share/`                        | Read/Write |
-| Add-on config      | `/addon_configs/*/`              | Read/Write |
+| HA Path              | Container Path                                                                                                           | Access     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------- |
+| `/share/bookshelf`   | Configurable via `data_location`                                                                                         | Read/Write |
+| `/media/`            | `/media/`                                                                                                                | Read/Write |
+| `/share/`            | `/share/`                                                                                                                | Read/Write |
+| Add-on config folder | `/config/` (mounted via `addon_config:rw`; visible as `/addon_configs/*_bookshelf` to other add-ons and the Samba share) | Read/Write |
 
 ## Media Paths
 
@@ -87,6 +87,13 @@ Bookshelf (softcover tag) is backward compatible with existing Readarr databases
 | Port   | Protocol | Default | Description   |
 | ------ | -------- | ------- | ------------- |
 | `8787` | TCP      | `8787`  | Web interface |
+
+## Troubleshooting
+
+- UI unreachable? Check port `8787` is open on the host and not used by another add-on
+- Index refresh can be slow right after large imports — give it time before re-scanning
+- Verify mounted paths (e.g., `data_location`, `/media`, `/share`) actually exist inside the container
+- Restart the add-on after changing options so new settings take effect
 
 ## Upstream Documentation
 

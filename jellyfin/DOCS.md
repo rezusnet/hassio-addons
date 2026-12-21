@@ -175,14 +175,16 @@ DOCKER_MODS:
 
 ## Ports
 
-| Port   | Protocol | Default  | Description                                       |
-| ------ | -------- | -------- | ------------------------------------------------- |
-| `8096` | TCP      | `8096`   | HTTP web interface                                |
-| `8920` | TCP      | `8920`   | HTTPS web interface (optional, requires SSL cert) |
-| `7359` | UDP      | Disabled | Client discovery on LAN                           |
-| `1900` | UDP      | Disabled | DLNA service discovery                            |
+| Port   | Protocol | Purpose                                               |
+| ------ | -------- | ----------------------------------------------------- |
+| `8096` | TCP      | HTTP web interface (also used by the sidebar Ingress) |
+| `1900` | UDP      | SSDP/DLNA service discovery                           |
+| `7359` | UDP      | Client auto-discovery on the local network            |
+| `8920` | TCP      | HTTPS web interface (only if SSL is configured)       |
 
-The HTTP port (8096) is enabled by default. Enable other ports in the add-on Configuration tab by changing them from empty to the desired host port.
+Because the add-on runs with `host_network: true`, all of these are fixed host ports used directly on the host. The port mapping fields in the Home Assistant UI do not apply to host-network add-ons -- there is nothing to enable or remap in the add-on Configuration tab.
+
+Only 8096 is needed for basic use. DLNA (1900) and client auto-discovery (7359) additionally depend on Jellyfin's own discovery settings and multicast support on your network.
 
 ## SSL / HTTPS
 

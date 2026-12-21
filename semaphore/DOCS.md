@@ -14,7 +14,7 @@ unprivileged user. State lives in a single-file SQLite database under
 ## Getting started
 
 1. **Optional but recommended**: set `admin_password` in the add-on options
-   *before* first start.
+   _before_ first start.
 2. Start the add-on and open the web UI at `http://<host>:3000`
    (or the configured port).
 3. If you did not set `admin_password`, a random one was generated —
@@ -25,24 +25,25 @@ unprivileged user. State lives in a single-file SQLite database under
    ```
 
    Log in with it, change it in the UI, then delete the file.
+
 4. Create a **project**, add a **key store** entry (SSH key), an
    **inventory**, a **repository** and a **template** — then run it.
 
 ## Configuration
 
-| Option | Default | Description |
-| --- | --- | --- |
-| `admin_username` | `admin` | First-run admin login name. |
-| `admin_name` | `Semaphore Admin` | First-run admin display name. |
-| `admin_email` | `admin@localhost` | First-run admin email. |
-| `admin_password` | *(empty)* | First-run admin password. Empty → random password generated and written to `/data/semaphore/admin_credentials.txt`. Only used on first start. |
-| `max_parallel_tasks` | `10` | Maximum simultaneously running tasks. |
-| `non_admin_can_create_project` | `false` | Allow non-admin users to create projects. |
-| `password_login_disable` | `false` | Disable password logins (**careful**: with no other auth configured this locks everyone out). |
-| `email_alert` | `false` | Send task failure alerts via SMTP. |
-| `email_sender` / `email_host` / `email_port` / `email_username` / `email_password` / `email_secure` | *(empty)* / `587` / `true` | SMTP settings for alerts. |
-| `additional_requirements` | *(empty)* | pip requirements installed on every start (one per line) — e.g. `pyvmomi`, `dnspython`. |
-| `env_vars` | `[]` | Custom environment variables (`name`/`value`) passed to the server process — e.g. `AWS_PROFILE`, `ANSIBLE_CONFIG` overrides. |
+| Option                                                                                              | Default                    | Description                                                                                                                                   |
+| --------------------------------------------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `admin_username`                                                                                    | `admin`                    | First-run admin login name.                                                                                                                   |
+| `admin_name`                                                                                        | `Semaphore Admin`          | First-run admin display name.                                                                                                                 |
+| `admin_email`                                                                                       | `admin@localhost`          | First-run admin email.                                                                                                                        |
+| `admin_password`                                                                                    | _(empty)_                  | First-run admin password. Empty → random password generated and written to `/data/semaphore/admin_credentials.txt`. Only used on first start. |
+| `max_parallel_tasks`                                                                                | `10`                       | Maximum simultaneously running tasks.                                                                                                         |
+| `non_admin_can_create_project`                                                                      | `false`                    | Allow non-admin users to create projects.                                                                                                     |
+| `password_login_disable`                                                                            | `false`                    | Disable password logins (**careful**: with no other auth configured this locks everyone out).                                                 |
+| `email_alert`                                                                                       | `false`                    | Send task failure alerts via SMTP.                                                                                                            |
+| `email_sender` / `email_host` / `email_port` / `email_username` / `email_password` / `email_secure` | _(empty)_ / `587` / `true` | SMTP settings for alerts.                                                                                                                     |
+| `additional_requirements`                                                                           | _(empty)_                  | pip requirements installed on every start (one per line) — e.g. `pyvmomi`, `dnspython`.                                                       |
+| `env_vars`                                                                                          | `[]`                       | Custom environment variables (`name`/`value`) passed to the server process — e.g. `AWS_PROFILE`, `ANSIBLE_CONFIG` overrides.                  |
 
 Example:
 
@@ -72,14 +73,20 @@ env_vars:
 
 ## Data & backups
 
-| Data | In-container path |
-| --- | --- |
+| Data                                               | In-container path  |
+| -------------------------------------------------- | ------------------ |
 | SQLite database, `config.json`, `requirements.txt` | `/data/semaphore/` |
-| Task working directories, cloned repositories | `/data/tmp/` |
+| Task working directories, cloned repositories      | `/data/tmp/`       |
 
 Everything lives under `/data`, so full and partial (app-only) Home
 Assistant backups include it. Copying `/data` to another host migrates the
 instance.
+
+## Ports
+
+The container serves the web UI and API on port `3000/tcp`, which Home
+Assistant maps to the add-on's host port (default `3000` — see the add-on's
+Network tab), so the UI is reachable at `http://<host>:3000`.
 
 ## Remote access
 
@@ -88,8 +95,8 @@ ingress is not possible**. Use one of:
 
 - direct LAN access on the configured port;
 - an Nginx Proxy Manager host (e.g. `semaphore.maschiezza.duckdns.org` →
-  `http://<haos-ip>:3000`), enable *Block Common Exploits*, *Websockets
-  Support*, and a certificate;
+  `http://<haos-ip>:3000`), enable _Block Common Exploits_, _Websockets
+  Support_, and a certificate;
 - an optional sidebar link via a Webpage dashboard
   (`Settings → Dashboards → Add dashboard`, URL = the public URL).
 
@@ -103,6 +110,8 @@ ingress is not possible**. Use one of:
   `/data/tmp`); the bundled runner has ansible-core plus common collections
   — extend via `additional_requirements`.
 - **Executions** run inside the add-on container as user `semaphore`
-  (uid 1001) — inventory hosts must be reachable from the HAOS host network
-  (default bridge; use `host` network mode via add-on settings if you need
-  LAN broadcast protocols).
+  (uid 1001) — inventory hosts must be reachable from the add-on's network.
+  The default bridge network reaches LAN hosts by IP/hostname, but LAN
+  broadcast protocols (e.g. mDNS or Wake-on-LAN discovery) are not available
+  because the network mode cannot be changed for an add-on — target hosts by
+  IP/hostname instead.

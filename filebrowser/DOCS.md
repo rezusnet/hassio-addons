@@ -1,3 +1,5 @@
+> **Deprecation notice:** Upstream File Browser ([filebrowser/filebrowser](https://github.com/filebrowser/filebrowser)) was archived on 2026-09-01 and receives no further security fixes (see the add-on CHANGELOG). Use with care.
+
 ## Getting Started
 
 After installing and starting the add-on:
@@ -57,7 +59,7 @@ The add-on maps the following Home Assistant paths with read/write access:
 | `/media`         | Media files                  |
 | `/share`         | Shared files                 |
 | `/backup`        | Backups                      |
-| `/ssl`           | SSL certificates             |
+| `/ssl`           | SSL certificates (read-only) |
 
 If `base_folder` is set, Filebrowser serves only that directory subtree.
 
@@ -85,6 +87,8 @@ cifsdomain: ""
 Mounted shares also appear under `/mnt/`.
 
 ## Authentication and HTTPS
+
+> **Warning:** Toggling the `NoAuth` option on or off resets the Filebrowser database (`/config/filebrowser.dB`) — accounts, settings and shares are deleted. Before changing this option, copy `/config/filebrowser.dB` out of the add-on (e.g. via another file-manager add-on or the `addon_configs` Samba share) and keep it until the new setup works.
 
 - Set `NoAuth: false` to require Filebrowser authentication
 - Set `ssl: true` to enable HTTPS on the direct port

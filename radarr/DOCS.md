@@ -45,7 +45,9 @@ The add-on maps the following HA directories:
 | `/share/radarr` | Configurable via `data_location` | Read/Write |
 | `/media/`       | `/media/`                        | Read/Write |
 | `/share/`       | `/share/`                        | Read/Write |
-| Add-on config   | `/addon_configs/*/`              | Read/Write |
+| Add-on config   | `/config`                        | Read/Write |
+
+The add-on's own configuration folder is mounted from the Home Assistant add-on configuration directory into `/config` inside the container.
 
 ## Media Paths
 
@@ -57,9 +59,17 @@ See the [Servarr Docker Guide](https://wiki.servarr.com/docker-guide) for path p
 
 ## Ports
 
-| Port   | Protocol | Default | Description   |
-| ------ | -------- | ------- | ------------- |
-| `7878` | TCP      | `7878`  | Web interface |
+This add-on runs with `host_network: true`; the web interface is served on the fixed host port below and cannot be remapped via the Network tab.
+
+| Port   | Protocol | Description   |
+| ------ | -------- | ------------- |
+| `7878` | TCP      | Web interface |
+
+## Troubleshooting
+
+- **Permission errors on the data folder**: if you set a non-zero `PUID`/`PGID`, make sure the `data_location` folder is owned by that user, e.g. `chown -R <PUID>:<PGID> /share/radarr`.
+- **Web UI unreachable**: the add-on runs with `host_network: true`; check that port `7878` is free on the host and reachable at `http://<your-ha-ip>:7878`.
+- **Downloads not importing**: check that path mappings (`/media`, `/share`) match between this add-on and your download client so both see the same files.
 
 ## Upstream Documentation
 

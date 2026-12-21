@@ -1,0 +1,61 @@
+configuration:
+  log_level:
+    name: Log level
+    description: Verbosity of the OpenBao server log (trace to fatal).
+  log_format:
+    name: Log format
+    description: Write logs in the standard human-readable format or as JSON.
+  ui:
+    name: Web UI
+    description: Serve the built-in OpenBao web UI on port 8200.
+  auto_unseal:
+    name: Auto unseal
+    description: Keep the single-node server unsealed automatically after restarts (convenience mode).
+  dev_mode:
+    name: Dev mode
+    description: Run the in-memory dev server — everything is lost on restart. For testing only.
+  dev_root_token:
+    name: Dev root token
+    description: Root token to use in dev mode. Leave empty to auto-generate one (shown in the log).
+  disable_mlock:
+    name: Disable mlock
+    description: Disable memory locking of the keyring (required on systems without swap allowance).
+  default_lease_ttl:
+    name: Default lease TTL
+    description: Default time-to-live for issued tokens and secrets, e.g. 168h (7 days).
+  max_lease_ttl:
+    name: Max lease TTL
+    description: Maximum allowed lease time-to-live, e.g. 720h (30 days).
+  telemetry_prometheus_retention:
+    name: Prometheus telemetry retention
+    description: How long Prometheus-format telemetry metrics are retained, e.g. 24h. Leave empty to disable.
+  ssl:
+    name: TLS
+    description: Serve the API and UI over TLS using the certificates configured below.
+  audit_stdout:
+    name: Audit log to stdout
+    description: Enable the file-backed audit device writing to the container output.
+  audit_file:
+    name: Audit log to file
+    description: Enable an additional file audit device under the add-on data directory.
+  trusted_proxies:
+    name: Trusted proxies
+    description: Comma-separated list of proxy IPs/CIDRs whose X-Forwarded-* headers OpenBao may trust.
+  extra_args:
+    name: Extra arguments
+    description: Additional command-line arguments appended to the OpenBao server.
+  extra_config:
+    name: Extra configuration
+    description: Extra HCL appended to the OpenBao server configuration file.
+  env_vars:
+    name: Environment variables
+    description: Custom environment variables passed to the OpenBao server process.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+network:
+  8200/tcp: OpenBao API and web UI (not needed with ingress)

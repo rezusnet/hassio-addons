@@ -1,6 +1,13 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 1.1.0-r2-ls53.1 (2026-12-21)
+
+- Make the documented mount features work: add `SYS_ADMIN`/`DAC_READ_SEARCH` capabilities, a custom AppArmor profile, and a read-only `homeassistant_config` mapping for the Home Assistant log.
+- Document networking and capabilities.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 ## 1.1.0-r2-ls53 (2026-12-12)
 
 Upstream image rebuild (`1.1.0-r2-ls52` → `1.1.0-r2-ls53`) — packaging / base-image refresh, no application changes (Fail2ban **1.1.0**).
