@@ -25,14 +25,19 @@ RUN if [ "$BUILD_ARCH" = "aarch64" ]; then \
     else \
         echo "Unsupported architecture: $BUILD_ARCH" && exit 1; \
     fi && \
+    case "${BUILD_VERSION}" in \
+        *.*.*.*) OPENCODE_VERSION="${BUILD_VERSION%.*}" ;; \
+        *.*.*-r[0-9]*) OPENCODE_VERSION="${BUILD_VERSION%-r*}" ;; \
+        *) OPENCODE_VERSION="${BUILD_VERSION}" ;; \
+    esac && \
     OPENCODE_ARCHIVE="opencode-linux-${OPENCODE_ARCH}.tar.gz" && \
-    echo "Downloading opencode v${BUILD_VERSION} for ${OPENCODE_ARCH}" && \
+    echo "Downloading opencode v${OPENCODE_VERSION} for ${OPENCODE_ARCH} (add-on ${BUILD_VERSION})" && \
     curl -fsSL -o "/tmp/${OPENCODE_ARCHIVE}" \
-        "https://github.com/anomalyco/opencode/releases/download/v${BUILD_VERSION}/${OPENCODE_ARCHIVE}" && \
+        "https://github.com/anomalyco/opencode/releases/download/v${OPENCODE_VERSION}/${OPENCODE_ARCHIVE}" && \
     tar -xzf "/tmp/${OPENCODE_ARCHIVE}" -C /tmp/ && \
     mv /tmp/opencode /usr/local/bin/opencode && \
     chmod 755 /usr/local/bin/opencode && \
-    rm -rf /tmp/${OPENCODE_ARCHIVE} && \
+    rm -rf "/tmp/${OPENCODE_ARCHIVE}" && \
     ls -la /usr/local/bin/opencode
 
 COPY rootfs/ /
@@ -49,7 +54,7 @@ COPY ha_autoapps.sh /ha_autoapps.sh
 RUN chmod 744 /ha_autoapps.sh && /ha_autoapps.sh "$PACKAGES" && rm /ha_autoapps.sh
 
 COPY ha_entrypoint.sh /ha_entrypoint.sh
-RUN chmod 777 /ha_entrypoint.sh
+RUN chmod 755 /ha_entrypoint.sh
 
 COPY bashio-standalone.sh /usr/local/lib/bashio-standalone.sh
 RUN chmod 0755 /usr/local/lib/bashio-standalone.sh
@@ -82,7 +87,7 @@ LABEL \
     org.opencontainers.image.licenses="MIT" \
     org.opencontainers.image.url="https://github.com/rezusnet" \
     org.opencontainers.image.source="https://github.com/${BUILD_REPOSITORY}" \
-    org.opencontainers.image.documentation="https://github.com/${BUILD_REPOSITORY}/blob/main/README.md" \
+    org.opencontainers.image.documentation="https://github.com/${BUILD_REPOSITORY}/blob/master/README.md" \
     org.opencontainers.image.created=${BUILD_DATE} \
     org.opencontainers.image.revision=${BUILD_REF} \
     org.opencontainers.image.version=${BUILD_VERSION}

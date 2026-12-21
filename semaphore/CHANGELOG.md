@@ -1,6 +1,12 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 2.20.26-r3 (2026-12-21)
+
+- Correct the AppArmor profile name to match the add-on slug.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 ## 2.20.26-r2 (2026-12-16)
 
 - Update to upstream v2.20.26

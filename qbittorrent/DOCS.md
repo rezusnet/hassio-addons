@@ -3,8 +3,9 @@
 After installing and starting the add-on:
 
 1. Open qBittorrent via the **HA sidebar** (Ingress) or at `http://<your-ha-ip>:8080`
-2. Default credentials: username `admin`, password `adminadmin` (change on first login)
-3. Configure download paths, connection settings, and speed limits
+2. Log in with username `admin` and the **temporary password** printed in the add-on **Log** tab — qBittorrent generates a new random password on every start until you set a permanent one
+3. Set a permanent password in the WebUI: **Tools → Options → Web UI**
+4. Configure download paths, connection settings, and speed limits
 
 ## Configuration
 
@@ -58,6 +59,11 @@ Common choices: `/media/downloads`, `/share/downloads`, or a mounted network sha
 | `8080` | TCP      | `8080`  | Web interface |
 | `6881` | TCP      | `6881`  | Torrent port  |
 | `6881` | UDP      | `6881`  | Torrent (UDP) |
+
+## Networking and Capabilities
+
+- The add-on runs with **host networking** and exposes fixed host ports: WebUI on `8080`, BitTorrent on `6881/tcp` and `6881/udp`
+- It runs with the `SYS_ADMIN` and `DAC_READ_SEARCH` privileges and a custom AppArmor profile to support the optional `localdisks` / `networkdisks` mount features
 
 ## Upstream Documentation
 

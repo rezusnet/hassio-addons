@@ -1,0 +1,47 @@
+configuration:
+  session_domain:
+    name: Session Domain
+    description: Root cookie domain (e.g. example.com). Used at configuration generation time only.
+  authelia_url:
+    name: Authelia URL
+    description: Public portal URL (https, host inside the session domain). Used at configuration generation time only.
+  default_redirection_url:
+    name: Default Redirection URL
+    description: Where unauthenticated users land when no target URL is known (e.g. the Home Assistant frontend). Optional.
+  theme:
+    name: Theme
+    description: Portal theme - auto, grey, dark or light.
+  log_level:
+    name: Log Level
+    description: Logging verbosity - trace, debug, info, warn or error.
+  default_policy:
+    name: Default Policy
+    description: Access-control default - bypass, one_factor, two_factor or deny. Per-domain rules go in configuration.yml.
+  users:
+    name: Initial Users
+    description: Users created on first boot (username, password, optional email and groups). First boot only.
+    fields:
+      username:
+        name: Username
+        description: Login name of the user.
+      password:
+        name: Password
+        description: Password stored as an argon2id hash in users_database.yml.
+      email:
+        name: Email
+        description: Email address of the user (optional).
+      groups:
+        name: Groups
+        description: Groups the user belongs to (optional).
+  env_vars:
+    name: Environment Variables
+    description: Arbitrary environment variables (name/value pairs) - any AUTHELIA_* configuration key can be set.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+network:
+  9091/tcp: Authelia web portal and API (http).

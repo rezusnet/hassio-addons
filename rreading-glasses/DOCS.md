@@ -92,7 +92,7 @@ When using the bundled PostgreSQL, data is stored in `/data/postgres` inside the
 - Higher quality metadata with active community curation
 - Requires a [Hardcover](https://hardcover.app) account and API token
 - Set `source` to `hardcover` and provide your token in `hardcover_auth`
-- The token should be prefixed with `Bearer ` (e.g., `Bearer eyJ...`)
+- The token should start with `Bearer` followed by a space (e.g. `Bearer eyJ...`)
 - Consider [supporting Hardcover](https://hardcover.app/supporter) if you use this source
 
 ## Troubleshooting
@@ -107,7 +107,7 @@ When using the bundled PostgreSQL, data is stored in `/data/postgres` inside the
 
 - Ensure port `8788` is not blocked by a firewall
 - Verify the URL in Readarr's **Settings → Development** matches `http://<your-ha-ip>:8788`
-- Try accessing `http://<your-ha-ip>:8788/health` directly — it should return a 200 response
+- Try accessing `http://<your-ha-ip>:8788/` directly — it should return a 200 response; there is no dedicated `/health` route, so the container health check simply hits `/` (the swagger UI)
 
 ### Metadata not loading
 

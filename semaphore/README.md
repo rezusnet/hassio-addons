@@ -1,6 +1,11 @@
 # Semaphore UI
 
 [![Release][release-shield]][release] ![License][license-shield]
+[![Arch](https://img.shields.io/badge/dynamic/yaml?color=success&label=Arch&query=%24.arch&url=https%3A%2F%2Fraw.githubusercontent.com%2Frezusnet%2Fhassio-addons%2Fmaster%2Fsemaphore%2Fconfig.yaml)](https://github.com/rezusnet/hassio-addons/tree/master/semaphore)
+[![Builder](https://img.shields.io/github/actions/workflow/status/rezusnet/hassio-addons/onpush_builder.yaml?label=Builder)](https://github.com/rezusnet/hassio-addons/actions/workflows/onpush_builder.yaml)
+[![Lint](https://img.shields.io/github/actions/workflow/status/rezusnet/hassio-addons/lint.yml?label=Lint)](https://github.com/rezusnet/hassio-addons/actions/workflows/lint.yml)
+
+![Semaphore UI banner](banner.svg)
 
 Modern UI and powerful API for [Ansible](https://www.ansible.com) — run
 playbooks on demand or on schedules from a web interface, with project,

@@ -10,7 +10,7 @@ icon: icon.png
 image: ghcr.io/rezusnet/openbao-{arch}
 init: true
 map:
-  - addon_configs:rw
+  - all_addon_configs:rw
   - ssl:ro
 name: OpenBao
 panel_icon: mdi:vault
@@ -61,5 +61,5 @@ slug: openbao
 startup: system
 boot: auto
 url: https://openbao.org
-version: "2.7.4"
+version: "2.7.4.1"
 webui: "http://[HOST]:[PORT:8200]/"

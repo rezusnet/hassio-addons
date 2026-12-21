@@ -1,0 +1,40 @@
+configuration:
+  env_vars:
+    name: Environment Variables
+    description: Custom environment variables to pass to the container as name/value pairs.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+  PGID:
+    name: Group ID
+    description: Group ID (GID) used for file permissions on mounted data. Defaults to 0 (root).
+  PUID:
+    name: User ID
+    description: User ID (UID) used for file permissions on mounted data. Defaults to 0 (root).
+  data_location:
+    name: Data Location
+    description: Folder where Prowlarr stores its configuration and database. Defaults to /share/prowlarr.
+  TZ:
+    name: Timezone
+    description: Timezone of the container, e.g. Europe/Bucharest. Leave empty to use the host timezone.
+  localdisks:
+    name: Local Disks
+    description: Comma-separated list of local disks to mount, e.g. sda1,sdb1.
+  networkdisks:
+    name: Network Disks
+    description: Comma-separated list of SMB/CIFS network shares to mount, e.g. //192.168.1.100/media.
+  cifsusername:
+    name: SMB Username
+    description: Username used to authenticate to the SMB/CIFS network shares.
+  cifspassword:
+    name: SMB Password
+    description: Password used to authenticate to the SMB/CIFS network shares.
+  cifsdomain:
+    name: SMB Domain
+    description: Domain used to authenticate to the SMB/CIFS network shares. Optional.
+network:
+  9696/tcp: Web interface

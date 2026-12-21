@@ -1,6 +1,13 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 1.5.8.1 (2026-12-21)
+
+- Stay on stable releases only: the update filter now also drops python-style pre-release tags (`v1.5.9rc2`), which previously could slip through; back on the latest stable tag.
+- Fix startup crash when the `env_vars` option was set (or empty): the environment variable loop aborted the startup script before the server started.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 ## 1.5.9rc2 (2026-12-09)
 
 Updated to upstream LightRAG **1.5.9rc2**:

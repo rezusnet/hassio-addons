@@ -40,6 +40,8 @@ All options are configured in the Home Assistant add-on **Configuration** tab.
 | `databases` | int      | `16`      | Number of logical databases (0 to `databases-1`).                   |
 | `TZ`        | string   | _(empty)_ | Timezone (e.g., `Europe/Amsterdam`).                                |
 
+> **Note on `port`:** Valkey listens on the configured port inside the container, but the host-side port mapping (`6379/tcp`) and the built-in health check (`valkey-cli -p 6379 ping`) are fixed to 6379. Keep the default unless you know what you are doing — this is an advanced option.
+
 ### Persistence
 
 | Option         | Type | Default | Description                                                               |

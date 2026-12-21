@@ -252,7 +252,15 @@ jobs:
           privileged = config.get("privileged", [])
           env_vars = config.get("environment", {})
 
+          # build-args is newline-separated, so collapse any folded whitespace
+          version = " ".join(str(config.get("version") or "").split())
+          name = " ".join(str(config.get("name") or "").split())
+          description = " ".join(str(config.get("description") or "").split())
+
           with output_path.open("a") as f:
+              f.write(f"version={version}\n")
+              f.write(f"name={name}\n")
+              f.write(f"description={description}\n")
               f.write(f"health_port={health_port}\n")
               f.write(f"options_json={options_json}\n")
               f.write(f"host_network={str(host_network).lower()}\n")
@@ -312,6 +320,12 @@ jobs:
           cache-to: type=gha,mode=max
           build-args: |
             BUILD_FROM=${{ steps.arch.outputs.arch == 'amd64' && steps.info.outputs.amd64_build_from || steps.info.outputs.aarch64_build_from }}
+            BUILD_ARCH=${{ steps.arch.outputs.arch }}
+            BUILD_VERSION=${{ steps.info.outputs.version }}
+            BUILD_NAME=${{ steps.info.outputs.name }}
+            BUILD_DESCRIPTION=${{ steps.info.outputs.description }}
+            BUILD_REF=${{ github.sha }}
+            BUILD_REPOSITORY=${{ github.repository }}
 
       - name: Smoke test - run and health check
         run: |
@@ -421,9 +435,14 @@ jobs:
           docker run -d "${RUN_ARGS[@]}" "${IMAGE}"
 
           # Resolve the ephemeral host port assigned for the health endpoint.
+          # host_network containers publish nothing — they listen on the runner directly.
           PUBLISHED_PORT=""
-          if [ -n "${HEALTH_PORT}" ]; then
-            PUBLISHED_PORT=$(docker port "smoke-${ADDON}" "${HEALTH_PORT}/tcp" 2>/dev/null | head -1 | sed 's/^.*://')
+          if [ "${HOST_NETWORK}" = "true" ]; then
+            PUBLISHED_PORT="${HEALTH_PORT}"
+          elif [ -n "${HEALTH_PORT}" ]; then
+            PUBLISHED_PORT=$(docker port "smoke-${ADDON}" "${HEALTH_PORT}/tcp" 2>/dev/null | head -1 | sed 's/^.*://' || true)
+          fi
+          if [ -n "${PUBLISHED_PORT}" ]; then
             echo "Health endpoint: container ${HEALTH_PORT} -> host ${PUBLISHED_PORT}"
           fi
 

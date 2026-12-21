@@ -1,0 +1,79 @@
+configuration:
+  llm_binding:
+    name: LLM Binding
+    description: LLM provider binding - openai, ollama, azure_openai, aws_bedrock, or gemini.
+  llm_binding_host:
+    name: LLM Endpoint
+    description: API endpoint of the LLM provider, e.g. https://api.openai.com/v1 or your Ollama server.
+  llm_binding_api_key:
+    name: LLM API Key
+    description: API key used to authenticate to the LLM provider.
+  llm_model:
+    name: LLM Model
+    description: Model name used for indexing and query generation, e.g. gpt-4o-mini.
+  embedding_binding:
+    name: Embedding Binding
+    description: Embedding provider binding - openai, ollama, azure_openai, aws_bedrock, or gemini.
+  embedding_binding_host:
+    name: Embedding Endpoint
+    description: API endpoint of the embedding provider, e.g. https://api.openai.com/v1.
+  embedding_binding_api_key:
+    name: Embedding API Key
+    description: API key used to authenticate to the embedding provider.
+  embedding_model:
+    name: Embedding Model
+    description: Embedding model name, e.g. text-embedding-3-small.
+  embedding_dim:
+    name: Embedding Dimensions
+    description: Vector size produced by the embedding model (default 1536); must match the configured model.
+  summary_language:
+    name: Summary Language
+    description: Language used for generated summaries (English, Chinese, French, German, Spanish, Japanese, or Korean).
+  chunk_size:
+    name: Chunk Size
+    description: Document chunk size used when indexing (100-5000, default 1200).
+  max_async:
+    name: Max Async
+    description: Maximum number of concurrent async LLM/embedding jobs (1-16, default 4).
+  webui_title:
+    name: Web UI Title
+    description: Custom title displayed in the web UI.
+  kv_storage:
+    name: Key-Value Storage
+    description: Key-value storage backend override (e.g. JsonKVStorage, RedisKVStorage, PGKVStorage); leave empty for the default.
+  vector_storage:
+    name: Vector Storage
+    description: Vector storage backend override (e.g. NanoVectorDBStorage, PGVectorStorage); leave empty for the default.
+  graph_storage:
+    name: Graph Storage
+    description: Graph storage backend override (e.g. NetworkXStorage, Neo4JStorage); leave empty for the default.
+  doc_status_storage:
+    name: Document Status Storage
+    description: Document status storage backend override (e.g. JsonDocStatusStorage); leave empty for the default.
+  auth_accounts:
+    name: Auth Accounts
+    description: Web UI authentication accounts; leave empty to disable UI authentication.
+  token_secret:
+    name: Token Secret
+    description: Secret used to sign web UI authentication tokens; required when auth accounts are configured.
+  llm_timeout:
+    name: LLM Timeout
+    description: Timeout in seconds for LLM requests (30-600).
+  enable_llm_cache:
+    name: Enable LLM Cache
+    description: Enable the LightRAG response cache so repeated prompts do not hit the provider again.
+  top_k:
+    name: Top K
+    description: Number of top-ranked text chunks retrieved per query (1-200).
+  env_vars:
+    name: Environment Variables
+    description: Custom environment variables passed to LightRAG as name/value pairs.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+network:
+  9621/tcp: LightRAG API and Web UI (not needed with ingress).

@@ -1,3 +1,9 @@
+## 0.1.0.1 (2026-12-21)
+
+- Fix startup crash when the `env_vars` option was set (or empty): the environment variable loop aborted the startup script before the server started.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 ## 0.1.0 (2026-05-25)
 
 - Initial release based on blampe/rreading-glasses `latest`

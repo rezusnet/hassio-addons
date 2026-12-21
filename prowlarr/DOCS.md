@@ -41,13 +41,23 @@ The add-on maps the following HA directories:
 | ----------------- | -------------------------------- | ---------- |
 | `/share/prowlarr` | Configurable via `data_location` | Read/Write |
 | `/share/`         | `/share/`                        | Read/Write |
-| Add-on config     | `/addon_configs/*/`              | Read/Write |
+| Add-on config     | `/config`                        | Read/Write |
+
+The add-on's own configuration folder is mounted from the Home Assistant add-on configuration directory into `/config` inside the container.
 
 ## Ports
 
-| Port   | Protocol | Default | Description   |
-| ------ | -------- | ------- | ------------- |
-| `9696` | TCP      | `9696`  | Web interface |
+This add-on runs with `host_network: true`; the web interface is served on the fixed host port below and cannot be remapped via the Network tab.
+
+| Port   | Protocol | Description   |
+| ------ | -------- | ------------- |
+| `9696` | TCP      | Web interface |
+
+## Troubleshooting
+
+- **Permission errors on the data folder**: if you set a non-zero `PUID`/`PGID`, make sure the `data_location` folder is owned by that user, e.g. `chown -R <PUID>:<PGID> /share/prowlarr`.
+- **Web UI unreachable**: the add-on runs with `host_network: true`; check that port `9696` is free on the host and reachable at `http://<your-ha-ip>:9696`.
+- **Indexers not syncing to your PVR apps**: check that Sonarr/Radarr/Lidarr/Readarr point to this add-on's address and port and that path mappings are consistent.
 
 ## Upstream Documentation
 

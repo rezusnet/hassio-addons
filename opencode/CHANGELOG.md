@@ -1,6 +1,12 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 2.6.6.1 (2026-12-21)
+
+- Fix startup crash when the `env_vars` option was set (or empty): the environment variable loop aborted the startup script before the server started.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 ## 2.6.6 (2026-12-20)
 
 Updated to upstream OpenCode **2.6.6**:

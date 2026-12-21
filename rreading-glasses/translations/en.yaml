@@ -1,0 +1,40 @@
+configuration:
+  env_vars:
+    name: Environment Variables
+    description: Custom environment variables passed to Rreading Glasses as name/value pairs.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+  hardcover_auth:
+    name: Hardcover Auth Token
+    description: Hardcover API token (prefixed with "Bearer ") required when the source is hardcover.
+  port:
+    name: Port
+    description: TCP port the metadata API listens on.
+  postgres_database:
+    name: PostgreSQL Database
+    description: Database name used for the PostgreSQL connection.
+  postgres_host:
+    name: PostgreSQL Host
+    description: External PostgreSQL server host; leave empty to use the bundled PostgreSQL.
+  postgres_password:
+    name: PostgreSQL Password
+    description: Password for the PostgreSQL connection.
+  postgres_port:
+    name: PostgreSQL Port
+    description: Port of the external PostgreSQL server.
+  postgres_user:
+    name: PostgreSQL User
+    description: Username for the PostgreSQL connection.
+  source:
+    name: Metadata Source
+    description: Metadata provider to use, either goodreads or hardcover.
+  verbose:
+    name: Verbose Logging
+    description: Enable detailed logging output.
+network:
+  8788/tcp: Metadata API port for Readarr.

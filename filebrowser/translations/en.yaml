@@ -1,0 +1,49 @@
+configuration:
+  NoAuth:
+    name: No Authentication
+    description: Disable the Filebrowser login screen so the UI opens without credentials.
+  TZ:
+    name: Timezone
+    description: Timezone used by Filebrowser (e.g., Europe/Berlin); leave empty for the system default.
+  base_folder:
+    name: Base Folder
+    description: Restrict Filebrowser to this root directory instead of serving everything from /.
+  certfile:
+    name: Certificate File
+    description: TLS certificate file located in /ssl, used when SSL is enabled.
+  cifsdomain:
+    name: SMB Domain
+    description: Domain of the SMB/CIFS network share, if one is required.
+  cifspassword:
+    name: SMB Password
+    description: Password for the SMB/CIFS network share.
+  cifsusername:
+    name: SMB Username
+    description: Username for the SMB/CIFS network share.
+  disable_thumbnails:
+    name: Disable Thumbnails
+    description: Turn off thumbnail generation for images.
+  env_vars:
+    name: Environment Variables
+    description: Custom environment variables passed to Filebrowser as name/value pairs.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+  keyfile:
+    name: Private Key File
+    description: TLS private key file located in /ssl, used when SSL is enabled.
+  localdisks:
+    name: Local Disks
+    description: Comma-separated list of local disks to mount (e.g., sda1,sdb1).
+  networkdisks:
+    name: Network Disks
+    description: Comma-separated list of SMB/CIFS shares to mount (e.g., //nas.local/media).
+  ssl:
+    name: SSL
+    description: Enable HTTPS for direct port access using the certificate and key from /ssl.
+network:
+  8080/tcp: Web UI port for direct (non-ingress) access.

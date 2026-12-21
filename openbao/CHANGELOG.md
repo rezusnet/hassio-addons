@@ -1,6 +1,12 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 2.7.4.1 (2026-12-21)
+
+- Fix the add-on config folder mapping: `addon_configs:rw` was not a valid mapping type and was silently ignored, so the documented init.json publication never happened. Now mapped via `all_addon_configs:rw`.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 ## 2.7.4 (2026-12-18)
 
 Updated to upstream OpenBao **2.7.4**:

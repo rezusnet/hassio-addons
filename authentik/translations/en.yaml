@@ -1,0 +1,58 @@
+configuration:
+  admin_email:
+    name: Admin Email
+    description: Email address for the akadmin user (first run only).
+  admin_password:
+    name: Admin Password
+    description: Password for akadmin. Empty generates one and writes it to data/authentik/admin_credentials.txt. First run only.
+  postgres_host:
+    name: Database Host
+    description: PostgreSQL server hostname or IP. Empty uses the embedded PostgreSQL.
+  postgres_port:
+    name: Database Port
+    description: PostgreSQL server port.
+  postgres_user:
+    name: Database User
+    description: PostgreSQL role with CREATEDB (or superuser) privileges.
+  postgres_password:
+    name: Database Password
+    description: PostgreSQL role password.
+  postgres_db:
+    name: Database Name
+    description: Database name - created automatically if missing.
+  email_host:
+    name: Email Host
+    description: SMTP server for authentik notifications. Set to enable email.
+  email_port:
+    name: Email Port
+    description: SMTP port.
+  email_username:
+    name: Email Username
+    description: SMTP username.
+  email_password:
+    name: Email Password
+    description: SMTP password.
+  email_from:
+    name: Email From
+    description: From address for outgoing mail.
+  email_use_tls:
+    name: Email Use TLS
+    description: Use STARTTLS for SMTP.
+  email_use_ssl:
+    name: Email Use SSL
+    description: Use implicit TLS (SMTPS) for SMTP.
+  error_reporting:
+    name: Error Reporting
+    description: Enable Sentry error reporting to upstream. Off by default.
+  env_vars:
+    name: Environment Variables
+    description: Extra environment variables (name/value pairs) - any AUTHENTIK_* configuration key not exposed as an option.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+network:
+  9000/tcp: Authentik web interface (http) and API.

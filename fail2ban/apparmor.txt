@@ -1,0 +1,40 @@
+#include <tunables/global>
+
+profile fail2ban flags=(attach_disconnected,mediate_deleted) {
+    #include <abstractions/base>
+
+    capability chown,
+    capability dac_override,
+    capability dac_read_search,
+    capability fowner,
+    capability net_admin,
+    capability net_raw,
+    capability setgid,
+    capability setuid,
+    capability sys_admin,
+    file,
+    signal,
+    mount,
+    umount,
+    remount,
+    network udp,
+    network tcp,
+    network dgram,
+    network stream,
+    network inet,
+    network inet6,
+    network netlink raw,
+    network unix dgram,
+
+    /init ix,
+    /run/{s6,s6-rc*,service}/** ix,
+    /package/** ix,
+    /command/** ix,
+    /etc/s6/** ix,
+    /usr/lib/bashio/** ix,
+    /remotelogs/** r,
+    /data/** rwk,
+    /config/** rwk,
+    /share/** rw,
+    /homeassistant/home-assistant.log* r,
+}

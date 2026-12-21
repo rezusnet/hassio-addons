@@ -1,0 +1,42 @@
+configuration:
+  env_vars:
+    name: Environment variables
+    description: Custom environment variables (name/value pairs).
+    fields:
+      name:
+        name: Name
+        description: Environment variable name.
+      value:
+        name: Value
+        description: Environment variable value.
+  PGID:
+    name: Group ID
+    description: Group ID used for file permissions.
+  PUID:
+    name: User ID
+    description: User ID used for file permissions.
+  data_location:
+    name: Data location
+    description: Path where Transmission stores its configuration and data.
+  TZ:
+    name: Timezone
+    description: Timezone of the add-on (e.g., Europe/Bucharest).
+  localdisks:
+    name: Local disks
+    description: Local drives to mount (e.g., sda1,sdb1).
+  networkdisks:
+    name: Network disks
+    description: SMB shares to mount (e.g., //SERVER/SHARE).
+  cifsusername:
+    name: SMB username
+    description: Username used to authenticate to the SMB shares.
+  cifspassword:
+    name: SMB password
+    description: Password used to authenticate to the SMB shares.
+  cifsdomain:
+    name: SMB domain
+    description: SMB domain (or workgroup) used for the network shares.
+network:
+  9091/tcp: Web interface
+  51413/tcp: Torrent port (TCP)
+  51413/udp: Torrent port (UDP)

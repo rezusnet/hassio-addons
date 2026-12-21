@@ -195,7 +195,6 @@ else
     BAO_PID=$!
 
     trap 'kill -TERM "${BAO_PID}" 2>/dev/null || true' INT TERM
-    trap 'kill -TERM "${BAO_PID}" 2>/dev/null || true' INT TERM
 fi
 
 if [ "${SSL}" = "true" ]; then

@@ -1,6 +1,14 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 2.63.23.1 (2026-12-21)
+
+- Fix the add-on exiting right after start: `init: false` now lets the bundled entrypoint keep the container alive.
+- Map the `ssl` folder read-only (certificates are only read).
+- Document the NoAuth database reset and the upstream project's archival.
+- Add `translations/en.yaml` (readable option labels in the Configuration tab).
+- Fix broken `org.opencontainers.image.documentation` link (`blob/master`).
+
 ## 2.63.23 (2026-07-28)
 
 Updated to upstream File Browser **2.63.23**:

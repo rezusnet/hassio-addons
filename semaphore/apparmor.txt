@@ -1,6 +1,6 @@
 #include <tunables/global>
 
-profile openbao flags=(attach_disconnected,mediate_deleted) {
+profile semaphore flags=(attach_disconnected,mediate_deleted) {
     #include <abstractions/base>
 
     capability chown,
@@ -26,7 +26,7 @@ profile openbao flags=(attach_disconnected,mediate_deleted) {
     /ha_entrypoint.sh ix,
     /init ix,
 
-    # Raft storage + config + init.json: read/write with file locking.
+    # Config + init.json: read/write with file locking.
     /data/** rwk,
     /tmp/** mrkwl,
 

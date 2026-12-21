@@ -1,0 +1,49 @@
+configuration:
+  env_vars:
+    name: Environment variables
+    description: Additional environment variables (name/value pairs) passed to PairDrop.
+    fields:
+      name:
+        name: Name
+        description: Variable or entry name.
+      value:
+        name: Value
+        description: Value assigned to the entry.
+  PGID:
+    name: Group ID
+    description: Group ID (GID) used for file permission handling.
+  PUID:
+    name: User ID
+    description: User ID (UID) used for file permission handling.
+  data_location:
+    name: Data location
+    description: Path where PairDrop stores its configuration (e.g. /share/pairdrop).
+  TZ:
+    name: Timezone
+    description: Timezone for the add-on (e.g. Europe/Bucharest).
+  localdisks:
+    name: Local disks
+    description: Comma-separated list of local drives to mount into the add-on (e.g. sda1,sdb1).
+  networkdisks:
+    name: Network disks
+    description: Comma-separated list of SMB/CIFS shares to mount into the add-on (e.g. //SERVER/SHARE).
+  cifsusername:
+    name: SMB username
+    description: Username for authenticating with the SMB network shares.
+  cifspassword:
+    name: SMB password
+    description: Password for authenticating with the SMB network shares.
+  cifsdomain:
+    name: SMB domain
+    description: Domain for authenticating with the SMB network shares.
+  rate_limit:
+    name: Rate limiting
+    description: Limit each client to 100 requests per 5 minutes.
+  ws_fallback:
+    name: WebSocket fallback
+    description: Route traffic through the server instead of peer-to-peer for clients where direct WebRTC connections fail (VPNs, restrictive firewalls).
+  debug_mode:
+    name: Debug mode
+    description: Log client IP addresses for debugging; do not use in production.
+network:
+  3000/tcp: Web UI (optional, ingress recommended).

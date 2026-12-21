@@ -33,6 +33,9 @@ backup_s3_bucket: "my-rezuscloud-backups"
 
 ## Ports
 
+The add-on runs with host networking, so these ports are fixed on the host
+and cannot be remapped in the add-on's Network tab:
+
 | Port    | Protocol | Description                            |
 | ------- | -------- | -------------------------------------- |
 | `3000`  | TCP      | WebUI (also accessible via HA ingress) |

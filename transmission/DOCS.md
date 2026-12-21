@@ -6,6 +6,16 @@ After installing and starting the add-on:
 2. The web interface opens directly (no authentication by default)
 3. Configure download paths and connection settings as needed
 
+### Security
+
+The RPC/web UI has **no authentication by default**. Before relying on the
+exposed port, enable authentication:
+
+- Set `rpc-authentication-required` to `true` (and choose `rpc-username` /
+  `rpc-password`) in the `settings.json` file under the add-on data directory
+  (`/share/transmission/settings.json` with the default `data_location`)
+- Alternatively, restrict access to specific clients with `rpc-whitelist`
+
 ## Configuration
 
 ### Options
@@ -60,6 +70,11 @@ The `watch` directory can be used to automatically add `.torrent` files.
 | `9091`  | TCP      | `9091`  | Web interface |
 | `51413` | TCP      | `51413` | Torrent port  |
 | `51413` | UDP      | `51413` | Torrent (UDP) |
+
+## Networking and Capabilities
+
+- The add-on runs with **host networking** and exposes fixed host ports: WebUI on `9091`, BitTorrent on `51413/tcp` and `51413/udp`
+- It runs with the `SYS_ADMIN` and `DAC_READ_SEARCH` privileges and a custom AppArmor profile to support the optional `localdisks` / `networkdisks` mount features
 
 ## Upstream Documentation
 

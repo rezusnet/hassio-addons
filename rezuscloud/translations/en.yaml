@@ -1,0 +1,23 @@
+configuration:
+  auto_start:
+    name: Auto start
+    description: Automatically boot the management cluster when the add-on starts.
+  join_token:
+    name: Join token
+    description: Join token used for machine provisioning.
+  ingress_type:
+    name: Ingress type
+    description: Connection mode for machines — direct, cloudflare, or ngrok.
+  backup_enabled:
+    name: Enable backups
+    description: Enable backups of the management cluster to S3.
+  backup_s3_endpoint:
+    name: S3 endpoint
+    description: S3 endpoint URL used for backups.
+  backup_s3_bucket:
+    name: S3 bucket
+    description: S3 bucket name used for backups.
+network:
+  3000/tcp: WebUI port (also accessible via the HA ingress).
+  50180/tcp: MachineLink gRPC port for node provisioning.
+  50190/tcp: Provider gRPC port for machine lifecycle.
