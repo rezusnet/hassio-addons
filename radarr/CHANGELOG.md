@@ -1,6 +1,41 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## develop-7.1.1.11035-ls284 (2026-12-21)
+
+Updated to upstream Radarr **7.1.1.11035** (image `develop-7.1.1.11035-ls284`):
+
+*To receive further Pre-Release updates for a non-docker installation, please change the branch to **develop**. (Settings -> General (Show Advanced Settings) -> Updates -> Branch)*
+
+**If you are using docker you will need to update the container image.  *Do not attempt to update Radarr within an existing docker container.***
+
+### Changes:
+
+* e8411014fa1719a9815b24efa1c18c3377abe2c8 Improve retrying only on HttpRequestException
+* 9deb1d9d5e6db63a3e072b16a21a49554516e47e Multiple Translations updated by Weblate
+* 4881fc7b8fdb502c99b7e2d871152655360c6256 Update frontend libraries
+* baf55ead2b6f83022897346f7fc9d9445ffaec47 Fixed: Keep multiple Set-Cookie response headers separate
+* 66189b5e654597400944f5087fcea6e26e6e6d05 Retry failing real HttpClient test
+* f3dcc8fc9a03b9e7178eb04ccac4b715ff9d25b8 New: Support for parsing release titles with H.266
+* 6f372979f2b85ba6774868240b6df2295369a319 New: Support for VVC/H266 in media info
+* 33b361f3b2dffe73535387a6798c43c20e48147e Fix selecting original for movie info language
+* d20831d75aa22254b2b56575b8655c1e2c74aa7b Bump ubuntu image to 26.04
+* 8f01852890a8c4d1dcfb9d0f159af6308cd0fd78 Fixed: Manual import error for a download that is not completed [ #11844 ]
+<details><summary><b>See More</b></summary>
+
+* 748f922fdaa5cb2c0157bc2c6d0fe7ebed5c065f Fixed: Prevent starting an update while the update client is still running
+* bcb4522dd7d7c67cb426d44215904ff7a3fe5feb Fixed: Parse a year inside a movie title as part of the title - #12176⁠
+* b1927a519d8a31d91a902e0883af528397f435a7 Optimize search worker performance
+* d52a7c979755e8942214e3c2aa23cc68aedba925 Automated API Docs update
+* 3d5216c8966bafbf5df9cf780edc452347b3d75e Cleanse API keys in JSON-escaped query strings from logs
+* 401f1afbf47a5cf9ba552c17fe41b589581ec1cc New: Ensure housekeeping task doesn't run while other tasks are running
+* 131bf152540047c50b2689964cabef9c1548973a Bump to 7.1.1
+
+This list of changes was [auto generated](https://dev.azure.com/Radarr/961c82cf-1428-4ab0-9257-63be1671eac8/_release?releaseId=249&_a=release-summary).</details>
+
+[Full release notes](https://github.com/Radarr/Radarr/releases/tag/v7.1.1.11035)
+
+
 ## 7.0.3.10918-ls331 (2026-12-14)
 
 Updated to upstream Radarr **7.0.3.10918** (image `7.0.3.10918-ls331`):
