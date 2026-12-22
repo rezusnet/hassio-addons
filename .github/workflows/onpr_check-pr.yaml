@@ -21,17 +21,26 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           fetch-depth: 0
+      - name: Install PyYAML
+        run: |
+          if python3 -c "import yaml" 2>/dev/null; then
+            echo "PyYAML already available"
+          elif python3 -m pip --version >/dev/null 2>&1; then
+            python3 -m pip install --disable-pip-version-check --break-system-packages pyyaml
+          elif command -v pacman >/dev/null 2>&1; then
+            sudo pacman -S --noconfirm python-pyyaml
+          elif command -v apt-get >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -yqq python3-yaml
+          else
+            echo "ERROR: Cannot install PyYAML" >&2
+            exit 1
+          fi
       - name: Find changed addon directories
         id: find_addons
         run: |
           set -euo pipefail
           git fetch origin refs/heads/master:refs/remotes/origin/master || true
-          changed_config_files=$(git diff --name-only origin/master "${{ github.sha }}" | grep -E '^[^/]+/config\.(json|ya?ml)$' || true)
-          echo "Changed config files:"
-          echo "$changed_config_files"
-          changed_addons=$(printf '%s' "$changed_config_files" | awk -F/ '{print $1}' | sort -u | jq -R -s -c 'split("\n") | map(select(length > 0))')
-          echo "Changed addons: $changed_addons"
-          echo "changed_addons=$changed_addons" >> "$GITHUB_OUTPUT"
+          python3 scripts/addon.py --repo . --changed origin/master --head "${{ github.sha }}" --github-output >> "$GITHUB_OUTPUT"
       - name: Find changelog
         id: changed-files
         run: |
@@ -191,88 +200,23 @@ jobs:
             exit 1
           fi
 
+      - name: Detect native architecture
+        id: arch
+        run: |
+          ARCH=$(uname -m)
+          if [ "$ARCH" = "x86_64" ]; then ARCH="amd64"
+          elif [ "$ARCH" = "aarch64" ]; then ARCH="aarch64"
+          fi
+          echo "arch=$ARCH" >> "$GITHUB_OUTPUT"
+
       - name: Read addon metadata
         id: info
-        run: |
-          set -euo pipefail
-          ADDON="${{ matrix.addon }}"
-          python3 - <<'PY'
-          import json, os
-          from pathlib import Path
-          import yaml
-
-          addon = os.environ["ADDON"]
-          addon_dir = Path(addon)
-          output_path = Path(os.environ["GITHUB_OUTPUT"])
-
-          def load_config():
-              for name in ["config.yaml", "config.yml", "config.json"]:
-                  p = addon_dir / name
-                  if p.exists():
-                      text = p.read_text()
-                      if p.suffix == ".json":
-                          return json.loads(text)
-                      return yaml.safe_load(text) or {}
-              return {}
-
-          def load_build():
-              for name in ["build.json", "build.yaml", "build.yml"]:
-                  p = addon_dir / name
-                  if p.exists():
-                      text = p.read_text()
-                      if p.suffix == ".json":
-                          return json.loads(text)
-                      return yaml.safe_load(text) or {}
-              return {}
-
-          config = load_config()
-          build = load_build()
-          build_from = build.get("build_from", {})
-
-          for arch in ["amd64", "aarch64"]:
-              has_arch = arch in (build_from.keys() if build_from else config.get("arch", []))
-              build_from_image = build_from.get(arch, "") if build_from else ""
-              with output_path.open("a") as f:
-                  f.write(f"{arch}={'true' if has_arch else 'false'}\n")
-                  f.write(f"{arch}_build_from={build_from_image}\n")
-
-          options = config.get("options", {})
-          options_json = json.dumps(options)
-          health_port = ""
-          for p in config.get("ports", {}):
-              port_str = str(p).split("/")[0]
-              health_port = port_str
-              break
-
-          host_network = config.get("host_network", False)
-          host_dbus = config.get("host_dbus", False)
-          udev = config.get("udev", False)
-          maps = config.get("map", [])
-          devices = config.get("devices", [])
-          privileged = config.get("privileged", [])
-          env_vars = config.get("environment", {})
-
-          # build-args is newline-separated, so collapse any folded whitespace
-          version = " ".join(str(config.get("version") or "").split())
-          name = " ".join(str(config.get("name") or "").split())
-          description = " ".join(str(config.get("description") or "").split())
-
-          with output_path.open("a") as f:
-              f.write(f"version={version}\n")
-              f.write(f"name={name}\n")
-              f.write(f"description={description}\n")
-              f.write(f"health_port={health_port}\n")
-              f.write(f"options_json={options_json}\n")
-              f.write(f"host_network={str(host_network).lower()}\n")
-              f.write(f"host_dbus={str(host_dbus).lower()}\n")
-              f.write(f"udev={str(udev).lower()}\n")
-              f.write(f"maps_json={json.dumps(maps)}\n")
-              f.write(f"devices_json={json.dumps(devices)}\n")
-              f.write(f"privileged_json={json.dumps(privileged)}\n")
-              f.write(f"env_vars_json={json.dumps(env_vars)}\n")
-          PY
         env:
           ADDON: ${{ matrix.addon }}
+          ARCH: ${{ steps.arch.outputs.arch }}
+        run: |
+          set -euo pipefail
+          python3 scripts/addon.py "$ADDON" --github-output --arch "$ARCH" >> "$GITHUB_OUTPUT"
 
       - name: Copy templates into addon build context
         env:
@@ -295,15 +239,6 @@ jobs:
             fi
           done
 
-      - name: Detect native architecture
-        id: arch
-        run: |
-          ARCH=$(uname -m)
-          if [ "$ARCH" = "x86_64" ]; then ARCH="amd64"
-          elif [ "$ARCH" = "aarch64" ]; then ARCH="aarch64"
-          fi
-          echo "arch=$ARCH" >> "$GITHUB_OUTPUT"
-
       - name: Set up buildx (container driver — required for gha cache export)
         uses: docker/setup-buildx-action@4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd # v4
 
@@ -319,7 +254,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
           build-args: |
-            BUILD_FROM=${{ steps.arch.outputs.arch == 'amd64' && steps.info.outputs.amd64_build_from || steps.info.outputs.aarch64_build_from }}
+            BUILD_FROM=${{ steps.info.outputs.build_from }}
             BUILD_ARCH=${{ steps.arch.outputs.arch }}
             BUILD_VERSION=${{ steps.info.outputs.version }}
             BUILD_NAME=${{ steps.info.outputs.name }}
