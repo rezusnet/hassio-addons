@@ -1,6 +1,44 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 9.1.5 (2026-12-22)
+
+Updated to upstream Valkey **9.1.5**:
+
+Valkey 9.1.5  -  Released Wed 09 December 2026
+----------------------------------------------
+
+Upgrade urgency SECURITY: This release includes security fixes we recommend you apply as soon as possible.
+
+### Security Fixes
+* CVE-2026-125939: Add a test for the script debugger use-after-free when the enabling client disconnects by @roshkhatri, @madolson (#5828)
+* CVE-2026-125940: Fix a use-after-free when RESTORE loads a hash with a duplicate expired field by @roshkhatri, @madolson (#5822)
+* CVE-2026-125941: Fix a heap buffer overflow in the argument splitter on arguments over 4 GiB, reachable through FUNCTION RESTORE by @roshkhatri, @madolson (#5823)
+* CVE-2026-125943: Fix a heap buffer overflow in the script debugger's print command after a failed eval by @roshkhatri, @madolson (#5825)
+* CVE-2026-125944: Fix Sentinel hello messages disclosing the primary's password and redirecting monitoring to an attacker address by @roshkhatri, @madolson (#5826)
+* CVE-2026-125945: Fix Sentinel configuration injection through a newline in a hello hostname by @roshkhatri, @madolson (#5827)
+* CVE-2026-125946: Fix an integer overflow in the HSETEX field count that leaks memory and corrupts the propagation vector by @roshkhatri, @madolson (#5821)
+* CVE-2026-125947: Fix a use-after-free of the running Lua state when a function calls CLUSTER REPLICATE NO ONE by @roshkhatri, @madolson (#5824)
+
+### Bug Fixes
+* Fix replicas and the AOF diverging from the primary when `SET` with `GET` uses an `IFEQ` comparison value spelled `GET` by @madolson (#5090)
+* Fix a replica crash with `repl-diskless-load swapdb` when it full syncs while its primary is importing a slot via `CLUSTER MIGRATESLOTS` by @madolson (#5143)
+* Replicas now retry PSYNC when the primary replies -BUSY instead of downgrading to legacy SYNC, which broke WAIT, PSYNC and FAILOVER by @enjoy-binbin (#4140)
+* Fix wrong results or debug-build assertions in cluster mode when the server inspects keys outside the executing command's slot, such as WATCHed keys checked during EXEC by @nitaicaro (#4380)
+* Fix `ValkeyModule_GetClusterNodeInfo` failing the lookup or reading out of bounds when the node ID is not null terminated by @deepakrn (#2933)
+* Fix a server crash when a module blocks a client on keys outside the command's slot in cluster mode; the call is now rejected with an error by @enjoy-binbin (#4541)
+* Fix `HINCRBY` on hashes with expiring fields propagating rounded large integers on platforms with 53-bit `long double`, such as Apple ARM64 by @imasahiro (#5511)
+* Fix a replica keeping the old primary's dataset without resyncing when its primary changes while it loads a disk-based full sync by @madolson (#5144)
+* Reject CLUSTER ADDSLOTS/DELSLOTS/ADDSLOTSRANGE/DELSLOTSRANGE/FLUSHSLOTS on replicas, preventing an assertion failure on a later CLUSTER REPLICATE by @enjoy-binbin (#4020)
+* Fix `MSETEX` in cluster mode skipping `MOVED` and `CROSSSLOT` checks and its writes not being forwarded during atomic slot migration by @bhuvanprakash (#4951)
+* Fix a double mutex unlock, which is undefined behavior, when reducing the number of IO threads at runtime by @sarthakaggarwal97 (#5366)
+* Fix dual-channel replication so a replica aborts and resyncs when the primary link breaks while it applies its local buffer, instead of reporting a successful sync on a dead link by @shohamazon (#5417)
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/valkey-io/valkey/releases/tag/9.1.5)
+
+
 ## 9.2.2 (2026-12-09)
 
 Updated to upstream Valkey **9.2.2**:
