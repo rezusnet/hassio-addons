@@ -1,6 +1,46 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 3.2.1.5871-ls174 (2026-12-22)
+
+Updated to upstream Prowlarr **3.2.1.5871** (image `3.2.1.5871-ls174`):
+
+*To receive further updates for a non-docker installation, please change the branch to **master**. (Settings -> General (Show Advanced Settings) -> Updates -> Branch)*
+
+**If you are using docker you will need to update the container image.  *Do not attempt to update Prowlarr within an existing docker container.***
+
+### Changes:
+
+* 51c6aab6474b4c24578b015a620e46743ea5d78b Multiple Translations updated by Weblate
+* 1c530df355883bc7757f9d52295b54044ff52632 Fixed: (SecretCinema) Migrated to YAML for Torznab API
+* 56169a88e119abedea131fe090f4ab2dbcdb90d7 Add lossless category for SpeedApp
+* c7e320583bcf035dc2ab5ea4456dd14e7d6deea9 Bump Selenium.Support to 4.55
+* 91de7bf49ca2af858bca5c589339221c2736f8f1 Fixed: (NzbIndex) Declare the Other category its releases carry
+* ce202bf3d6f3cd2a689bb0f19292f4d1a640da5e Fixed: (Toloka) Keep the session cookies sent with search results
+* 5d73e40df1cb94bb92837ecc222bd66d640060e0 Hide Telegram bot token and Slack webhook URL in logs
+* 08cb8e7b5e43c0668ec99eea5a327a30cd4547c1 Update categories and MR/MST for XSpeeds
+* 2a396150d7b20d204b0a04e83d1f3f4de8c7b5b4 Bump to 3.2.1
+* df1036c20b9bf1e13ed85db563667ae81d62af70 Bump .NET to 10.0.16
+<details><summary><b>See More</b></summary>
+
+* 3253468044cedb4ad8dd411656bbb4d3b3411c9a Fixed: (MAM) Parsing releases with not a boolean freeleech vip
+* 9a0262c9c14f5c156682142b175491748b244158 Fixed: (HD-Torrents) Moved to YAML for Cardigann
+* 916542f2d27dc82213005a7d00b3347674a4b713 Bump to 3.2.0
+* a3228e6ff758fff74605dddee020df0b47afbeb2 Retry tests using flaky update API
+* e4dafaf2a0f774399104bb188419885c8b623eb2 Retry failing real HttpClient test
+* 49a3283e33fadb37642c33bc52967656a722ef76 Multiple Translations updated by Weblate
+* a5cc0a70c5560b4ff1b5c4857dcab765fb8b27c2 Fixed: Keep multiple Set-Cookie response headers separate
+* 7f0f5c68177f075ed83d9347965f0187ea9f5a26 Update categories for GGn
+* f09eaa820b68a95e950258909d684f74f20aa19a Minor indexer tests fixes
+* fdf9aa466adfcf46f090e7a1061bb343263f7146 Update categories for RuTracker.org
+* 67d2bfd4e7dcaf272a3440ec66ab4c5524e93aa8 Fixed: (RuTracker.org) Drop .nl domain
+* 5de040e29f1169a3130e94bdca0bee02c7048a45 New: Ensure housekeeping task doesn't run while other tasks are running
+
+This list of changes was [auto generated](https://dev.azure.com/Prowlarr/a958e221-aeac-4b0e-a862-d8ffe1df4b09/_release?releaseId=275&_a=release-summary).</details>
+
+[Full release notes](https://github.com/Prowlarr/Prowlarr/releases/tag/v3.2.1.5871)
+
+
 ## 3.1.0.5799-ls173 (2026-12-17)
 
 Upstream image rebuild (`3.1.0.5799-ls172` → `3.1.0.5799-ls173`) — packaging / base-image refresh, no application changes (Prowlarr **3.1.0.5799**).
