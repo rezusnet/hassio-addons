@@ -161,6 +161,39 @@ jobs:
       - name: Restore executable permissions
         run: find . -type f \( -name "*.sh" -o -name "run" \) -exec chmod +x {} \;
 
+  tests:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+
+      - name: Install test dependencies
+        run: |
+          set -euo pipefail
+          missing=""
+          python3 -c "import yaml" 2>/dev/null || missing="$missing pyyaml"
+          python3 -c "import pytest" 2>/dev/null || missing="$missing pytest"
+          if [ -z "$missing" ]; then
+            echo "Test dependencies already available"
+            exit 0
+          fi
+          if python3 -m pip --version >/dev/null 2>&1; then
+            python3 -m pip install --disable-pip-version-check --break-system-packages $missing \
+              || python3 -m pip install --disable-pip-version-check --user $missing
+          elif command -v pacman >/dev/null 2>&1; then
+            sudo pacman -S --noconfirm python-pyyaml python-pytest
+          elif command -v apt-get >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -yqq python3-yaml python3-pytest
+          else
+            echo "ERROR: Cannot install test dependencies:$missing" >&2
+            exit 1
+          fi
+          python3 -c "import yaml, pytest"
+
+      - name: Run unit tests
+        run: python3 -m pytest -q
+
   lint-autofix:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: self-hosted
