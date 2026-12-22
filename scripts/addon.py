@@ -233,26 +233,13 @@ def _string_or_none(value: Any) -> str | None:
     return text or None
 
 
-def load(addon: str | Path) -> Addon:
-    """Read ``addon`` (a directory) and return its normalised manifest view."""
-    directory = Path(addon)
-    config_file = find_manifest(directory) if directory.is_dir() else None
-    if config_file is None:
-        raise ManifestError(
-            f"no manifest (config.yaml/config.yml/config.json) in {directory}"
-        )
-
-    raw = _load_document(config_file)
-    if raw is None:
-        raw = {}
-    if not isinstance(raw, dict):
-        raise ManifestError(f"manifest {config_file} is not a mapping")
-
-    build_file = find_build_file(directory)
-    build = _load_document(build_file) if build_file else {}
-    if not isinstance(build, dict):
-        build = {}
-
+def _build_addon(
+    directory: Path,
+    config_file: Path,
+    raw: dict[str, Any],
+    build: dict[str, Any],
+) -> Addon:
+    """Build an :class:`Addon` from an already parsed manifest and build file."""
     volumes: list[Volume] = []
     for entry in raw.get("map") or []:
         parsed = ha.parse_volume(entry)
@@ -345,6 +332,78 @@ def load(addon: str | Path) -> Addon:
     )
 
 
+def load(addon: str | Path) -> Addon:
+    """Read ``addon`` (a directory) and return its normalised manifest view."""
+    directory = Path(addon)
+    config_file = find_manifest(directory) if directory.is_dir() else None
+    if config_file is None:
+        raise ManifestError(
+            f"no manifest (config.yaml/config.yml/config.json) in {directory}"
+        )
+
+    raw = _load_document(config_file)
+    if raw is None:
+        raw = {}
+    if not isinstance(raw, dict):
+        raise ManifestError(f"manifest {config_file} is not a mapping")
+
+    build_file = find_build_file(directory)
+    build = _load_document(build_file) if build_file else {}
+    if not isinstance(build, dict):
+        build = {}
+    return _build_addon(directory, config_file, raw, build)
+
+
+def _git_show(root: Path, rev: str, rel_path: str) -> str | None:
+    result = subprocess.run(
+        ["git", "show", f"{rev}:{rel_path}"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        return None
+    return result.stdout
+
+
+def load_revision(root: str | Path, rev: str, addon: str | Path) -> Addon | None:
+    """Load an add-on's manifest as it was at git revision ``rev``.
+
+    Returns ``None`` when the add-on had no manifest at that revision.
+    """
+    root_path = Path(root).resolve()
+    directory = Path(addon)
+    for suffix in ha.CONFIG_SUFFIXES:
+        rel_path = f"{directory}/config{suffix}"
+        text = _git_show(root_path, rev, rel_path)
+        if text is None:
+            continue
+        try:
+            raw = json.loads(text) if suffix == ".json" else yaml.safe_load(text)
+        except (ValueError, yaml.YAMLError) as error:
+            raise ManifestError(f"cannot parse {rev}:{rel_path}: {error}") from error
+        if not isinstance(raw, dict):
+            raw = {}
+        build: dict[str, Any] = {}
+        for name in ha.BUILD_FILE_NAMES:
+            build_text = _git_show(root_path, rev, f"{directory}/{name}")
+            if build_text is None:
+                continue
+            try:
+                parsed = (
+                    json.loads(build_text)
+                    if name.endswith(".json")
+                    else yaml.safe_load(build_text)
+                )
+            except (ValueError, yaml.YAMLError):
+                parsed = {}
+            build = parsed if isinstance(parsed, dict) else {}
+            break
+        return _build_addon(directory, Path(rel_path), raw, build)
+    return None
+
+
 def discover(root: str | Path = ".") -> list[Path]:
     """List add-on directories under ``root`` the way the Supervisor finds them.
 
@@ -375,10 +434,10 @@ def _is_build_affecting(rel_path: str) -> bool:
     return inner == "Dockerfile" or inner.startswith("Dockerfile.")
 
 
-def changed(
+def changed_paths(
     root: str | Path = ".", base: str | None = None, head: str = "HEAD"
 ) -> list[str]:
-    """Add-on directories whose build-affecting files changed.
+    """All repository paths changed between ``base`` and ``head``.
 
     ``base`` empty or all zeroes means "everything at ``head``" (first push).
     """
@@ -398,11 +457,19 @@ def changed(
     result = subprocess.run(
         cmd, cwd=root_path, capture_output=True, text=True, check=True
     )
+    return [line for line in result.stdout.splitlines() if line.strip()]
+
+
+def changed(
+    root: str | Path = ".", base: str | None = None, head: str = "HEAD"
+) -> list[str]:
+    """Add-on directories whose build-affecting files changed."""
+    root_path = Path(root).resolve()
     names = sorted(
         {
-            line.split("/")[0]
-            for line in result.stdout.splitlines()
-            if _is_build_affecting(line)
+            path.split("/")[0]
+            for path in changed_paths(root, base, head)
+            if _is_build_affecting(path)
         }
     )
     return [name for name in names if find_manifest(root_path / name) is not None]

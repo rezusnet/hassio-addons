@@ -154,101 +154,9 @@ jobs:
           pull: --rebase --autostash
           fetch: --tags --force
 
-  lint_config:
-    if: ${{ needs.detect-changed-addons.outputs.changedAddons != '' && needs.detect-changed-addons.outputs.changedAddons != '[]' }}
-    needs: [detect-changed-addons, prebuild-sanitize]
-    runs-on: [self-hosted, linux, arm64]
-    continue-on-error: true
-    strategy:
-      matrix:
-        addon: ${{ fromJSON(needs.detect-changed-addons.outputs.changedAddons) }}
-    steps:
-      - uses: actions/checkout@v6
-      - name: Install PyYAML
-        run: |
-          if python3 -c "import yaml" 2>/dev/null; then
-            echo "PyYAML already available"
-          elif python3 -m pip --version >/dev/null 2>&1; then
-            python3 -m pip install --disable-pip-version-check --break-system-packages pyyaml
-          elif command -v pacman >/dev/null 2>&1; then
-            sudo pacman -S --noconfirm python-pyyaml
-          elif command -v apt-get >/dev/null 2>&1; then
-            sudo apt-get update -qq && sudo apt-get install -yqq python3-yaml
-          else
-            echo "ERROR: Cannot install PyYAML" >&2
-            exit 1
-          fi
-      - name: Run Home Assistant Add-on Lint
-        shell: bash
-        run: |
-          set -euo pipefail
-          ADDON="${{ matrix.addon }}"
-          echo "Linting addon: $ADDON"
-
-          CONFIG=""
-          for f in config.yaml config.yml config.json; do
-            if [ -f "$ADDON/$f" ]; then
-              CONFIG="$ADDON/$f"
-              break
-            fi
-          done
-
-          if [ -z "$CONFIG" ]; then
-            echo "::error::No config file found in $ADDON"
-            exit 1
-          fi
-
-          echo "Config file: $CONFIG"
-
-          python3 - <<'PY'
-          import json, sys
-          from pathlib import Path
-
-          addon = "${{ matrix.addon }}"
-          addon_dir = Path(addon)
-
-          def load_config():
-              for name in ["config.yaml", "config.yml", "config.json"]:
-                  p = addon_dir / name
-                  if p.exists():
-                      text = p.read_text()
-                      if p.suffix == ".json":
-                          return json.loads(text)
-                      import yaml
-                      return yaml.safe_load(text) or {}
-              return {}
-
-          config = load_config()
-          errors = []
-
-          for field in ["name", "description", "version", "slug", "arch"]:
-              if field not in config:
-                  errors.append(f"Missing required field: {field}")
-
-          if "arch" in config and not isinstance(config["arch"], list):
-              errors.append("arch must be a list")
-
-          if "image" in config and "{arch}" not in str(config["image"]):
-              errors.append("image must contain {arch} placeholder")
-
-          if "options" in config and "schema" not in config:
-              errors.append("schema is required when options is defined")
-
-          if not (addon_dir / "Dockerfile").exists():
-              errors.append("Dockerfile is missing")
-
-          for e in errors:
-              print(f"::error::{e}")
-
-          if errors:
-              sys.exit(1)
-
-          print(f"Lint passed for {addon}")
-          PY
-
   build:
     if: ${{ needs.detect-changed-addons.outputs.changedAddons != '' && needs.detect-changed-addons.outputs.changedAddons != '[]' }}
-    needs: [detect-changed-addons, lint_config]
+    needs: [detect-changed-addons, prebuild-sanitize]
     runs-on: ${{ matrix.runner }}
     name: Build ${{ matrix.arch }} ${{ matrix.addon }} add-on
     permissions:
@@ -782,14 +690,7 @@ jobs:
         github.ref == 'refs/heads/master' &&
         github.repository_owner == 'rezusnet'
       }}
-    needs:
-      [
-        detect-changed-addons,
-        prebuild-sanitize,
-        lint_config,
-        build,
-        integration-test,
-      ]
+    needs: [detect-changed-addons, prebuild-sanitize, build, integration-test]
     runs-on: [self-hosted, linux, arm64]
     permissions:
       contents: write

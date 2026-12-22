@@ -15,7 +15,6 @@ jobs:
     runs-on: self-hosted
     outputs:
       changedAddons: ${{ steps.find_addons.outputs.changed_addons }}
-      changedChangelogFiles: ${{ steps.changed-files.outputs.changelogs_files }}
     steps:
       - name: Checkout repo
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
@@ -41,52 +40,16 @@ jobs:
           set -euo pipefail
           git fetch origin refs/heads/master:refs/remotes/origin/master || true
           python3 scripts/addon.py --repo . --changed origin/master --head "${{ github.sha }}" --github-output >> "$GITHUB_OUTPUT"
-      - name: Find changelog
-        id: changed-files
-        run: |
-          set -euo pipefail
-          git fetch origin refs/heads/master:refs/remotes/origin/master || true
-          changed_changelog_files=$(git diff --name-only origin/master "${{ github.sha }}" | grep -iE '^([^/]+/)?changelog\.(md|txt|ya?ml|json)$' || true)
-          changed_config_files=$(git diff --name-only origin/master "${{ github.sha }}" | grep -E '^[^/]+/config\.(json|ya?ml)$' || true)
-          all_changed_files=$(echo -e "$changed_config_files\n$changed_changelog_files" | sort -u)
-          changed_addons=$(printf '%s' "$all_changed_files" | awk -F/ '{print $1}' | sort -u | jq -R -s -c 'split("\n") | map(select(length > 0))')
-          echo "changed_addons=$changed_addons" >> "$GITHUB_OUTPUT"
-          {
-            echo "changelogs_files<<GITHUB_EOF"
-            echo "$changed_changelog_files"
-            echo "GITHUB_EOF"
-          } >> "$GITHUB_OUTPUT"
 
-  check-changed-changelog:
-    name: Check if CHANGELOG.md changed
-    needs: check-addon-changes
-    if: ${{ needs.check-addon-changes.outputs.changedAddons != '[]' }}
+  repo-lint:
+    name: Repo lint
     runs-on: self-hosted
-    strategy:
-      fail-fast: false
-      matrix:
-        addon: ${{ fromJSON(needs.check-addon-changes.outputs.changedAddons) }}
-    steps:
-      - name: Check for updated CHANGELOG.md
-        shell: bash
-        run: |
-          if [[ ! "${{ needs.check-addon-changes.outputs.changedChangelogFiles }}" =~ "${{ matrix.addon }}/CHANGELOG.md" ]]; then
-            echo "::error::No new entries in ${{ matrix.addon }} CHANGELOG.md file!"
-            exit 1
-          fi
-
-  addon-linter:
-    name: Addon linting
-    needs: check-addon-changes
-    if: ${{ needs.check-addon-changes.outputs.changedAddons != '[]' }}
-    runs-on: self-hosted
-    strategy:
-      fail-fast: false
-      matrix:
-        addon: ${{ fromJSON(needs.check-addon-changes.outputs.changedAddons) }}
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          fetch-depth: 0
+
       - name: Install PyYAML
         run: |
           if python3 -c "import yaml" 2>/dev/null; then
@@ -101,76 +64,12 @@ jobs:
             echo "ERROR: Cannot install PyYAML" >&2
             exit 1
           fi
-      - name: Lint addon config
-        shell: bash
+
+      - name: Lint changed add-ons
         run: |
           set -euo pipefail
-          ADDON="${{ matrix.addon }}"
-          python3 - <<'PY'
-          import json, sys
-          from pathlib import Path
-
-          addon = "${{ matrix.addon }}"
-          addon_dir = Path(addon)
-
-          def load_config():
-              for name in ["config.yaml", "config.yml", "config.json"]:
-                  p = addon_dir / name
-                  if p.exists():
-                      text = p.read_text()
-                      if p.suffix == ".json":
-                          return json.loads(text)
-                      import yaml
-                      return yaml.safe_load(text) or {}
-              return {}
-
-          config = load_config()
-          errors = []
-          for field in ["name", "description", "version", "slug", "arch"]:
-              if field not in config:
-                  errors.append(f"Missing required field: {field}")
-          if "arch" in config and not isinstance(config["arch"], list):
-              errors.append("arch must be a list")
-          if "image" in config and "{arch}" not in str(config["image"]):
-              errors.append("image must contain {arch} placeholder")
-          if "options" in config and "schema" not in config:
-              errors.append("schema is required when options is defined")
-          if not (addon_dir / "Dockerfile").exists():
-              errors.append("Dockerfile is missing")
-
-          # Icon: native-artwork policy (CONTRIBUTING.md - icon.png).
-          # SVG does not render in the HA frontend, so a real square PNG is
-          # mandatory; parse the IHDR instead of shelling out.
-          import struct
-
-          icon_path = addon_dir / "icon.png"
-          if not icon_path.exists():
-              errors.append("icon.png is missing")
-          else:
-              data = icon_path.read_bytes()
-              if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
-                  errors.append("icon.png is not a valid PNG (SVG does not render in the HA frontend)")
-              else:
-                  width, height = struct.unpack(">II", data[16:24])
-                  if width != height:
-                      errors.append(f"icon.png must be square, got {width}x{height}")
-                  if width < 128:
-                      errors.append(f"icon.png must be at least 128x128, got {width}x{height}")
-
-          # Changelog: every release (initial included) needs a per-version
-          # entry embedding the upstream notes (CONTRIBUTING.md - CHANGELOG.md).
-          changelog_path = addon_dir / "CHANGELOG.md"
-          if not changelog_path.exists():
-              errors.append("CHANGELOG.md is missing")
-          elif f"## {config.get('version')}" not in changelog_path.read_text():
-              errors.append(f"CHANGELOG.md has no entry for version {config.get('version')} (entries embed upstream release notes verbatim)")
-
-          for e in errors:
-              print(f"::error::{e}")
-          if errors:
-              sys.exit(1)
-          print(f"Lint passed for {addon}")
-          PY
+          git fetch origin refs/heads/master:refs/remotes/origin/master || true
+          python3 scripts/lint.py --repo . --changed origin/master --head "${{ github.sha }}" --format github
 
   check-build:
     name: Test addon build
