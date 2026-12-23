@@ -1,4 +1,7 @@
 {
+  "app_name": "OpenCode",
+  "app_repo": "anomalyco/opencode",
+  "build_suffix": ".1",
   "github_beta": false,
   "last_update": "2026-12-23",
   "paused": false,
@@ -7,7 +10,5 @@
   "source": "github",
   "tag_strategy": "dockerfile",
   "upstream_repo": "anomalyco/opencode",
-  "upstream_version": "v2.6.7",
-  "app_repo": "anomalyco/opencode",
-  "app_name": "OpenCode"
+  "upstream_version": "v2.6.7"
 }

@@ -198,4 +198,4 @@ cd /var/www && python3 -m http.server 8080 --bind 0.0.0.0 &
 cd "$WORKSPACE"
 
 bashio::log.info "Starting OpenCode on port 8081 (mapped to host port 8230)..."
-exec opencode web --hostname 0.0.0.0 --port 8081
+exec opencode serve --hostname 0.0.0.0 --port 8081
