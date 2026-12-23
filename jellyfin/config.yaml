@@ -49,7 +49,7 @@ devices:
   - /dev/fuse
 environment:
   ATTACHED_DEVICES_PERMS: "/dev/dri /dev/dvb /dev/vchiq /dev/vc-mem /dev/video1? /dev/video19 /dev/media? -type c -o -type f"
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 host_network: true
 icon: icon.png
 image: ghcr.io/rezusnet/jellyfin-{arch}
@@ -58,7 +58,7 @@ ingress_port: 8096
 ingress_stream: true
 init: false
 map:
-  - addon_config:rw
+  - app_config:rw
   - media:rw
   - share:rw
   - ssl
@@ -107,5 +107,5 @@ schema:
 slug: jellyfin
 udev: true
 url: https://jellyfin.org
-version: "10.11.8.2"
+version: "10.11.8.3"
 video: true

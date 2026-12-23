@@ -5,12 +5,12 @@ arch:
 description: >-
   Identity-based secrets and encryption management system (open source Vault
   fork). Single-node integrated Raft storage with web UI and API on port 8200.
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 icon: icon.png
 image: ghcr.io/rezusnet/openbao-{arch}
 init: true
 map:
-  - all_addon_configs:rw
+  - all_app_configs:rw
   - ssl:ro
 name: OpenBao
 panel_icon: mdi:vault
@@ -61,5 +61,5 @@ slug: openbao
 startup: system
 boot: auto
 url: https://openbao.org
-version: "2.7.4.2"
+version: "2.7.4.3"
 webui: "http://[HOST]:[PORT:8200]/"

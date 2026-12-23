@@ -64,7 +64,7 @@ The add-on maps the following HA directories:
 | `/share/jellyfin` | Configurable via `data_location` | Read/Write |
 | `/media/`         | `/media/`                        | Read/Write |
 | `/share/`         | `/share/`                        | Read/Write |
-| Add-on config     | `/addon_configs/*/`              | Read/Write |
+| Add-on config     | `/app_configs/*/`                | Read/Write |
 
 Media placed under `/media/` (e.g., via the HA Files add-on or Samba add-on) is directly accessible.
 

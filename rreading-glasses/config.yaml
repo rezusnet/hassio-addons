@@ -5,12 +5,12 @@ arch:
 description: >-
   Drop-in replacement for Readarr's defunct metadata service. Provides
   GoodReads and Hardcover metadata for Readarr and its community forks.
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 icon: icon.png
 image: ghcr.io/rezusnet/rreading-glasses-{arch}
 init: true
 map:
-  - addon_config:rw
+  - app_config:rw
   - share:rw
 name: Rreading Glasses
 options:
@@ -44,4 +44,4 @@ schema:
       value: str?
 slug: rreading-glasses
 url: https://github.com/blampe/rreading-glasses
-version: "0.1.0.2"
+version: "0.1.0.3"

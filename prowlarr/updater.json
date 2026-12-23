@@ -9,5 +9,5 @@
   "upstream_version": "3.2.1.5871-ls174",
   "app_repo": "Prowlarr/Prowlarr",
   "app_name": "Prowlarr",
-  "build_suffix": ".1"
+  "build_suffix": ".2"
 }

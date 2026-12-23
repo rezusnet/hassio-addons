@@ -24,7 +24,7 @@ devices:
   - /dev/nvme1n1p3
   - /dev/mmcblk
   - /dev/fuse
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 host_network: true
 icon: icon.png
 image: ghcr.io/rezusnet/transmission-{arch}
@@ -33,7 +33,7 @@ ingress_port: 9091
 ingress_stream: true
 init: false
 map:
-  - addon_config:rw
+  - app_config:rw
   - media:rw
   - share:rw
   - ssl
@@ -77,4 +77,4 @@ schema:
 slug: transmission
 udev: true
 url: https://transmissionbt.com
-version: "4.1.5-r0-ls377.1"
+version: "4.1.5-r0-ls377.2"

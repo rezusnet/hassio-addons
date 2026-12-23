@@ -26,7 +26,7 @@ devices:
   - /dev/fuse
 environment:
   ATTACHED_DEVICES_PERMS: "/dev/dri -type c -o -type f"
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 icon: icon.png
 image: ghcr.io/rezusnet/pairdrop-{arch}
 ingress: true
@@ -34,7 +34,7 @@ ingress_port: 3000
 ingress_stream: true
 init: false
 map:
-  - addon_config:rw
+  - app_config:rw
   - media:rw
   - share:rw
   - ssl
@@ -77,4 +77,4 @@ schema:
 slug: pairdrop
 udev: true
 url: https://github.com/schlagmichdoch/PairDrop
-version: "1.11.3-ls153"
+version: "1.11.3-ls153.1"

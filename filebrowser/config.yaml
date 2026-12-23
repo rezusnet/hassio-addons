@@ -20,17 +20,17 @@ devices:
 environment:
   PGID: "0"
   PUID: "0"
-homeassistant: 2025.5.0
+homeassistant: 2026.7.0
 image: ghcr.io/rezusnet/filebrowser-{arch}
 ingress: true
 ingress_port: 8080
 init: false
 map:
-  - addon_config:rw
+  - app_config:rw
   - media:rw
-  - all_addon_configs:rw
+  - all_app_configs:rw
   - homeassistant_config:rw
-  - addons:rw
+  - local_apps:rw
   - backup:rw
   - share:rw
   - ssl
@@ -78,4 +78,4 @@ schema:
 slug: filebrowser
 udev: true
 url: https://filebrowser.org
-version: "2.63.23.2"
+version: "2.63.23.3"

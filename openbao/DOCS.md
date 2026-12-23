@@ -25,25 +25,25 @@ directory (included in Home Assistant backups).
 
 Options mirror the knobs exposed by the [official OpenBao helm chart](https://github.com/openbao/openbao-helm) (`server.*` values):
 
-| Option | Default | Helm equivalent | Description |
-| --- | --- | --- | --- |
-| `log_level` | `info` | `server.logLevel` | Server log verbosity (`trace` … `fatal`). |
-| `log_format` | `standard` | `server.logFormat` | Log output format (`standard` or `json`). |
-| `ui` | `true` | `ui.enabled` | Serve the web UI on port 8200. |
-| `auto_unseal` | `true` | *(add-on specific)* | Re-unseal after restarts using the key from `init.json`. See the security note below. |
-| `dev_mode` | `false` | `server.dev.enabled` | In-memory ephemeral server — no init/unseal, data lost on restart. Experimenting only! |
-| `dev_root_token` | *(empty)* | `server.dev.devRootToken` | Root token for dev mode (`root` upstream default if unset). |
-| `disable_mlock` | `true` | config `disable_mlock` | Disable memory locking (leave on for containers). |
-| `default_lease_ttl` | `168h` | config `default_lease_ttl` | Default TTL for generated tokens/secrets. |
-| `max_lease_ttl` | `720h` | config `max_lease_ttl` | Maximum allowed lease TTL. |
-| `telemetry_prometheus_retention` | *(empty)* | `telemetry` stanza | Set (e.g. `30s`, `24h`) to expose Prometheus metrics at `/sys/metrics?format=prometheus` without authentication. |
-| `ssl` | `false` | TLS volume pattern | Terminate TLS natively using `/ssl/fullchain.pem` + `/ssl/privkey.pem` (enable the *SSL* map). |
-| `audit_stdout` | `true` | *(declarative audit)* | Audit device writing to container stdout (visible in add-on logs). OpenBao 2.x only supports declarative audit — the device is defined in the generated server config. |
-| `audit_file` | `false` | *(declarative audit)* | Additionally write an audit trail to `/data/openbao/logs/audit.log`. |
-| `trusted_proxies` | *(empty)* | listener `x_forwarded_for_authorized_addrs` | CIDR list allowed to set `X-Forwarded-For` (reverse proxy in front of the UI). |
-| `extra_args` | *(empty)* | `server.extraArgs` | Extra CLI arguments for `bao server`. |
-| `extra_config` | *(empty)* | `server.standalone.config` | Extra server configuration as a **JSON object** (written as an additional config file). This is where `seal` stanzas for KMS auto-unseal belong — see below. |
-| `env_vars` | *(empty)* | `server.extraEnvironmentVars` | Extra environment variables for the server process (`BAO_*`, KMS credentials, …). |
+| Option                           | Default    | Helm equivalent                             | Description                                                                                                                                                            |
+| -------------------------------- | ---------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `log_level`                      | `info`     | `server.logLevel`                           | Server log verbosity (`trace` … `fatal`).                                                                                                                              |
+| `log_format`                     | `standard` | `server.logFormat`                          | Log output format (`standard` or `json`).                                                                                                                              |
+| `ui`                             | `true`     | `ui.enabled`                                | Serve the web UI on port 8200.                                                                                                                                         |
+| `auto_unseal`                    | `true`     | *(add-on specific)*                         | Re-unseal after restarts using the key from `init.json`. See the security note below.                                                                                  |
+| `dev_mode`                       | `false`    | `server.dev.enabled`                        | In-memory ephemeral server — no init/unseal, data lost on restart. Experimenting only!                                                                                 |
+| `dev_root_token`                 | *(empty)*  | `server.dev.devRootToken`                   | Root token for dev mode (`root` upstream default if unset).                                                                                                            |
+| `disable_mlock`                  | `true`     | config `disable_mlock`                      | Disable memory locking (leave on for containers).                                                                                                                      |
+| `default_lease_ttl`              | `168h`     | config `default_lease_ttl`                  | Default TTL for generated tokens/secrets.                                                                                                                              |
+| `max_lease_ttl`                  | `720h`     | config `max_lease_ttl`                      | Maximum allowed lease TTL.                                                                                                                                             |
+| `telemetry_prometheus_retention` | *(empty)*  | `telemetry` stanza                          | Set (e.g. `30s`, `24h`) to expose Prometheus metrics at `/sys/metrics?format=prometheus` without authentication.                                                       |
+| `ssl`                            | `false`    | TLS volume pattern                          | Terminate TLS natively using `/ssl/fullchain.pem` + `/ssl/privkey.pem` (enable the *SSL* map).                                                                         |
+| `audit_stdout`                   | `true`     | *(declarative audit)*                       | Audit device writing to container stdout (visible in add-on logs). OpenBao 2.x only supports declarative audit — the device is defined in the generated server config. |
+| `audit_file`                     | `false`    | *(declarative audit)*                       | Additionally write an audit trail to `/data/openbao/logs/audit.log`.                                                                                                   |
+| `trusted_proxies`                | *(empty)*  | listener `x_forwarded_for_authorized_addrs` | CIDR list allowed to set `X-Forwarded-For` (reverse proxy in front of the UI).                                                                                         |
+| `extra_args`                     | *(empty)*  | `server.extraArgs`                          | Extra CLI arguments for `bao server`.                                                                                                                                  |
+| `extra_config`                   | *(empty)*  | `server.standalone.config`                  | Extra server configuration as a **JSON object** (written as an additional config file). This is where `seal` stanzas for KMS auto-unseal belong — see below.           |
+| `env_vars`                       | *(empty)*  | `server.extraEnvironmentVars`               | Extra environment variables for the server process (`BAO_*`, KMS credentials, …).                                                                                      |
 
 ## Adding OpenBao to the Home Assistant sidebar
 
@@ -123,14 +123,14 @@ The add-on stores everything in its **private data directory** (`/data` in the
 container). On the host that lives under the supervisor's `apps/data` tree —
 visible only from the host console, not from other add-ons:
 
-| File | In-container | Host (HAOS console only) |
-| --- | --- | --- |
+| File                                  | In-container              | Host (HAOS console only)                                            |
+| ------------------------------------- | ------------------------- | ------------------------------------------------------------------- |
 | `init.json` (root token + unseal key) | `/data/openbao/init.json` | `/mnt/data/supervisor/apps/data/2eafa696_openbao/openbao/init.json` |
-| Raft database (the secrets) | `/data/openbao/data/` | `/mnt/data/supervisor/apps/data/2eafa696_openbao/openbao/data/` |
+| Raft database (the secrets)           | `/data/openbao/data/`     | `/mnt/data/supervisor/apps/data/2eafa696_openbao/openbao/data/`     |
 
 For everyday access without the console, the add-on publishes a copy of
 `init.json` into its **add-on configuration folder** — open the *Filebrowser*
-add-on (or the Samba `addon_configs` share) and look for
+add-on (or the Samba `app_configs` share) and look for
 `2eafa696_openbao/init.json`. The live Raft database deliberately stays
 private: serving a live database over the file browser/SMB risks corruption.
 Use HA backups or Raft snapshots for full data backups.

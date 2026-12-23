@@ -55,6 +55,16 @@ MAP_TYPES = (
 )
 MAP_TYPES_LEGACY = ("addons", "all_addon_configs", "addon_config")
 
+# Legacy name -> current name (Supervisor 2026.07 rename).
+MAP_TYPE_REPLACEMENTS = {
+    "addons": "local_apps",
+    "all_addon_configs": "all_app_configs",
+    "addon_config": "app_config",
+}
+
+# Mapping types that require Supervisor 2026.07+ (the app_* generation).
+APP_MAP_TYPES = ("app_config", "all_app_configs", "local_apps")
+
 # Container path each mapping type is mounted at (docker/app.py + docker/const.py).
 MAP_CONTAINER_PATHS = {
     "data": "/data",

@@ -5,7 +5,7 @@ description: >-
   Single sign-on and multi-factor portal for web apps: forward-auth for
   reverse proxies, OpenID Certified OIDC provider, TOTP/WebAuthn 2FA and
   granular access-control rules. Self-contained (SQLite storage, no Redis).
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 icon: icon.png
 image: ghcr.io/rezusnet/authelia-{arch}
 init: true
@@ -44,5 +44,5 @@ startup: services
 boot: auto
 watchdog: "http://[HOST]:9091/api/health"
 url: https://www.authelia.com
-version: "4.39.28.1"
+version: "4.39.28.2"
 webui: "http://[HOST]:[PORT:9091]/"
