@@ -1,3 +1,9 @@
+## 0.4.21.182 (2026-12-24)
+
+Update to upstream Bookshelf **0.4.21.182** (image `softcover-v0.4.21.182`). Manually pinned: the upstream project publishes container tags only (no GitHub releases/git tags), so the paused updater cannot track it.
+
+- [Upstream container tags](https://github.com/pennydreadful/bookshelf/pkgs/container/bookshelf)
+
 ## 0.4.20.129.3 (2026-12-23)
 
 - Runtime HA integration moved into the shared `ha_common.sh` module (`ha::apply_tz`, `ha::env_vars`, `ha::secret`, `ha::require`, `ha::export_options`; option export is loaded from `/run/ha.env` instead of rewriting scripts); the duplicated per-script blocks were removed.
