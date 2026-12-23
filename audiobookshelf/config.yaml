@@ -70,4 +70,4 @@ schema:
       value: str?
 slug: audiobookshelf
 url: https://www.audiobookshelf.org/
-version: "3.0.1"
+version: "3.0.1.1"

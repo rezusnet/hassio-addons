@@ -1,6 +1,10 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 4.0.20.3014-ls10.1 (2026-12-23)
+
+- Build: shared `.templates/` scripts are copied via the named `templates` build context (`COPY --from=templates`) — no image content change.
+
 ## 4.0.20.3014-ls10 (2026-12-22)
 
 Updated to upstream Sonarr **4.0.20.3014** (image `4.0.20.3014-ls10`):

@@ -31,10 +31,10 @@ def test_health_target_prefers_image_env(addon_factory, monkeypatch):
         "_docker_env",
         lambda image: {"HEALTH_PORT": "8096", "HEALTH_URL": "health"},
     )
-    assert harness.health_target(addon, "img") == ("8096", "/health")
+    assert harness.health_target(addon, "img") == ("8096", "/health", True)
 
     monkeypatch.setattr(harness, "_docker_env", lambda image: {})
-    assert harness.health_target(addon, "img") == ("8080", "/")
+    assert harness.health_target(addon, "img") == ("8080", "/", False)
 
 
 def test_run_arguments_bridge_mode(addon_factory):
@@ -83,6 +83,8 @@ def test_mount_targets_use_supervisor_paths(addon_factory):
     assert harness._mount_targets(addon) == ["/data", "/config", "/share", "/media"]
 
 
-def test_requires_configuration_slugs_exist():
+def test_exemption_slugs_exist():
     known = {path.name for path in reader.discover(REPO_ROOT)}
     assert harness.REQUIRES_CONFIGURATION <= known
+    assert harness.HEALTH_UNVERIFIED <= known
+    assert not (harness.REQUIRES_CONFIGURATION & harness.HEALTH_UNVERIFIED)

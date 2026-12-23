@@ -1,6 +1,10 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 5.3.1_v2.1.3-ls495.1 (2026-12-23)
+
+- Build: shared `.templates/` scripts are copied via the named `templates` build context (`COPY --from=templates`) — no image content change.
+
 ## 5.3.1_v2.1.3-ls495 (2026-12-21)
 
 Upstream image rebuild (`5.3.1_v2.1.3-ls494` → `5.3.1_v2.1.3-ls495`) — packaging / base-image refresh, no application changes (qBittorrent **5.3.1**).

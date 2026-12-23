@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 4.1.5-r0-ls377.1 (2026-12-23)
+
+- Build: shared `.templates/` scripts are copied via the named `templates` build context (`COPY --from=templates`) — no image content change.
+- Fix the Transmission configuration path: the LSIO init and service scripts now agree on `data_location` (`$LOCATION/settings.json`), so the service starts and the Web UI answers.
+
 ## 4.1.5-r0-ls377 (2026-12-23)
 
 Upstream image rebuild (`4.1.5-r0-ls376` → `4.1.5-r0-ls377`) — packaging / base-image refresh, no application changes (Transmission **4.1.5**).

@@ -6,5 +6,5 @@
   "tag_strategy": "lsio-latest",
   "upstream_repo": "blampe/rreading-glasses",
   "upstream_version": "latest",
-  "build_suffix": ".1"
+  "build_suffix": ".2"
 }

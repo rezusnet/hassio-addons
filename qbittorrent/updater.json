@@ -8,5 +8,6 @@
   "upstream_repo": "linuxserver/docker-qbittorrent",
   "upstream_version": "5.3.1_v2.1.3-ls495",
   "app_repo": "qbittorrent/qBittorrent",
-  "app_name": "qBittorrent"
+  "app_name": "qBittorrent",
+  "build_suffix": ".1"
 }

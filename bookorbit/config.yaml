@@ -63,5 +63,5 @@ schema:
       value: str?
 slug: bookorbit
 url: https://bookorbit.app
-version: "3.13.0"
+version: "3.13.0.1"
 watchdog: true

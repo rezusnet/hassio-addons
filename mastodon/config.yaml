@@ -87,4 +87,4 @@ schema:
   ES_ENABLED: bool
 slug: mastodon
 url: https://joinmastodon.org
-version: "5.0.4-ls234.1"
+version: "5.0.4-ls234.2"
