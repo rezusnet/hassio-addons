@@ -9,5 +9,5 @@
   "upstream_version": "4.1.5-r0-ls377",
   "app_repo": "transmission/transmission",
   "app_name": "Transmission",
-  "build_suffix": ".1"
+  "build_suffix": ".2"
 }

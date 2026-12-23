@@ -9,5 +9,5 @@
   "upstream_version": "v1.6.3-ls378",
   "app_repo": "morpheus65535/bazarr",
   "app_name": "Bazarr",
-  "build_suffix": ".1"
+  "build_suffix": ".2"
 }

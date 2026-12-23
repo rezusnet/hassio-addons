@@ -113,8 +113,8 @@ The add-on maps the following Home Assistant directories with read/write access:
 | Path             | Purpose                      |
 | ---------------- | ---------------------------- |
 | `/homeassistant` | Home Assistant configuration |
-| `/addon_configs` | Add-on configuration data    |
-| `/addons`        | Add-on source and data       |
+| `/app_configs`   | Add-on configuration data    |
+| `/local_apps`    | Add-on source and data       |
 | `/media`         | Media files                  |
 | `/share`         | Shared files                 |
 | `/backup`        | Backups                      |

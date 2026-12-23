@@ -33,7 +33,7 @@ devices:
   - /dev/fuse
 environment:
   ATTACHED_DEVICES_PERMS: "/dev/dri /dev/vchiq -type c -o -type f"
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 host_network: true
 icon: icon.png
 image: ghcr.io/rezusnet/radarr-{arch}
@@ -42,7 +42,7 @@ ingress_port: 7878
 ingress_stream: true
 init: false
 map:
-  - addon_config:rw
+  - app_config:rw
   - media:rw
   - share:rw
   - ssl
@@ -82,4 +82,4 @@ schema:
 slug: radarr
 udev: true
 url: https://radarr.video
-version: "7.0.3.10918-ls331.1"
+version: "7.0.3.10918-ls331.2"

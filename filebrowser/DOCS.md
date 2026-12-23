@@ -54,8 +54,8 @@ The add-on maps the following Home Assistant paths with read/write access:
 | Path             | Purpose                      |
 | ---------------- | ---------------------------- |
 | `/homeassistant` | Home Assistant configuration |
-| `/addon_configs` | Add-on configuration data    |
-| `/addons`        | Add-on source and data       |
+| `/app_configs`   | Add-on configuration data    |
+| `/local_apps`    | Add-on source and data       |
 | `/media`         | Media files                  |
 | `/share`         | Shared files                 |
 | `/backup`        | Backups                      |
@@ -88,7 +88,7 @@ Mounted shares also appear under `/mnt/`.
 
 ## Authentication and HTTPS
 
-> **Warning:** Toggling the `NoAuth` option on or off resets the Filebrowser database (`/config/filebrowser.dB`) — accounts, settings and shares are deleted. Before changing this option, copy `/config/filebrowser.dB` out of the add-on (e.g. via another file-manager add-on or the `addon_configs` Samba share) and keep it until the new setup works.
+> **Warning:** Toggling the `NoAuth` option on or off resets the Filebrowser database (`/config/filebrowser.dB`) — accounts, settings and shares are deleted. Before changing this option, copy `/config/filebrowser.dB` out of the add-on (e.g. via another file-manager add-on or the `app_configs` Samba share) and keep it until the new setup works.
 
 - Set `NoAuth: false` to require Filebrowser authentication
 - Set `ssl: true` to enable HTTPS on the direct port

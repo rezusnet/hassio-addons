@@ -5,12 +5,12 @@ arch:
 description: >-
   High-performance in-memory data store. Open source, Redis-compatible key-value
   database (Valkey 9.x).
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 icon: icon.png
 image: ghcr.io/rezusnet/valkey-{arch}
 init: true
 map:
-  - addon_config:rw
+  - app_config:rw
   - share:rw
 name: Valkey
 options:
@@ -40,4 +40,4 @@ schema:
       value: str?
 slug: valkey
 url: https://valkey.io
-version: "9.1.5.1"
+version: "9.1.5.2"

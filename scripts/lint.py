@@ -85,6 +85,16 @@ def _schema_is_optional(schema_type: Any) -> bool:
     return isinstance(schema_type, str) and schema_type.strip().endswith("?")
 
 
+def _version_at_least(value: str | None, floor: str) -> bool:
+    """Compare dotted version strings numerically (``2026.7.0`` >= ``2026.7``)."""
+
+    def parts(text: str | None) -> tuple[int, ...]:
+        numbers = [int(part) for part in re.findall(r"\d+", text or "")]
+        return tuple(numbers[:3]) + (0,) * max(0, 3 - len(numbers))
+
+    return parts(value) >= parts(floor)
+
+
 def _check_manifest(addon: reader.Addon, name: str, findings: list[Finding]) -> None:
     config_path = str(addon.config_file)
 
@@ -131,12 +141,32 @@ def _check_manifest(addon: reader.Addon, name: str, findings: list[Finding]) -> 
         if key not in addon.ports:
             error("ports", f"ports_description key '{key}' is not in ports")
 
+    uses_app_map = False
     for entry in addon.raw.get("map") or []:
         volume = ha.parse_volume(entry)
         if volume is None:
             error("map", f"invalid map entry {entry!r}")
-        elif not ha.is_known_map_type(volume["type"]):
-            error("map", f"unknown map type '{volume['type']}'")
+            continue
+        mapping_type = volume["type"]
+        if ha.is_legacy_map_type(mapping_type):
+            replacement = ha.MAP_TYPE_REPLACEMENTS.get(mapping_type, "")
+            error(
+                "map",
+                f"legacy map type '{mapping_type}' — use '{replacement}'",
+            )
+        elif not ha.is_known_map_type(mapping_type):
+            error("map", f"unknown map type '{mapping_type}'")
+        if mapping_type in ha.APP_MAP_TYPES:
+            uses_app_map = True
+
+    if uses_app_map and not _version_at_least(
+        addon.homeassistant, ha.APP_MAP_HOMEASSISTANT_FLOOR
+    ):
+        error(
+            "homeassistant",
+            f"app_* map types need homeassistant >= {ha.APP_MAP_HOMEASSISTANT_FLOOR} "
+            f"(found {addon.homeassistant or 'none'})",
+        )
 
 
 def _check_translations(
@@ -375,6 +405,8 @@ def _check_warnings(
     config_path = str(addon.config_file)
 
     for advisory in addon.warnings:
+        if advisory.startswith("legacy map type"):
+            continue  # reported as an error by _check_manifest
         findings.append(Finding(name, "warning", "advisory", advisory, config_path))
 
     if addon.host_network and addon.ports:

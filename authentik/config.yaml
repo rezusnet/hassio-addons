@@ -5,7 +5,7 @@ description: >-
   Open-source identity provider: SSO, authentication, authorization with
   OIDC, SAML, LDAP, SCIM and RADIUS outposts. Self-contained add-on
   (PostgreSQL 17 + server + worker pinned to the upstream release).
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 icon: icon.png
 image: ghcr.io/rezusnet/authentik-{arch}
 init: true
@@ -55,5 +55,5 @@ startup: services
 boot: auto
 watchdog: "http://[HOST]:9000/-/health/ready/"
 url: https://goauthentik.io
-version: "2026.11.1-r3"
+version: "2026.11.1-r4"
 webui: "http://[HOST]:[PORT:9000]/"

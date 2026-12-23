@@ -8,7 +8,7 @@ backup_exclude:
 description:
   Self-hosted, federated microblogging platform. Decentralized social networking
   powered by ActivityPub, part of the Fediverse.
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 host_network: true
 icon: icon.png
 image: ghcr.io/rezusnet/mastodon-{arch}
@@ -17,7 +17,7 @@ ingress_port: 80
 ingress_stream: true
 init: false
 map:
-  - addon_config:rw
+  - app_config:rw
   - share:rw
   - ssl
 name: Mastodon
@@ -87,4 +87,4 @@ schema:
   ES_ENABLED: bool
 slug: mastodon
 url: https://joinmastodon.org
-version: "5.0.4-ls234.2"
+version: "5.0.4-ls234.3"

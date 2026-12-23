@@ -9,7 +9,7 @@ description: >-
   management plane with WebUI, MachineLink, and provider gRPC.
 docker_api: true
 full_access: true
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 host_network: true
 icon: icon.png
 image: ghcr.io/rezusnet/rezuscloud-{arch}
@@ -19,7 +19,7 @@ ingress_stream: true
 init: true
 map:
   - data:rw
-  - addon_config:rw
+  - app_config:rw
 name: RezusCloud
 options:
   auto_start: false
@@ -53,5 +53,5 @@ schema:
 slug: rezuscloud
 startup: services
 url: https://github.com/rezuscloud/rezuscloud
-version: "0.0.1.1"
+version: "0.0.1.2"
 watchdog: "http://[HOST]:[PORT:3000]/healthz"

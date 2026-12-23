@@ -64,7 +64,7 @@ file and restart to regenerate it.
 | `secrets/jwt_secret`             | Signs the password-reset flow (600, generated).                |
 | `notifications.txt`              | Notification emails when using the filesystem notifier.        |
 
-Access the files via the add-on's Filebrowser share, SSH (`/addon_configs/…`
+Access the files via the add-on's Filebrowser share, SSH (`/app_configs/…`
 or `/data` inside the container), or HA backups — everything lives under
 `/data` and is included in add-on backups automatically.
 

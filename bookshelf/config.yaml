@@ -8,7 +8,7 @@ backup_exclude:
 description:
   Book manager and automation for Usenet and BitTorrent users. A Readarr fork
   with native rreading-glasses metadata integration.
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 host_network: true
 icon: icon.png
 image: ghcr.io/rezusnet/bookshelf-{arch}
@@ -17,7 +17,7 @@ ingress_port: 8787
 ingress_stream: true
 init: false
 map:
-  - addon_config:rw
+  - app_config:rw
   - media:rw
   - share:rw
   - ssl
@@ -55,4 +55,4 @@ schema:
   cifsdomain: str?
 slug: bookshelf
 url: https://github.com/pennydreadful/bookshelf
-version: "0.4.20.129.1"
+version: "0.4.20.129.2"

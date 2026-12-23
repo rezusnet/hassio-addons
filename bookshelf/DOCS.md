@@ -58,12 +58,12 @@ cifspassword: "mypassword"
 
 The add-on maps the following HA directories:
 
-| HA Path              | Container Path                                                                                                           | Access     |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------- |
-| `/share/bookshelf`   | Configurable via `data_location`                                                                                         | Read/Write |
-| `/media/`            | `/media/`                                                                                                                | Read/Write |
-| `/share/`            | `/share/`                                                                                                                | Read/Write |
-| Add-on config folder | `/config/` (mounted via `addon_config:rw`; visible as `/addon_configs/*_bookshelf` to other add-ons and the Samba share) | Read/Write |
+| HA Path              | Container Path                                                                                                       | Access     |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `/share/bookshelf`   | Configurable via `data_location`                                                                                     | Read/Write |
+| `/media/`            | `/media/`                                                                                                            | Read/Write |
+| `/share/`            | `/share/`                                                                                                            | Read/Write |
+| Add-on config folder | `/config/` (mounted via `app_config:rw`; visible as `/app_configs/*_bookshelf` to other add-ons and the Samba share) | Read/Write |
 
 ## Media Paths
 

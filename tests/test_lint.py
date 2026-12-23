@@ -41,6 +41,7 @@ def write_valid_addon(
         "version": "1.0.0",
         "description": "Demo add-on",
         "arch": ["aarch64", "amd64"],
+        "homeassistant": "2026.7.0",
         "image": f"ghcr.io/rezusnet/{name}-{{arch}}",
         "map": ["app_config:rw"],
         "ports": {"8080/tcp": 8080},
@@ -204,11 +205,34 @@ def test_unknown_and_invalid_map_entries(tmp_path):
     assert any("invalid map entry" in message for message in messages)
 
 
-def test_legacy_map_type_is_warning(tmp_path):
+def test_legacy_map_type_is_error(tmp_path):
     addon_dir = write_valid_addon(tmp_path, manifest={"map": ["addon_config:rw"]})
     findings = lint.lint_addon(addon_dir, REPO_ROOT)
-    assert "map" not in error_rules(findings)
-    assert "advisory" in warning_rules(findings)
+    messages = [f.message for f in findings if f.rule == "map" and f.level == "error"]
+    assert any("app_config" in message for message in messages)
+    # the Supervisor advisory is replaced by the structured error
+    assert "advisory" not in warning_rules(findings)
+
+
+def test_app_map_types_require_homeassistant_floor(tmp_path):
+    addon_dir = write_valid_addon(
+        tmp_path, manifest={"homeassistant": "2025.5.0", "map": ["app_config:rw"]}
+    )
+    findings = lint.lint_addon(addon_dir, REPO_ROOT)
+    messages = [
+        f.message for f in findings if f.rule == "homeassistant" and f.level == "error"
+    ]
+    assert any("2026.7.0" in message for message in messages)
+
+    addon_dir = write_valid_addon(tmp_path / "ok", name="demo2")
+    assert "homeassistant" not in error_rules(lint.lint_addon(addon_dir, REPO_ROOT))
+
+
+def test_no_map_needs_no_floor(tmp_path):
+    addon_dir = write_valid_addon(
+        tmp_path, manifest={"homeassistant": "2024.1.0", "map": []}
+    )
+    assert "homeassistant" not in error_rules(lint.lint_addon(addon_dir, REPO_ROOT))
 
 
 def test_translations_missing(tmp_path):

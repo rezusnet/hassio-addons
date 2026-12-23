@@ -6,13 +6,13 @@ description: >
   showing malicious signs such as brute-force attacks. Based on the
   LinuxServer.io fail2ban image with pre-configured jails for many
   popular services.
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 host_network: true
 icon: icon.png
 image: ghcr.io/rezusnet/fail2ban-{arch}
 init: false
 map:
-  - addon_config:rw
+  - app_config:rw
   - homeassistant_config
   - share:rw
 name: Fail2ban
@@ -52,4 +52,4 @@ schema:
       path: match(^/.+$)
 slug: fail2ban
 url: https://www.fail2ban.org/
-version: "1.1.0-r2-ls53.2"
+version: "1.1.0-r2-ls53.3"

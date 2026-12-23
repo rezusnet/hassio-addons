@@ -6,7 +6,7 @@ description: >-
   Modern UI and powerful API for Ansible (MIT). Run playbooks on schedules
   from a web interface with project/inventory/key management. Bundles
   ansible, terraform, opentofu and terragrunt in a single image.
-homeassistant: 2024.1.0
+homeassistant: 2026.7.0
 icon: icon.png
 image: ghcr.io/rezusnet/semaphore-{arch}
 init: true
@@ -55,5 +55,5 @@ slug: semaphore
 startup: services
 boot: auto
 url: https://semaphoreui.com
-version: "2.20.26-r4"
+version: "2.20.26-r5"
 webui: "http://[HOST]:[PORT:3000]/"

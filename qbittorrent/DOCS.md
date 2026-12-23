@@ -45,7 +45,7 @@ The add-on maps the following HA directories:
 | `/share/qbittorrent` | Configurable via `data_location` | Read/Write |
 | `/media/`            | `/media/`                        | Read/Write |
 | `/share/`            | `/share/`                        | Read/Write |
-| Add-on config        | `/addon_configs/*/`              | Read/Write |
+| Add-on config        | `/app_configs/*/`                | Read/Write |
 
 ## Download Paths
 

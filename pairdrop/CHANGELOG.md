@@ -1,6 +1,10 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 1.11.3-ls153.1 (2026-12-23)
+
+- Migrate to the Supervisor 2026.07 app-based mapping names (`app_config` / `all_app_configs` / `local_apps`) and pin `homeassistant: 2026.7.0`.
+
 ## 1.11.3-ls153 (2026-12-20)
 
 Upstream image rebuild (`v1.11.3-ls152` → `v1.11.3-ls153`) — packaging / base-image refresh, no application changes (PairDrop **1.11.3**).
