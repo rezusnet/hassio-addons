@@ -1,4 +1,6 @@
 #!/usr/bin/env bashio
+# shellcheck source=/dev/null
+. /usr/local/lib/ha_common.sh
 set -e
 
 BAO_HOME="/data/openbao"
@@ -50,11 +52,7 @@ AUDIT_FILE="${AUDIT_FILE:-false}"
 # Custom environment variables (list of {name, value}) — forwarded to the
 # server process. This is the add-on equivalent of the chart's
 # server.extraEnvironmentVars (e.g. KMS credentials for auto-unseal).
-while IFS=$'\t' read -r env_name env_value; do
-    [ -n "${env_name}" ] || continue
-    export "${env_name}=${env_value}"
-    bashio::log.info "Custom env var set: ${env_name}"
-done < <(jq -r '(.env_vars // []) | .[] | [(.name // ""), (.value // "")] | @tsv' /data/options.json)
+ha::env_vars
 
 # server.extraArgs equivalent — raw CLI arguments appended to the server.
 EXTRA_ARGS=()

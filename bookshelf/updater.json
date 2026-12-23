@@ -7,5 +7,5 @@
   "dockerhub_tag_filter": "softcover-v",
   "upstream_repo": "ghcr.io/pennydreadful/bookshelf",
   "upstream_version": "softcover-v0.4.20.129",
-  "build_suffix": ".2"
+  "build_suffix": ".3"
 }

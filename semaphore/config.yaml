@@ -55,5 +55,5 @@ slug: semaphore
 startup: services
 boot: auto
 url: https://semaphoreui.com
-version: "2.20.26-r5"
+version: "2.20.26-r6"
 webui: "http://[HOST]:[PORT:3000]/"

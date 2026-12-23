@@ -3,7 +3,8 @@
 set -e
 
 MODULES="$1"
-MODULES="$MODULES 00-banner.sh 01-custom_script.sh 01-config_yaml.sh 00-global_var.sh"
+# The option/env export lives in ha_common.sh (sourced by ha_entrypoint.sh).
+MODULES="$MODULES 00-banner.sh 01-custom_script.sh 01-config_yaml.sh"
 echo "To download : $MODULES"
 
 if ! command -v bash > /dev/null 2> /dev/null; then

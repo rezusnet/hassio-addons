@@ -32,6 +32,8 @@ RUN chmod 744 /ha_automodules.sh && /ha_automodules.sh "$MODULES" && rm /ha_auto
 
 COPY --from=templates bashio-standalone.sh /usr/local/lib/bashio-standalone.sh
 RUN chmod 0755 /usr/local/lib/bashio-standalone.sh
+COPY --from=templates ha_common.sh /usr/local/lib/ha_common.sh
+RUN chmod 0755 /usr/local/lib/ha_common.sh
 
 ENV S6_STAGE2_HOOK=/ha_entrypoint.sh
 COPY --from=templates ha_entrypoint.sh /ha_entrypoint.sh

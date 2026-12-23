@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck shell=bash disable=SC2154,SC1091
+. /usr/local/lib/ha_common.sh
 set -e
 
 # bashio functions: always source the standalone shim directly. It is a
@@ -152,11 +153,7 @@ chown -R 1001:0 /data 2> /dev/null || true
 
 # Custom environment variables (list of {name, value}) — forwarded to the
 # server process (e.g. provider credentials for playbooks).
-while IFS=$'\t' read -r env_name env_value; do
-    [ -n "${env_name}" ] || continue
-    export "${env_name}=${env_value}"
-    bashio::log.info "Custom env var set: ${env_name}"
-done < <(jq -r '(.env_vars // []) | .[] | [(.name // ""), (.value // "")] | @tsv' /data/options.json)
+ha::env_vars
 
 export SEMAPHORE_CONFIG_PATH="${CONFIG_DIR}"
 export SEMAPHORE_DB_PATH="${DATA_DIR}"

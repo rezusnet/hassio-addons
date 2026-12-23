@@ -36,8 +36,9 @@ RUN rm -rf /usr/lib/bashio /usr/bin/bashio
 COPY --from=templates ha_entrypoint.sh /ha_entrypoint.sh
 RUN chmod 755 /ha_entrypoint.sh
 
+COPY --from=templates ha_common.sh /usr/local/lib/ha_common.sh
 COPY --from=templates bashio-standalone.sh /usr/local/lib/bashio-standalone.sh
-RUN chmod 0755 /usr/local/lib/bashio-standalone.sh && \
+RUN chmod 0755 /usr/local/lib/bashio-standalone.sh /usr/local/lib/ha_common.sh && \
     ln -s /usr/local/lib/bashio-standalone.sh /usr/bin/bashio
 
 VOLUME ["/data"]

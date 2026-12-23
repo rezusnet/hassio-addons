@@ -107,5 +107,5 @@ schema:
 slug: jellyfin
 udev: true
 url: https://jellyfin.org
-version: "10.11.8.3"
+version: "10.11.8.4"
 video: true

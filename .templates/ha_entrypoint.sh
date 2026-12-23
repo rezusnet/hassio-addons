@@ -167,6 +167,12 @@ run_one_script() {
     fi
     sed -i "1s|^.*|#!$shebang|" "$script"
     chmod +x "$script"
+    if declare -F ha::load_env > /dev/null 2>&1; then
+        ha::load_env
+    elif [ -f /run/ha.env ]; then
+        # shellcheck disable=SC1091
+        . /run/ha.env
+    fi
     if [ "${ha_entry_source:-null}" = "true" ]; then
         sed -i -E 's/^[[:space:]]*exit ([0-9]+)/return \1 \|\| exit \1/g' "$script"
         sed -i 's/bashio::exit\.nok/return 1/g' "$script"
@@ -192,6 +198,21 @@ run_one_script() {
     sed -i '1a exit 0' "$script"
 }
 
+# Runtime integration module: option/env export + helpers (see ha_common.sh).
+if [ -n "${BASHIO_LIB:-}" ]; then
+    # shellcheck disable=SC1090
+    . "$BASHIO_LIB" 2> /dev/null || true
+fi
+if [ -f /usr/local/lib/ha_common.sh ]; then
+    # shellcheck disable=SC1091
+    . /usr/local/lib/ha_common.sh
+    echo ""
+    if declare -F bashio::log.info > /dev/null 2>&1; then
+        bashio::log.info "Converting addon options to environment variables"
+    fi
+    ha::export_options || true
+fi
+
 if [ -d /etc/cont-init.d ]; then
     for SCRIPTS in /etc/cont-init.d/*; do
         [ -e "$SCRIPTS" ] || continue
@@ -207,6 +228,10 @@ if $PID1; then
         sed -i "1s|^.*|#!$shebang|" "$runfile"
         chmod +x "$runfile"
         (
+            if [ -f /run/ha.env ]; then
+                # shellcheck disable=SC1091
+                . /run/ha.env
+            fi
             restart_count=0
             max_restarts=5
             while true; do

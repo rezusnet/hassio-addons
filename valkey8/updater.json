@@ -10,5 +10,5 @@
   "upstream_version": "8.1.13",
   "app_repo": "valkey-io/valkey",
   "app_name": "Valkey",
-  "build_suffix": ".3"
+  "build_suffix": ".4"
 }

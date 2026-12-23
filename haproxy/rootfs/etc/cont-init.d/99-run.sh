@@ -1,5 +1,7 @@
 #!/usr/bin/env bashio
 # shellcheck shell=bash
+# shellcheck source=/dev/null
+. /usr/local/lib/ha_common.sh
 set -e
 
 bashio::log.info "Generating HAProxy configuration..."

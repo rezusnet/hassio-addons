@@ -44,5 +44,5 @@ startup: services
 boot: auto
 watchdog: "http://[HOST]:9091/api/health"
 url: https://www.authelia.com
-version: "4.39.28.2"
+version: "4.39.28.3"
 webui: "http://[HOST]:[PORT:9091]/"
