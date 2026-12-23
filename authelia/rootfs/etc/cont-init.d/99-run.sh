@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck shell=bash disable=SC2154,SC1091
+. /usr/local/lib/ha_common.sh
 set -e
 
 # bashio functions: always source the standalone shim directly — it is a
@@ -182,11 +183,7 @@ export AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE="${SECRETS_DI
 
 # Custom environment variables (list of {name, value}) — forwarded to
 # authelia (any AUTHELIA_* config key can be set this way).
-while IFS=$'\t' read -r env_name env_value; do
-    [ -n "${env_name}" ] || continue
-    export "${env_name}=${env_value}"
-    bashio::log.info "Custom env var set: ${env_name}"
-done < <(jq -r '(.env_vars // []) | .[] | [(.name // ""), (.value // "")] | @tsv' /data/options.json)
+ha::env_vars
 
 # ---------------------------------------------------------------- #
 # Validate & run (uid 1000, direct signals via exec)

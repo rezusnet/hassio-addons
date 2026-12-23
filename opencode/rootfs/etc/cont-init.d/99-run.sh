@@ -1,16 +1,11 @@
 #!/usr/bin/env bashio
 # shellcheck shell=bash disable=SC2086
+# shellcheck source=/dev/null
+. /usr/local/lib/ha_common.sh
 set -e
 
 # --- Timezone ---
-if bashio::config.has_value 'TZ'; then
-    TIMEZONE=$(bashio::config 'TZ')
-    bashio::log.info "Setting timezone to $TIMEZONE"
-    if [ -f /usr/share/zoneinfo/"$TIMEZONE" ]; then
-        ln -snf /usr/share/zoneinfo/"$TIMEZONE" /etc/localtime
-        echo "$TIMEZONE" > /etc/timezone
-    fi
-fi
+ha::apply_tz
 
 # --- Git SSH key setup ---
 if bashio::config.has_value 'git_ssh_key'; then
@@ -167,14 +162,7 @@ else
 fi
 
 # --- Custom env vars ---
-if bashio::config.has_value 'env_vars'; then
-    bashio::log.info "Setting custom environment variables"
-    while IFS=$'\t' read -r VAR_NAME VAR_VALUE; do
-        [ -z "${VAR_NAME}" ] && continue
-        export "${VAR_NAME}=${VAR_VALUE}"
-        bashio::log.info "Set environment variable: $VAR_NAME"
-    done < <(jq -r '(.env_vars // []) | .[] | [(.name // ""), (.value // "")] | @tsv' /data/options.json)
-fi
+ha::env_vars
 
 # --- Cleanup S6 ---
 for folders in /etc/services.d /etc/s6-overlay; do

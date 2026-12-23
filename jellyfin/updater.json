@@ -10,5 +10,5 @@
   "upstream_version": "10.11.8ubu2404-ls30",
   "app_repo": "jellyfin/jellyfin",
   "app_name": "Jellyfin",
-  "build_suffix": ".3"
+  "build_suffix": ".4"
 }

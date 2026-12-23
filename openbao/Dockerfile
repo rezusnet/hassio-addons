@@ -41,6 +41,8 @@ RUN chmod 755 /ha_entrypoint.sh
 
 COPY --from=templates bashio-standalone.sh /usr/local/lib/bashio-standalone.sh
 RUN chmod 0755 /usr/local/lib/bashio-standalone.sh
+COPY --from=templates ha_common.sh /usr/local/lib/ha_common.sh
+RUN chmod 0755 /usr/local/lib/ha_common.sh
 
 VOLUME ["/data"]
 WORKDIR /

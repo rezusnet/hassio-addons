@@ -1,13 +1,11 @@
 #!/usr/bin/env bashio
+# shellcheck source=/dev/null
+. /usr/local/lib/ha_common.sh
 set -e
 
 bashio::log.info "Starting MinIO add-on initialization"
 
-if bashio::config.has_value 'TZ'; then
-    TZ_VAL="$(bashio::config 'TZ')"
-    export TZ="${TZ_VAL}"
-    bashio::log.info "Timezone set to ${TZ}"
-fi
+ha::apply_tz
 
 ACCESS_KEY="$(bashio::config 'access_key')"
 SECRET_KEY="$(bashio::config 'secret_key')"

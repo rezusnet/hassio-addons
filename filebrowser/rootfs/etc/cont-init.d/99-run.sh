@@ -1,15 +1,10 @@
 #!/usr/bin/env bashio
 # shellcheck shell=bash
+# shellcheck source=/dev/null
+. /usr/local/lib/ha_common.sh
 set -e
 
-if bashio::config.has_value 'TZ'; then
-    TIMEZONE=$(bashio::config 'TZ')
-    bashio::log.info "Setting timezone to $TIMEZONE"
-    if [ -f /usr/share/zoneinfo/"$TIMEZONE" ]; then
-        ln -snf /usr/share/zoneinfo/"$TIMEZONE" /etc/localtime
-        echo "$TIMEZONE" > /etc/timezone
-    fi
-fi
+ha::apply_tz
 
 bashio::config.require.ssl
 if bashio::config.true 'ssl'; then

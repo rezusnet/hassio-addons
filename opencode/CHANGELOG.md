@@ -1,6 +1,10 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 2.6.7.5 (2026-12-23)
+
+- Runtime HA integration moved into the shared `ha_common.sh` module (`ha::apply_tz`, `ha::env_vars`, `ha::secret`, `ha::require`, `ha::export_options`; option export is loaded from `/run/ha.env` instead of rewriting scripts); the duplicated per-script blocks were removed.
+
 ## 2.6.7.4 (2026-12-23)
 
 - Build: take the upstream release version from `BUILD_UPSTREAM_VERSION` (the updater's `upstream_version`) instead of stripping the local build suffix in the Dockerfile.

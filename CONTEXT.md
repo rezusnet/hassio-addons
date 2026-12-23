@@ -24,7 +24,10 @@ One entry of the manifest's `map` list, in the Supervisor's normalised form `{ty
 _Avoid_: mount, folder mapping
 
 **Template modules**:
-Shell scripts in `.templates/` shared by add-on images (banner, global env, entrypoint, bashio, mounts).
+Shell scripts in `.templates/` shared by add-on images (banner, entrypoint, bashio, mounts, and the runtime module `ha_common.sh`).
+
+**Runtime module**:
+`.templates/ha_common.sh` — the add-on's Home Assistant runtime integration (option/env export to the s6 environment and `/run/ha.env`, `env_vars`, `TZ`, secret persistence, required-option checks); `ha_entrypoint.sh` sources it before cont-init.
 
 **Updater**:
 `.github/scripts/updater.sh` — the nightly job that bumps `updater.json`, `config.yaml`, `build.json` and `CHANGELOG.md` from upstream releases.

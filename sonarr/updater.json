@@ -9,5 +9,5 @@
   "upstream_version": "4.0.20.3014-ls10",
   "app_repo": "Sonarr/Sonarr",
   "app_name": "Sonarr",
-  "build_suffix": ".2"
+  "build_suffix": ".3"
 }

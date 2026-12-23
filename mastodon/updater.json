@@ -9,5 +9,5 @@
   "upstream_version": "v5.0.4-ls234",
   "app_repo": "mastodon/mastodon",
   "app_name": "Mastodon",
-  "build_suffix": ".3"
+  "build_suffix": ".4"
 }

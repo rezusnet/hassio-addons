@@ -1,4 +1,6 @@
 #!/usr/bin/env bashio
+# shellcheck source=/dev/null
+. /usr/local/lib/ha_common.sh
 set -e
 
 bashio::log.info "Starting Mastodon add-on initialization"
@@ -9,11 +11,7 @@ if [[ "${LOCATION}" = "null" || -z "${LOCATION}" ]]; then
     LOCATION=/config
 fi
 
-if bashio::config.has_value 'TZ'; then
-    TZ_VAL="$(bashio::config 'TZ')"
-    export TZ="${TZ_VAL}"
-    bashio::log.info "Timezone set to ${TZ}"
-fi
+ha::apply_tz
 
 mkdir -p "${LOCATION}/mastodon" \
     "${LOCATION}/nginx" \
@@ -23,17 +21,11 @@ bashio::log.info "Data location: ${LOCATION}"
 
 bashio::log.info "Validating required configuration"
 
-if ! bashio::config.has_value 'LOCAL_DOMAIN'; then
-    bashio::exit.nok "LOCAL_DOMAIN is required. Set it to your Mastodon server domain (e.g., social.example.com)"
-fi
+ha::require LOCAL_DOMAIN "LOCAL_DOMAIN is required. Set it to your Mastodon server domain (e.g., social.example.com)"
 
-if ! bashio::config.has_value 'DB_HOST'; then
-    bashio::exit.nok "DB_HOST is required. You must provide an external PostgreSQL database."
-fi
+ha::require DB_HOST "DB_HOST is required. You must provide an external PostgreSQL database."
 
-if ! bashio::config.has_value 'REDIS_HOST'; then
-    bashio::exit.nok "REDIS_HOST is required. You must provide an external Redis instance."
-fi
+ha::require REDIS_HOST "REDIS_HOST is required. You must provide an external Redis instance."
 
 bashio::log.info "Setting environment variables from add-on config"
 
@@ -62,26 +54,6 @@ if [[ "${ES_ENABLED}" = "true" ]]; then
 else
     export ES_ENABLED="false"
 fi
-
-generate_secret() {
-    local secret_name="$1"
-    local secret_file="${LOCATION}/secrets/${secret_name}"
-    local secret_value
-
-    if bashio::config.has_value "${secret_name}"; then
-        secret_value="$(bashio::config "${secret_name}")"
-        bashio::log.info "Using provided ${secret_name}"
-    elif [ -f "${secret_file}" ]; then
-        secret_value="$(cat "${secret_file}")"
-        bashio::log.info "Using persisted ${secret_name}"
-    else
-        secret_value="$(openssl rand -hex 64)"
-        echo -n "${secret_value}" > "${secret_file}"
-        bashio::log.info "Generated and persisted ${secret_name}"
-    fi
-
-    export "${secret_name}=${secret_value}"
-}
 
 generate_vapid_keys() {
     local vapid_private_file="${LOCATION}/secrets/VAPID_PRIVATE_KEY"
@@ -121,12 +93,11 @@ generate_vapid_keys() {
 }
 
 bashio::log.info "Generating secrets"
-generate_secret "SECRET_KEY_BASE"
-generate_secret "OTP_SECRET"
+for secret_name in SECRET_KEY_BASE OTP_SECRET ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY \
+    ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT; do
+    ha::secret "${secret_name}" "${secret_name}" --length 64 --file "${LOCATION}/secrets/${secret_name}"
+done
 generate_vapid_keys
-generate_secret "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY"
-generate_secret "ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY"
-generate_secret "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT"
 
 bashio::log.info "Nginx serves both HTTP (port 80) and HTTPS (port 443) for ingress compatibility"
 

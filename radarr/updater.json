@@ -9,5 +9,5 @@
   "upstream_version": "7.0.3.10918-ls331",
   "app_repo": "Radarr/Radarr",
   "app_name": "Radarr",
-  "build_suffix": ".2"
+  "build_suffix": ".3"
 }

@@ -55,4 +55,4 @@ schema:
   cifsdomain: str?
 slug: bookshelf
 url: https://github.com/pennydreadful/bookshelf
-version: "0.4.20.129.2"
+version: "0.4.20.129.3"

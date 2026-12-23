@@ -1,5 +1,7 @@
 #!/usr/bin/env bashio
 # shellcheck shell=bash disable=SC2034,SC2086
+# shellcheck source=/dev/null
+. /usr/local/lib/ha_common.sh
 set -e
 
 bashio::log.info "Starting Rreading Glasses add-on initialization"
@@ -73,14 +75,7 @@ if bashio::config.has_value 'hardcover_auth' && [ "${SOURCE}" = "hardcover" ]; t
     bashio::log.info "Hardcover auth token configured"
 fi
 
-if bashio::config.has_value 'env_vars'; then
-    bashio::log.info "Setting custom environment variables"
-    while IFS=$'\t' read -r VAR_NAME VAR_VALUE; do
-        [ -z "${VAR_NAME}" ] && continue
-        export "${VAR_NAME}=${VAR_VALUE}"
-        bashio::log.info "Set env var: ${VAR_NAME}"
-    done < <(jq -r '(.env_vars // []) | .[] | [(.name // ""), (.value // "")] | @tsv' /data/options.json)
-fi
+ha::env_vars
 
 bashio::log.info "Starting Rreading Glasses on port ${PORT}..."
 exec /usr/bin/rreading-glasses ${ARGS}

@@ -1,5 +1,7 @@
 #!/usr/bin/env bashio
 # shellcheck shell=bash
+# shellcheck source=/dev/null
+. /usr/local/lib/ha_common.sh
 set -e
 
 bashio::log.info "Configuring Audiobookshelf..."
@@ -96,14 +98,7 @@ if bashio::config.has_value 'sqlite_temp_store'; then
     export SQLITE_TEMP_STORE
 fi
 
-if bashio::config.has_value 'env_vars'; then
-    bashio::log.info "Setting custom environment variables"
-    while IFS=$'\t' read -r VAR_NAME VAR_VALUE; do
-        [ -z "${VAR_NAME}" ] && continue
-        export "${VAR_NAME}=${VAR_VALUE}"
-        bashio::log.info "Set env var: ${VAR_NAME}"
-    done < <(jq -r '(.env_vars // []) | .[] | [(.name // ""), (.value // "")] | @tsv' /data/options.json)
-fi
+ha::env_vars
 
 for folders in /etc/services.d /etc/s6-overlay; do
     [[ -d "$folders" ]] && rm -r "$folders"
