@@ -31,6 +31,8 @@ github_api() {
     fi
 }
 
+TAG_POLICY="$(dirname "$0")/tag_policy.py"
+
 fetch_github_release_version() {
     local repo="$1"
     local include_prerelease="$2"
@@ -52,25 +54,12 @@ fetch_github_release_version() {
     releases=$(echo "$response" | jq -r '.[].tag_name' 2> /dev/null) || return 1
     [ -z "$releases" ] && return 1
 
-    if [ "$include_prerelease" != "true" ]; then
-        while IFS= read -r tag; do
-            [ -z "$tag" ] && continue
-            [[ "$tag" =~ -(rc|beta|alpha|dev|pre) ]] && continue
-            # also drop python-style unhyphenated prerelease suffixes (v1.5.9rc2)
-            [[ "$tag" =~ [0-9]rc[0-9]+ ]] && continue
-            [[ "$tag" =~ ^(develop|dev) ]] && continue
-            [[ "$tag" =~ ^nightly ]] && continue
-            matches_major_version "$tag" "$major_version" || continue
-            matches_minor_version "$tag" "$minor_version" || continue
-            echo "$tag"
-            return 0
-        done <<< "$releases"
-    else
-        echo "$releases" | head -1
-        return 0
-    fi
+    local args=(filter --source github)
+    if [ "$include_prerelease" = "true" ]; then args+=(--beta); fi
+    if [ -n "$major_version" ]; then args+=(--major="$major_version"); fi
+    if [ -n "$minor_version" ]; then args+=(--minor="$minor_version"); fi
 
-    return 1
+    printf '%s\n' "$releases" | python3 "$TAG_POLICY" "${args[@]}"
 }
 
 fetch_github_tags_version() {
@@ -87,25 +76,12 @@ fetch_github_tags_version() {
     tags=$(echo "$response" | jq -r '.[].name' 2> /dev/null) || return 1
     [ -z "$tags" ] && return 1
 
-    if [ "$include_prerelease" = "true" ]; then
-        echo "$tags" | head -1
-        return 0
-    fi
+    local args=(filter --source github_tags)
+    if [ "$include_prerelease" = "true" ]; then args+=(--beta); fi
+    if [ -n "$major_version" ]; then args+=(--major="$major_version"); fi
+    if [ -n "$minor_version" ]; then args+=(--minor="$minor_version"); fi
 
-    while IFS= read -r tag; do
-        [ -z "$tag" ] && continue
-        [[ "$tag" =~ -(rc|beta|alpha|dev|pre) ]] && continue
-        # also drop python-style unhyphenated prerelease suffixes (v1.5.9rc2)
-        [[ "$tag" =~ [0-9]rc[0-9]+ ]] && continue
-        [[ "$tag" =~ ^(develop|dev) ]] && continue
-        [[ "$tag" =~ ^nightly ]] && continue
-        matches_major_version "$tag" "$major_version" || continue
-        matches_minor_version "$tag" "$minor_version" || continue
-        echo "$tag"
-        return 0
-    done <<< "$tags"
-
-    return 1
+    printf '%s\n' "$tags" | python3 "$TAG_POLICY" "${args[@]}"
 }
 
 fetch_dockerhub_version() {
@@ -118,93 +94,16 @@ fetch_dockerhub_version() {
     local response
     response=$(curl -sf "$api_url" 2> /dev/null) || return 1
 
-    local full_tag
-    full_tag=$(echo "$response" | python3 -c "
-import json, sys, re
-data = json.load(sys.stdin)
-tag_filter = '${tag_filter}'
-for tag in data.get('results', []):
-    name = tag['name']
-    if not name:
-        continue
-    if re.search(r'dev|rc|beta|alpha|lts', name, re.IGNORECASE):
-        continue
-    if tag_filter and tag_filter not in name:
-        continue
-    base = name.split(tag_filter)[0] if tag_filter else name
-    if not re.match(r'^\d+\.\d+\.\d+', base):
-        continue
-    major_version = '${major_version}'
-    if major_version:
-        m = re.match(r'v?(\d+)', name)
-        if m and m.group(1) != major_version:
-            continue
-    minor_version = '${minor_version}'
-    if minor_version:
-        m = re.match(r'v?(\d+\.\d+)', name)
-        if m and m.group(1) != minor_version:
-            continue
-    print(name)
-    break
-" 2> /dev/null) || return 1
+    local tags
+    tags=$(printf '%s' "$response" | jq -r '.results[].name' 2> /dev/null) || return 1
+    [ -z "$tags" ] && return 1
 
-    [ -z "$full_tag" ] && return 1
+    local args=(filter --source dockerhub)
+    if [ -n "$tag_filter" ]; then args+=(--tag-filter="$tag_filter"); fi
+    if [ -n "$major_version" ]; then args+=(--major="$major_version"); fi
+    if [ -n "$minor_version" ]; then args+=(--minor="$minor_version"); fi
 
-    local version="$full_tag"
-    if [ -n "$tag_filter" ]; then
-        version="${full_tag%%"${tag_filter}"*}"
-    fi
-    version="${version#v}"
-
-    echo "v${version}"
-}
-
-matches_major_version() {
-    local tag="$1"
-    local major="$2"
-    [ -z "$major" ] && return 0
-    local ver="${tag#v}"
-    local tag_major="${ver%%.*}"
-    [ "$tag_major" = "$major" ]
-}
-
-matches_minor_version() {
-    local tag="$1"
-    local minor="$2"
-    [ -z "$minor" ] && return 0
-    local ver="${tag#v}"
-    local tag_minor
-    tag_minor="$(echo "$ver" | grep -oP '^\d+\.\d+' || echo "")"
-    [ "$tag_minor" = "$minor" ]
-}
-
-compute_config_version() {
-    local upstream_version="$1"
-    local config_extract="$2"
-    local build_suffix="$3"
-
-    local ver="${upstream_version#v}"
-
-    if [ "$config_extract" = "semver" ]; then
-        ver=$(echo "$ver" | grep -oP '^\d+\.\d+\.\d+' || echo "$ver")
-    fi
-
-    if [ -n "$build_suffix" ]; then
-        ver="${ver}${build_suffix}"
-    fi
-
-    echo "$ver"
-}
-
-compute_tag_version() {
-    local upstream_version="$1"
-    local tag_keep_v="$2"
-
-    if [ "$tag_keep_v" = "true" ]; then
-        echo "$upstream_version"
-    else
-        echo "${upstream_version#v}"
-    fi
+    printf '%s\n' "$tags" | python3 "$TAG_POLICY" "${args[@]}"
 }
 
 verify_tag_exists() {
@@ -442,11 +341,6 @@ for addon_dir in */; do
         continue
     }
 
-    # Normalize slash-prefixed release tags (e.g. goauthentik tags releases
-    # as "version/2026.5.3" while the image tag is "2026.5.3"). Plain tags
-    # and v-prefixed tags are unaffected.
-    NEW_VERSION="${NEW_VERSION##*/}"
-
     CURRENT_VERSION_CLEAN="${CURRENT_VERSION#v}"
     NEW_VERSION_CLEAN="${NEW_VERSION#v}"
 
@@ -455,13 +349,17 @@ for addon_dir in */; do
         continue
     }
 
-    CONFIG_VERSION=$(compute_config_version "$NEW_VERSION" "$CONFIG_EXTRACT" "")
+    DERIVE_ARGS=(derive --tag="$NEW_VERSION")
+    if [ -n "$CONFIG_EXTRACT" ]; then DERIVE_ARGS+=(--extract="$CONFIG_EXTRACT"); fi
+    if [ "$TAG_KEEP_V" = "true" ]; then DERIVE_ARGS+=(--keep-v); fi
+    DERIVED=$(python3 "$TAG_POLICY" "${DERIVE_ARGS[@]}")
+    CONFIG_VERSION=$(printf '%s\n' "$DERIVED" | sed -n 's/^config_version=//p')
+    TAG_VERSION=$(printf '%s\n' "$DERIVED" | sed -n 's/^tag_version=//p')
     if [ -n "$BUILD_SUFFIX" ]; then
         # An upstream bump supersedes any local build_suffix — the local
         # rebuild counter never survives an upstream release.
         log "  Clearing local build_suffix '${BUILD_SUFFIX}' (superseded by upstream bump)"
     fi
-    TAG_VERSION=$(compute_tag_version "$NEW_VERSION" "$TAG_KEEP_V")
 
     IMAGE_PREFIX=$(get_image_prefix "$addon_dir" "$TAG_STRATEGY")
 

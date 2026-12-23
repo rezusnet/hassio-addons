@@ -137,6 +137,7 @@ jobs:
             BUILD_FROM=${{ steps.info.outputs.build_from }}
             BUILD_ARCH=${{ steps.arch.outputs.arch }}
             BUILD_VERSION=${{ steps.info.outputs.version }}
+            BUILD_UPSTREAM_VERSION=${{ steps.info.outputs.upstream_version }}
             BUILD_NAME=${{ steps.info.outputs.name }}
             BUILD_DESCRIPTION=${{ steps.info.outputs.description }}
             BUILD_REF=${{ github.sha }}

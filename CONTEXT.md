@@ -30,7 +30,7 @@ Shell scripts in `.templates/` shared by add-on images (banner, global env, entr
 `.github/scripts/updater.sh` — the nightly job that bumps `updater.json`, `config.yaml`, `build.json` and `CHANGELOG.md` from upstream releases.
 
 **Tag policy**:
-The rules deciding whether an upstream tag is an acceptable release and what version it denotes.
+The rules deciding whether an upstream tag is an acceptable release and what version it denotes (`.github/scripts/tag_policy.py`; the updater owns the I/O, the module owns the rules).
 _Avoid_: version filter, prerelease filter
 
 **Repo lint**:

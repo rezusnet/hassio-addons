@@ -1,6 +1,10 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 2.6.7.4 (2026-12-23)
+
+- Build: take the upstream release version from `BUILD_UPSTREAM_VERSION` (the updater's `upstream_version`) instead of stripping the local build suffix in the Dockerfile.
+
 ## 2.6.7.3 (2026-12-23)
 
 - Migrate to the Supervisor 2026.07 app-based mapping names (`app_config` / `all_app_configs` / `local_apps`) and pin `homeassistant: 2026.7.0`.

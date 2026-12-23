@@ -475,6 +475,19 @@ def changed(
     return [name for name in names if find_manifest(root_path / name) is not None]
 
 
+def _upstream_version(addon_dir: Path) -> str | None:
+    """Return the normalised ``upstream_version`` from ``updater.json``."""
+    updater = addon_dir / "updater.json"
+    if not updater.is_file():
+        return None
+    try:
+        data = json.loads(updater.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    value = str(data.get("upstream_version") or "").strip().lstrip("v")
+    return value or None
+
+
 def _collapse(value: Any) -> str:
     """Render a manifest value as a single line (build-args are line-based)."""
     return " ".join(str(value or "").split())
@@ -534,6 +547,9 @@ def github_outputs(
     ]
     if build_from:
         build_args.insert(2, f"BUILD_FROM={build_from}")
+    upstream = _upstream_version(addon.path)
+    if upstream:
+        build_args.append(f"BUILD_UPSTREAM_VERSION={upstream}")
 
     dockerfile = addon.dockerfile_for(effective_arch)
     dockerfile_path = str(dockerfile or (addon.path / "Dockerfile"))
@@ -542,6 +558,7 @@ def github_outputs(
     lines.append(f"image={image}")
     lines.append(f"image_tag={image}:{version}" if image else "image_tag=")
     lines.append(f"version={version}")
+    lines.append(f"upstream_version={upstream or ''}")
     lines.append(f"name={name}")
     lines.append(f"description={description}")
     lines.append(f"url={url}")
