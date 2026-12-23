@@ -1,6 +1,37 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 2.6.7 (2026-12-23)
+
+Updated to upstream OpenCode **2.6.7**:
+
+### Highlights
+
+- **Persistent mode on more models**: The `Persistent` variant is now available on Responses API models that support it, keeping the agent working through a task to a verified result. ([#74258](https://github.com/anomalyco/opencode/pull/74258))
+- **Export sessions as Markdown**: Export full transcripts as Markdown or JSON from the `Export` menu or command palette on Desktop and OpenCode Web. ([#74448](https://github.com/anomalyco/opencode/pull/74448))
+- **Inline HTML previews**: Preview local HTML files right inside `Files` instead of leaving the panel, with live CSS, JS, assets, and links on Desktop. ([#72714](https://github.com/anomalyco/opencode/pull/72714))
+- **Screen-reader mode**: Choose `Auto`, `On`, or `Off` under `Settings → Appearance → Screen reader` for native browse mode and thinking or stopping cues. ([#74793](https://github.com/anomalyco/opencode/pull/74793), [#74804](https://github.com/anomalyco/opencode/pull/74804))
+
+### Core
+
+#### Improvements
+
+- Offer `Persistent` on Responses API models declaring `disabled` effort, with per-API effort lists and no subagent inheritance. ([#74258](https://github.com/anomalyco/opencode/pull/74258))
+- Support Azure OpenAI and Google Vertex AI in `decision()` and `decisions` using existing auth. ([#74378](https://github.com/anomalyco/opencode/pull/74378))
+- Graduate OpenID Connect sign-in status in `/connect` and Desktop out of `experimental.identity_status`. ([#74415](https://github.com/anomalyco/opencode/pull/74415))
+- Enrich built-in LiteLLM models from `models.dev` (keeping overrides), and add opt-in separate sign-ins and catalogs for named gateways (`experimental.litellm_gateways`). Thanks [@alilxxey](https://github.com/alilxxey). ([#71623](https://github.com/anomalyco/opencode/pull/71623), [#74424](https://github.com/anomalyco/opencode/pull/74424))
+- Raise the Code Mode `tools.shell` output cap to 1 MiB and remove its line cap. ([#74292](https://github.com/anomalyco/opencode/pull/74292))
+- Add `"titles"` and `"updates"` to Claude `thinking.display` on Anthropic Messages and Bedrock Converse. ([#74847](https://github.com/anomalyco/opencode/pull/74847))
+- Refresh bundled `models.dev` catalogs (Anthropic, OpenCode, and built-in snapshot). ([#75028](https://github.com/anomalyco/opencode/pull/75028))
+- Remove the opt-in `env_secrets` (including `Settings → Secrets`, `/secret`, and stored values on upgrade), `idle_compaction`, and `wait` experiments. ([#74135](https://github.com/anomalyco/opencode/pull/74135), [#74413](https://github.com/anomalyco/opencode/pull/74413), [#74716](https://github.com/anomalyco/opencode/pull/74716), [#74736](https://github.com/anomalyco/opencode/pull/74736))
+
+#### Bug fixes
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/anomalyco/opencode/releases/tag/v2.6.7)
+
+
 ## 2.6.6.1 (2026-12-21)
 
 - Fix startup crash when the `env_vars` option was set (or empty): the environment variable loop aborted the startup script before the server started.

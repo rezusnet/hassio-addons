@@ -1,6 +1,12 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 3.0.1 (2026-12-23)
+
+- Update to upstream v3.0.1
+- Upstream release notes: https://github.com/advplyr/audiobookshelf/releases
+
+
 ## 3.0.0.1 (2026-12-21)
 
 - Fix startup crash when the `env_vars` option was set (or empty): the environment variable loop aborted the startup script before the server started.
