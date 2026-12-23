@@ -156,6 +156,7 @@ bashio::log.magenta() { _bashio_log magenta "$*"; }
 
 # Common aliases
 bashio::log.info() { bashio::log.blue "$@"; }
+bashio::log.notice() { bashio::log.blue "$@"; }
 bashio::log.warning() { bashio::log.yellow "$@"; }
 bashio::log.error() { bashio::log.red "$@"; }
 bashio::log.debug() { printf '%s\n' "$*"; }

@@ -207,7 +207,9 @@ if [ -f /usr/local/lib/ha_common.sh ]; then
     # shellcheck disable=SC1091
     . /usr/local/lib/ha_common.sh
     echo ""
-    bashio::log.notice "Converting addon options to environment variables"
+    if declare -F bashio::log.info > /dev/null 2>&1; then
+        bashio::log.info "Converting addon options to environment variables"
+    fi
     ha::export_options || true
 fi
 
