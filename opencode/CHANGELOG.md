@@ -1,6 +1,10 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 2.6.7.1 (2026-12-23)
+
+- Fix the server never starting on opencode 2.x: `opencode web --hostname/--port` no longer exists; start `opencode serve` (v2 API and web server) instead.
+
 ## 2.6.7 (2026-12-23)
 
 Updated to upstream OpenCode **2.6.7**:

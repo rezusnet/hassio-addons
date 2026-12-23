@@ -90,17 +90,17 @@ fi
 DEV_PROFILE=$(bashio::config 'dev_profile')
 PROFILE_PACKAGES=""
 
-if echo "$DEV_PROFILE" | jq -e 'index("python")' > /dev/null 2>&1; then
+if [ -n "$DEV_PROFILE" ] && echo "$DEV_PROFILE" | jq -e 'index("python")' > /dev/null 2>&1; then
     PROFILE_PACKAGES="$PROFILE_PACKAGES python3 python3-pip python3-venv"
     bashio::log.info "Python profile selected: installing python3, pip, venv"
 fi
 
-if echo "$DEV_PROFILE" | jq -e 'index("node")' > /dev/null 2>&1; then
+if [ -n "$DEV_PROFILE" ] && echo "$DEV_PROFILE" | jq -e 'index("node")' > /dev/null 2>&1; then
     PROFILE_PACKAGES="$PROFILE_PACKAGES nodejs npm"
     bashio::log.info "Node profile selected: installing nodejs, npm"
 fi
 
-if echo "$DEV_PROFILE" | jq -e 'index("full")' > /dev/null 2>&1; then
+if [ -n "$DEV_PROFILE" ] && echo "$DEV_PROFILE" | jq -e 'index("full")' > /dev/null 2>&1; then
     PROFILE_PACKAGES="$PROFILE_PACKAGES python3 python3-pip python3-venv nodejs npm build-essential pkg-config libffi-dev libssl-dev"
     bashio::log.info "Full profile selected: installing all dev tools"
 fi
@@ -198,4 +198,4 @@ cd /var/www && python3 -m http.server 8080 --bind 0.0.0.0 &
 cd "$WORKSPACE"
 
 bashio::log.info "Starting OpenCode on port 8081 (mapped to host port 8230)..."
-exec opencode web --hostname 0.0.0.0 --port 8081
+exec opencode serve --hostname 0.0.0.0 --port 8081

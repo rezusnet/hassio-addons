@@ -37,7 +37,7 @@ _Avoid_: version filter, prerelease filter
 The module of add-on rules (manifest fields, icon, changelog, translations coverage) that CI and contributors run.
 
 **Container harness**:
-The CI-only module that starts a built add-on in Docker, waits for its health endpoint, checks its volume mappings and prints diagnostics. Two variants: **smoke test** (PR, lenient) and **integration test** (builder, strict).
+The CI-only module that starts a built add-on in Docker, waits for its health endpoint (the image's own `HEALTH_PORT`/`HEALTH_URL`), asserts its **Volume mappings** exist inside the container and prints diagnostics. Two variants: **smoke test** (PR, lenient) and **integration test** (builder, strict). Add-ons whose default options cannot boot the app (**requires configuration**: mastodon, bookorbit) are listed in the harness and pass strict without an answering health endpoint.
 
 **Staging**:
 Copying the template modules into an add-on directory so its Dockerfile build context is complete.
