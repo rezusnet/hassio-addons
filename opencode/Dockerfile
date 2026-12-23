@@ -4,6 +4,7 @@ FROM ${BUILD_FROM}
 
 ARG BUILD_ARCH
 ARG BUILD_VERSION
+ARG BUILD_UPSTREAM_VERSION=""
 
 USER root
 
@@ -25,11 +26,7 @@ RUN if [ "$BUILD_ARCH" = "aarch64" ]; then \
     else \
         echo "Unsupported architecture: $BUILD_ARCH" && exit 1; \
     fi && \
-    case "${BUILD_VERSION}" in \
-        *.*.*.*) OPENCODE_VERSION="${BUILD_VERSION%.*}" ;; \
-        *.*.*-r[0-9]*) OPENCODE_VERSION="${BUILD_VERSION%-r*}" ;; \
-        *) OPENCODE_VERSION="${BUILD_VERSION}" ;; \
-    esac && \
+    OPENCODE_VERSION="${BUILD_UPSTREAM_VERSION:-${BUILD_VERSION}}" && \
     OPENCODE_ARCHIVE="opencode-linux-${OPENCODE_ARCH}.tar.gz" && \
     echo "Downloading opencode v${OPENCODE_VERSION} for ${OPENCODE_ARCH} (add-on ${BUILD_VERSION})" && \
     curl -fsSL -o "/tmp/${OPENCODE_ARCHIVE}" \

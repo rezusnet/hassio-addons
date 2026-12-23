@@ -280,7 +280,10 @@ def test_github_outputs(addon_factory):
             "environment": {"PUID": "0"},
         },
         build={"build_from": {"amd64": "img:1", "aarch64": "img:2"}},
-        files={"Dockerfile": "FROM scratch\n"},
+        files={
+            "Dockerfile": "FROM scratch\n",
+            "updater.json": json.dumps({"upstream_version": "v2.6.7"}),
+        },
     )
     loaded = addon.load(addon_dir)
     lines = addon.github_outputs(
@@ -320,6 +323,8 @@ def test_github_outputs(addon_factory):
     assert "BUILD_REF=abc123" in build_args
     assert "BUILD_REPOSITORY=rezusnet/hassio-addons" in build_args
     assert "BUILD_DATE=2026-12-22T00:00:00+00:00" in build_args
+    assert "BUILD_UPSTREAM_VERSION=2.6.7" in build_args
+    assert outputs["upstream_version"] == "2.6.7"
 
 
 def test_cli_json(addon_factory):

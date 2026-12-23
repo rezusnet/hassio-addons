@@ -28,8 +28,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from tag_policy import app_version
+
 API = "https://api.github.com"
-CORE_RE = re.compile(r"\d+(?:\.\d+)+")
 
 
 # --------------------------------------------------------------------------- #
@@ -108,24 +109,7 @@ def find_release(repo, version):
 # Version helpers
 # --------------------------------------------------------------------------- #
 
-def app_version(version, lsio=False, build_suffix=""):
-    """Extract the *application* version from a tracked upstream version.
-
-    * LSIO images ("1.5.6-ls353", "5.2.2_v2.0.13-ls464", "10.11.8ubu2404-ls30"):
-      the app version is the leading numeric core.
-    * direct tracking: the whole version, minus a local build suffix and any
-      leading "v" / "develop-" noise.
-    """
-    ver = (version or "").strip()
-    ver = re.sub(r"^develop[-_]", "", ver, flags=re.IGNORECASE)
-    if build_suffix and ver.endswith(build_suffix):
-        ver = ver[: -len(build_suffix)]
-    if lsio:
-        match = CORE_RE.search(ver)
-        return match.group(0) if match else ver
-    return ver.lstrip("vV")
-
-
+# app_version() lives in tag_policy.py (the single tag/version policy).
 # --------------------------------------------------------------------------- #
 # Rendering
 # --------------------------------------------------------------------------- #
