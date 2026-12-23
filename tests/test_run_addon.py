@@ -37,7 +37,7 @@ def test_health_target_prefers_image_env(addon_factory, monkeypatch):
     assert harness.health_target(addon, "img") == ("8080", "/")
 
 
-def test_run_arguments_bridge_mode(addon_factory, tmp_path):
+def test_run_arguments_bridge_mode(addon_factory):
     addon_dir = addon_factory(
         manifest={
             "map": ["app_config:rw", "share"],
@@ -49,8 +49,7 @@ def test_run_arguments_bridge_mode(addon_factory, tmp_path):
         }
     )
     addon = reader.load(addon_dir)
-    staging = tmp_path / "stage"
-    args = harness.run_arguments(addon, staging, "test-container", "8080")
+    args = harness.run_arguments(addon, "test-container", "8080")
 
     assert args[:2] == ["--name", "test-container"]
     assert "--network" not in args
@@ -59,17 +58,20 @@ def test_run_arguments_bridge_mode(addon_factory, tmp_path):
     cap_at = args.index("--cap-add")
     assert args[cap_at + 1] == "SYS_ADMIN"
     volumes = [args[i + 1] for i, a in enumerate(args) if a == "-v"]
-    assert f"{staging / 'data'}:/data:rw" in volumes
-    assert f"{staging / 'map-app_config'}:/config:rw" in volumes
-    assert f"{staging / 'map-share'}:/share:ro" in volumes
+    assert "/data" in volumes
+    assert "/config" in volumes
+    assert "/share" in volumes
+    assert all(
+        ":" not in volume for volume in volumes if not volume.startswith("/run/")
+    )
     env_at = args.index("-e")
     assert args[env_at + 1] == "PUID=0"
 
 
-def test_run_arguments_host_network(addon_factory, tmp_path):
+def test_run_arguments_host_network(addon_factory):
     addon_dir = addon_factory(manifest={"host_network": True, "map": []})
     addon = reader.load(addon_dir)
-    args = harness.run_arguments(addon, tmp_path / "stage", "test", "8080")
+    args = harness.run_arguments(addon, "test", "8080")
     assert "--network" in args
     assert args[args.index("--network") + 1] == "host"
     assert "--publish" not in args

@@ -101,10 +101,13 @@ def health_target(addon: reader.Addon, image: str) -> tuple[str, str]:
     return port, url
 
 
-def run_arguments(
-    addon: reader.Addon, staging: Path, name: str, port: str
-) -> list[str]:
-    """Build the ``docker run`` arguments for the add-on sandbox."""
+def run_arguments(addon: reader.Addon, name: str, port: str) -> list[str]:
+    """Build the container arguments for the add-on sandbox.
+
+    Files are injected with ``docker cp`` (the harness runs on containerised
+    runners where host bind-mount paths are not visible to the Docker daemon),
+    so ``/data`` and every mapped volume are anonymous volumes.
+    """
     args: list[str] = ["--name", name]
     if addon.host_network:
         args += ["--network", "host"]
@@ -114,17 +117,15 @@ def run_arguments(
     for capability in addon.privileged:
         args += ["--cap-add", capability]
 
-    args += ["-v", f"{staging / 'data'}:/data:rw"]
+    args += ["-v", "/data"]
 
     for volume in addon.map:
         target = volume.path or ha.container_path(volume.type)
         if target is None:
             print(f"  Note: map '{volume.type}' has no known container path (skipped)")
             continue
-        host_dir = staging / f"map-{volume.type}"
-        host_dir.mkdir(parents=True, exist_ok=True)
-        mode = "ro" if volume.read_only else "rw"
-        args += ["-v", f"{host_dir}:{target}:{mode}"]
+        if target != "/data":
+            args += ["-v", target]
 
     for device in addon.devices:
         if Path(device).exists():
@@ -217,23 +218,34 @@ def run(
         print(f"Health target: port {port or '-'}, url {url}")
         print(f"Host network: {addon.host_network}")
 
-        for sub in ("data",):
-            (staging / sub).mkdir(parents=True, exist_ok=True)
-        (staging / "data" / "options.json").write_text(
-            json.dumps(addon.options), encoding="utf-8"
-        )
+        options_file = staging / "options.json"
+        options_file.write_text(json.dumps(addon.options), encoding="utf-8")
 
-        _run(["docker", "rm", "-f", container_name])
+        _run(["docker", "rm", "-f", "-v", container_name])
         args = run_arguments(
-            addon, staging, container_name, port if not addon.host_network else ""
+            addon, container_name, port if not addon.host_network else ""
         )
-        print(f"Starting container: docker run -d {' '.join(args)} {image}")
-        launched = _run(["docker", "run", "-d", *args, image])
-        if launched.returncode != 0:
-            print(launched.stderr.strip())
-            print("::error::Container failed to start")
+        print(f"Creating container: docker create {' '.join(args)} {image}")
+        created = _run(["docker", "create", *args, image])
+        if created.returncode != 0:
+            print(created.stderr.strip())
+            print("::error::Container creation failed")
             return 1
         started = True
+
+        copied = _run(
+            ["docker", "cp", str(options_file), f"{container_name}:/data/options.json"]
+        )
+        if copied.returncode != 0:
+            print(copied.stderr.strip())
+            print("::error::Could not stage /data/options.json into the container")
+            return 1
+
+        started_ok = _run(["docker", "start", container_name])
+        if started_ok.returncode != 0:
+            print(started_ok.stderr.strip())
+            print("::error::Container failed to start")
+            return 1
 
         published_port = ""
         if port:
@@ -328,7 +340,7 @@ def run(
     finally:
         if not keep:
             if started:
-                _run(["docker", "rm", "-f", container_name])
+                _run(["docker", "rm", "-f", "-v", container_name])
             shutil.rmtree(staging, ignore_errors=True)
         else:
             print(f"Kept container '{container_name}' and staging directory {staging}")
