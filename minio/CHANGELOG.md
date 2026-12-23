@@ -1,6 +1,10 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## RELEASE.2026-12-16T00-00-00Z.3 (2026-12-23)
+
+- Build: shared `.templates/` scripts are copied via the named `templates` build context (`COPY --from=templates`) — no image content change.
+
 ## RELEASE.2026-12-16T00-00-00Z.2 (2026-12-16)
 
 Updated to upstream MinIO **RELEASE.2026-12-16T00-00-00Z**:

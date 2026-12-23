@@ -1,6 +1,10 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 3.2.1.5871-ls174.1 (2026-12-23)
+
+- Build: shared `.templates/` scripts are copied via the named `templates` build context (`COPY --from=templates`) — no image content change.
+
 ## 3.2.1.5871-ls174 (2026-12-22)
 
 Updated to upstream Prowlarr **3.2.1.5871** (image `3.2.1.5871-ls174`):

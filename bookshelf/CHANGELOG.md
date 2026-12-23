@@ -1,3 +1,7 @@
+## 0.4.20.129.1 (2026-12-23)
+
+- Build: shared `.templates/` scripts are copied via the named `templates` build context (`COPY --from=templates`) — no image content change.
+
 ## 0.4.20.129 (2026-05-31)
 
 - Initial release based on Bookshelf softcover-v0.4.20.129

@@ -17,18 +17,18 @@ RUN if [ ! -f /bin/sh ] && [ -f /usr/bin/sh ]; then ln -s /usr/bin/sh /bin/sh; f
 
 ARG MODULES="00-banner.sh 01-custom_script.sh 00-local_mounts.sh 00-smb_mounts.sh"
 
-COPY ha_automodules.sh /ha_automodules.sh
+COPY --from=templates ha_automodules.sh /ha_automodules.sh
 RUN chmod 744 /ha_automodules.sh && /ha_automodules.sh "$MODULES" && rm /ha_automodules.sh
 
 ENV PACKAGES="bind-tools"
 
-COPY ha_autoapps.sh /ha_autoapps.sh
+COPY --from=templates ha_autoapps.sh /ha_autoapps.sh
 RUN chmod 744 /ha_autoapps.sh && /ha_autoapps.sh "$PACKAGES" && rm /ha_autoapps.sh
 
-COPY ha_entrypoint.sh /ha_entrypoint.sh
+COPY --from=templates ha_entrypoint.sh /ha_entrypoint.sh
 RUN chmod 755 /ha_entrypoint.sh
 
-COPY bashio-standalone.sh /usr/local/lib/bashio-standalone.sh
+COPY --from=templates bashio-standalone.sh /usr/local/lib/bashio-standalone.sh
 RUN chmod 0755 /usr/local/lib/bashio-standalone.sh
 
 VOLUME [ "/data" ]

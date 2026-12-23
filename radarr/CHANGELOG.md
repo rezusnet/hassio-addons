@@ -1,6 +1,10 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 7.0.3.10918-ls331.1 (2026-12-23)
+
+- Build: shared `.templates/` scripts are copied via the named `templates` build context (`COPY --from=templates`) — no image content change.
+
 ## 7.0.3.10918-ls331 (2026-12-22)
 
 Updated to upstream Radarr **7.0.3.10918** (image `7.0.3.10918-ls331`):

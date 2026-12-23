@@ -13,5 +13,6 @@
   "app_repo": "haproxy/haproxy",
   "app_name": "HAProxy",
   "changelog_url": "https://www.mail-archive.com/search?l=haproxy%40formilux.org&q=%22{version}%22",
-  "minor_version": "3.2"
+  "minor_version": "3.2",
+  "build_suffix": ".1"
 }

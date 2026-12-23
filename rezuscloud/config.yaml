@@ -53,5 +53,5 @@ schema:
 slug: rezuscloud
 startup: services
 url: https://github.com/rezuscloud/rezuscloud
-version: "0.0.1"
+version: "0.0.1.1"
 watchdog: "http://[HOST]:[PORT:3000]/healthz"

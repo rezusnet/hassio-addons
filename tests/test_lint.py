@@ -276,8 +276,9 @@ def test_dockerfile_template_copy_must_resolve(tmp_path):
         files={
             "Dockerfile": (
                 "FROM scratch\n"
-                "COPY ha_entrypoint.sh /ha_entrypoint.sh\n"
-                "COPY ha_does_not_exist.sh /x\n"
+                "COPY --from=templates ha_entrypoint.sh /ha_entrypoint.sh\n"
+                "COPY --from=templates ha_does_not_exist.sh /x\n"
+                "COPY ha_autoapps.sh /ha_autoapps.sh\n"
             )
         },
     )
@@ -286,6 +287,10 @@ def test_dockerfile_template_copy_must_resolve(tmp_path):
         f.message for f in findings if f.rule == "dockerfile" and f.level == "error"
     ]
     assert any("ha_does_not_exist.sh" in message for message in messages)
+    assert any(
+        "ha_autoapps.sh" in message and "--from=templates" in message
+        for message in messages
+    )
     assert not any("ha_entrypoint.sh" in message for message in messages)
 
 

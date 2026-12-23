@@ -58,7 +58,7 @@ UPDATER_TAG_STRATEGIES = (
 )
 UPDATER_SOURCES = ("github", "github_tags", "dockerhub")
 
-COPY_INSTRUCTION = re.compile(r"^\s*COPY\s+(?:--\S+\s+)*(?P<src>\S+)\s+\S+")
+COPY_INSTRUCTION = re.compile(r"^\s*COPY\s+(?P<flags>(?:--\S+\s+)*)(?P<src>\S+)\s+\S+")
 
 
 @dataclass(frozen=True)
@@ -258,16 +258,28 @@ def _check_dockerfile(
         match = COPY_INSTRUCTION.match(line)
         if match is None:
             continue
+        flags = match.group("flags") or ""
         source = Path(match.group("src")).name
-        if (source in TEMPLATE_FILES or source.startswith("ha_")) and not (
-            templates_dir / source
-        ).is_file():
+        is_template = source in TEMPLATE_FILES or source.startswith("ha_")
+        if "--from=templates" in flags:
+            if not (templates_dir / source).is_file():
+                findings.append(
+                    Finding(
+                        name,
+                        "error",
+                        "dockerfile",
+                        f"line {lineno}: template '{source}' is not in .templates/",
+                        str(dockerfile),
+                    )
+                )
+        elif is_template:
             findings.append(
                 Finding(
                     name,
                     "error",
                     "dockerfile",
-                    f"line {lineno}: COPY source '{source}' is not in .templates/",
+                    f"line {lineno}: template '{source}' must be copied with "
+                    "--from=templates",
                     str(dockerfile),
                 )
             )

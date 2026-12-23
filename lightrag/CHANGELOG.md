@@ -1,6 +1,10 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 1.5.8.2 (2026-12-23)
+
+- Build: shared `.templates/` scripts are copied via the named `templates` build context (`COPY --from=templates`) — no image content change.
+
 ## 1.5.8.1 (2026-12-21)
 
 - Stay on stable releases only: the update filter now also drops python-style pre-release tags (`v1.5.9rc2`), which previously could slip through; back on the latest stable tag.

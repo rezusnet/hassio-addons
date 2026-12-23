@@ -1,3 +1,7 @@
+## 0.1.0.2 (2026-12-23)
+
+- Build: shared `.templates/` scripts are copied via the named `templates` build context (`COPY --from=templates`) — no image content change.
+
 ## 0.1.0.1 (2026-12-21)
 
 - Fix startup crash when the `env_vars` option was set (or empty): the environment variable loop aborted the startup script before the server started.

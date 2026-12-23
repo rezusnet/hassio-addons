@@ -33,12 +33,12 @@ RUN find . -type f \( -name "*.sh" -o -name "run" -o -name "finish" \) -print -e
 
 ARG MODULES="00-banner.sh 01-custom_script.sh"
 
-COPY ha_automodules.sh /ha_automodules.sh
+COPY --from=templates ha_automodules.sh /ha_automodules.sh
 RUN chmod 744 /ha_automodules.sh && /ha_automodules.sh "$MODULES" && rm /ha_automodules.sh
 
 ENV PACKAGES=""
 
-COPY ha_autoapps.sh /ha_autoapps.sh
+COPY --from=templates ha_autoapps.sh /ha_autoapps.sh
 RUN chmod 744 /ha_autoapps.sh && /ha_autoapps.sh "$PACKAGES" && rm /ha_autoapps.sh
 
 # ha_autoapps installs the upstream bashio, which is unpinned and now
@@ -46,10 +46,10 @@ RUN chmod 744 /ha_autoapps.sh && /ha_autoapps.sh "$PACKAGES" && rm /ha_autoapps.
 # standalone — pin bashio to the repo's standalone shim instead.
 RUN rm -rf /usr/lib/bashio /usr/bin/bashio
 
-COPY ha_entrypoint.sh /ha_entrypoint.sh
+COPY --from=templates ha_entrypoint.sh /ha_entrypoint.sh
 RUN chmod 755 /ha_entrypoint.sh
 
-COPY bashio-standalone.sh /usr/local/lib/bashio-standalone.sh
+COPY --from=templates bashio-standalone.sh /usr/local/lib/bashio-standalone.sh
 RUN chmod 0755 /usr/local/lib/bashio-standalone.sh && \
     ln -s /usr/local/lib/bashio-standalone.sh /usr/bin/bashio
 

@@ -21,7 +21,7 @@ RUN chmod +x /usr/local/bin/rezuscloud
 COPY rootfs/ /
 RUN find . -type f \( -name "*.sh" -o -name "run" -o -name "finish" \) -print -exec chmod +x {} \;
 
-COPY bashio-standalone.sh /usr/local/lib/bashio-standalone.sh
+COPY --from=templates bashio-standalone.sh /usr/local/lib/bashio-standalone.sh
 RUN chmod 0755 /usr/local/lib/bashio-standalone.sh
 
 VOLUME ["/data"]

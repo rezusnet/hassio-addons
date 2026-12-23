@@ -1,7 +1,7 @@
 {
   "app_name": "BookOrbit",
   "app_repo": "bookorbit/bookorbit",
-  "build_suffix": "",
+  "build_suffix": ".1",
   "last_update": "2026-12-20",
   "github_beta": false,
   "paused": false,

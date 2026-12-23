@@ -8,5 +8,6 @@
   "app_repo": "authelia/authelia",
   "app_name": "Authelia",
   "last_update": "2026-10-05",
-  "paused": false
+  "paused": false,
+  "build_suffix": ".1"
 }
