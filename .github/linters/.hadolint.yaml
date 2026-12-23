@@ -6,3 +6,6 @@ ignored:
   - DL3009
   - DL3018
   - MD041
+  # COPY --from=templates references a BuildKit named build context,
+  # not a previous FROM stage (the CI workflows pass --build-context)
+  - DL3022
