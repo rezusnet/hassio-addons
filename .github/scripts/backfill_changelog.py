@@ -78,7 +78,10 @@ class NotesCache:
         body = (rel or {}).get("body") or ""
         if rel and body.strip():
             body = trim_body(demote_headings(body.strip()), self.max_chars)
-            url = rel.get("html_url") or f"https://github.com/{repo}/releases/tag/{rel['tag_name']}"
+            url = (
+                rel.get("html_url")
+                or f"https://github.com/{repo}/releases/tag/{rel['tag_name']}"
+            )
             result = (body, url)
             self.positive[key] = result
             return result
@@ -143,7 +146,7 @@ def backfill(addon_dir, cache, dry_run):
         return "skip (no sections)"
 
     for sec in sections:
-        sec["app"] = app_version(sec["version"], lsio, build_suffix)
+        sec["app"] = app_version(sec["version"], lsio=lsio, build_suffix=build_suffix)
 
     # Walk oldest -> newest: a section "introduces" its app version when the
     # older neighbor carried a different app version.
@@ -162,8 +165,12 @@ def backfill(addon_dir, cache, dry_run):
                 if notes:
                     body, url = notes
                     sec["body"] = notes_entry(
-                        app_name, sec["app"], body, url,
-                        full_version=sec["version"], lsio=lsio,
+                        app_name,
+                        sec["app"],
+                        body,
+                        url,
+                        full_version=sec["version"],
+                        lsio=lsio,
                     )
                     stats["notes"] += 1
                 else:
@@ -173,7 +180,9 @@ def backfill(addon_dir, cache, dry_run):
                     )
                     stats["link"] += 1
             elif lsio and older:
-                sec["body"] = rebuild_entry(app_name, sec["app"], older["version"], sec["version"])
+                sec["body"] = rebuild_entry(
+                    app_name, sec["app"], older["version"], sec["version"]
+                )
                 stats["rebuild"] += 1
             else:
                 stats["kept"] += 1
@@ -193,7 +202,9 @@ def backfill(addon_dir, cache, dry_run):
                 stats["kept"] += 1
 
     out_lines = list(preamble) if preamble else []
-    header_present = bool(preamble) and "markdownlint-disable" in "\n".join(preamble[:3])
+    header_present = bool(preamble) and "markdownlint-disable" in "\n".join(
+        preamble[:3]
+    )
     if not header_present:
         out_lines = [LINT_HEADER, ""] + out_lines
     for sec in sections:
@@ -214,7 +225,9 @@ def backfill(addon_dir, cache, dry_run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--only", action="append", default=[], help="restrict to these slugs")
+    parser.add_argument(
+        "--only", action="append", default=[], help="restrict to these slugs"
+    )
     parser.add_argument("--max-chars", type=int, default=3500)
     args = parser.parse_args()
 

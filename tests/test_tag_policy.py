@@ -180,6 +180,30 @@ def test_cli_filter_dash_leading_tag_filter():
     assert result.stdout.strip() == "v3.2.29"
 
 
+def test_release_notes_cli_uses_tag_policy_app_version():
+    """release_notes.py must call app_version with the tag_policy signature."""
+    script = REPO_ROOT / ".github" / "scripts" / "release_notes.py"
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(script),
+            "--repo",
+            "invalid/nonexistent-repo-000",
+            "--version",
+            "v1.2.3",
+            "--prev-version",
+            "v1.2.2",
+            "--lsio",
+            "true",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert "Traceback" not in result.stderr
+    assert result.returncode == 3
+
+
 def test_cli_derive():
     result = _cli(
         "",

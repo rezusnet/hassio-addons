@@ -1,14 +1,13 @@
 {
   "config_extract": "semver",
-  "last_update": "2026-04-27",
+  "last_update": "2026-12-24",
   "paused": false,
   "repository": "rezusnet/hassio-addons",
   "slug": "jellyfin",
   "source": "github",
   "tag_strategy": "lsio-pinned",
   "upstream_repo": "linuxserver/docker-jellyfin",
-  "upstream_version": "10.11.8ubu2404-ls30",
+  "upstream_version": "12.4ubu2604-ls65",
   "app_repo": "jellyfin/jellyfin",
-  "app_name": "Jellyfin",
-  "build_suffix": ".4"
+  "app_name": "Jellyfin"
 }

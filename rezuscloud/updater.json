@@ -1,12 +1,12 @@
 {
-  "last_update": "2026-05-31",
+  "last_update": "2026-12-24",
   "paused": false,
   "slug": "rezuscloud",
   "source": "github",
   "tag_strategy": "direct",
   "upstream_repo": "rezuscloud/rezuscloud",
-  "upstream_version": "v0.0.1-35",
+  "upstream_version": "v0.0.13",
   "app_repo": "rezuscloud/rezuscloud",
   "app_name": "RezusCloud",
-  "build_suffix": ".3"
+  "tag_keep_v": true
 }

@@ -1,6 +1,7 @@
+ARG BUILD_FROM
 ARG BUILD_VERSION
 
-FROM ghcr.io/rezuscloud/rezuscloud:v0.0.1-35 AS rezuscloud
+FROM ${BUILD_FROM} AS rezuscloud
 
 FROM ghcr.io/home-assistant/base:latest
 

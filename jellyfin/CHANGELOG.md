@@ -1,6 +1,24 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 12.4ubu2604-ls65 (2026-12-24)
+
+Updated to upstream Jellyfin **12.4** (image `12.4ubu2604-ls65`):
+
+### :rocket: Jellyfin Server 12.4
+
+We are pleased to announce the latest stable release of Jellyfin, version 12.4! This minor release brings several bugfixes to improve your Jellyfin experience. As always, please ensure you take a full backup before upgrading!
+
+Discuss this release further [on our forums](https://forum.jellyfin.org/t-new-jellyfin-server-web-release-12-4).
+
+### Changelog (1)
+
+### 📈 General Changes
+* Update to .net 10.0.14 [PR #18535], by @crobibero
+
+[Full release notes](https://github.com/jellyfin/jellyfin/releases/tag/v12.4)
+
+
 ## 10.11.8.4 (2026-12-23)
 
 - Runtime HA integration moved into the shared `ha_common.sh` module (`ha::apply_tz`, `ha::env_vars`, `ha::secret`, `ha::require`, `ha::export_options`; option export is loaded from `/run/ha.env` instead of rewriting scripts); the duplicated per-script blocks were removed.

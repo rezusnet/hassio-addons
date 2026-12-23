@@ -37,6 +37,7 @@ API = "https://api.github.com"
 # GitHub API
 # --------------------------------------------------------------------------- #
 
+
 def gh_api(path):
     """GET api.github.com/<path> as JSON (follows redirects, honors GH_TOKEN)."""
     req = urllib.request.Request(
@@ -77,7 +78,9 @@ def find_release(repo, version):
             return gh_api(f"repos/{repo}/releases/tags/{urllib.parse.quote(cand)}")
         except urllib.error.HTTPError as exc:
             if exc.code == 403:  # rate limited — do not hammer further
-                print(f"WARNING: rate limited fetching {repo} {version}", file=sys.stderr)
+                print(
+                    f"WARNING: rate limited fetching {repo} {version}", file=sys.stderr
+                )
                 return None
             continue
         except (urllib.error.URLError, OSError):
@@ -114,6 +117,7 @@ def find_release(repo, version):
 # Rendering
 # --------------------------------------------------------------------------- #
 
+
 def demote_headings(body):
     """Push release-body headings below our `##` section headers."""
     out = []
@@ -132,7 +136,10 @@ def trim_body(body, max_chars):
         cut = body.rfind("\n", 0, max_chars)
     if cut < 0:
         cut = max_chars
-    return body[:cut].rstrip() + "\n\n*(…release notes truncated — follow the link below for the full list)*"
+    return (
+        body[:cut].rstrip()
+        + "\n\n*(…release notes truncated — follow the link below for the full list)*"
+    )
 
 
 def upstream_block(body, url):
@@ -155,36 +162,56 @@ def rebuild_entry(app_name, app_ver, prev_full, new_full):
 # CLI
 # --------------------------------------------------------------------------- #
 
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo", required=True)
     parser.add_argument("--version", required=True, help="new tracked upstream version")
     parser.add_argument("--prev-version", default="", help="previously tracked version")
-    parser.add_argument("--lsio", default="false", help="true for lsio-* tag strategies")
+    parser.add_argument(
+        "--lsio", default="false", help="true for lsio-* tag strategies"
+    )
     parser.add_argument("--build-suffix", default="")
     parser.add_argument("--app-name", default="")
     parser.add_argument("--max", type=int, default=3500)
-    parser.add_argument("--url-file", default="", help="write the resolved release URL here")
+    parser.add_argument(
+        "--url-file", default="", help="write the resolved release URL here"
+    )
     args = parser.parse_args()
 
     lsio = args.lsio.lower() == "true"
     app_name = args.app_name or args.repo.split("/")[-1]
-    app_new = app_version(args.version, lsio, args.build_suffix)
-    app_prev = app_version(args.prev_version, lsio, args.build_suffix) if args.prev_version else ""
+    app_new = app_version(args.version, lsio=lsio, build_suffix=args.build_suffix)
+    app_prev = (
+        app_version(args.prev_version, lsio=lsio, build_suffix=args.build_suffix)
+        if args.prev_version
+        else ""
+    )
 
     if lsio and app_prev and app_prev == app_new:
-        print(rebuild_entry(app_name, app_new, app_prev and args.prev_version, args.version))
+        print(
+            rebuild_entry(
+                app_name, app_new, app_prev and args.prev_version, args.version
+            )
+        )
         return 0
 
     rel = find_release(args.repo, app_new)
     body = (rel or {}).get("body") or ""
     if rel and body.strip():
         body = trim_body(demote_headings(body.strip()), args.max)
-        url = rel.get("html_url") or f"https://github.com/{args.repo}/releases/tag/{rel['tag_name']}"
+        url = (
+            rel.get("html_url")
+            or f"https://github.com/{args.repo}/releases/tag/{rel['tag_name']}"
+        )
         if args.url_file:
             with open(args.url_file, "w", encoding="utf-8") as fh:
                 fh.write(url)
-        print(notes_entry(app_name, app_new, body, url, full_version=args.version, lsio=lsio))
+        print(
+            notes_entry(
+                app_name, app_new, body, url, full_version=args.version, lsio=lsio
+            )
+        )
         return 0
     return 3
 

@@ -1,6 +1,6 @@
 {
   "build_from": {
-    "aarch64": "lscr.io/linuxserver/jellyfin:arm64v8-10.11.8",
-    "amd64": "lscr.io/linuxserver/jellyfin:amd64-10.11.8"
+    "aarch64": "lscr.io/linuxserver/jellyfin:arm64v8-12.4ubu2604-ls65",
+    "amd64": "lscr.io/linuxserver/jellyfin:amd64-12.4ubu2604-ls65"
   }
 }
