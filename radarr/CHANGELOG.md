@@ -1,6 +1,60 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 7.1.2.11103-ls332 (2026-12-24)
+
+Updated to upstream Radarr **7.1.2.11103** (image `7.1.2.11103-ls332`):
+
+*To receive further Pre-Release or final updates for a non-docker installation, please change the branch to **master**. (Settings -> General (Show Advanced Settings) -> Updates -> Branch)*
+
+**If you are using docker you will need to update the container image.  *Do not attempt to update Radarr within an existing docker container.***
+
+### Changes:
+
+* 20851c9cdf742c91a2d2d44a025ff0bf5d86273b Multiple Translations updated by Weblate
+* 3a2510c9b579d436487e7c75d2c6ab002dfde7d8 Add timeout to ffprobe calls
+* 38d98ae8baa40eed1dac694f5d40827331ef15d1 More system directories
+* 357e9ae6f409e20e0135eff0e2eec9857ca3e248 Improve Deluge reconnection logic
+* 517efb811a5e7be33f85ada12164ffcd8895f354 Fixed: Filter agenda by release types
+* cae7af02a56c77268cabece08037558cf004fb51 Fix culture-sensitive calls in TMdb import lists
+* 6aaf5d3880c5a8bf090c00e437ac3b313c8f2425 Map deprecated Moldavian as Romanian
+* 6d433f10ef782b40bd55894c8db729ca538a86e2 Add Norwegian Nynorsk support
+* 29ac74d49b54eade79e16171ff59b3caaeaf68fc Bump Selenium.Support to 4.55
+* 277246931d0aafd5142db4c25652f2b2b1ddcac4 New: Parse Encore and Redux editions
+<details><summary><b>See More</b></summary>
+
+* 090704dae8a5b90bda6409ec1c0357a5f048e9aa Update vulnerable transitive cryptography dependency
+* 141086f34765a68170cf1a5b3c6cbdb236431f93 Hide Slack webhook URL in logs
+* e382daf2c963d56d3ef06e6074f0f2cff3217737 Fix key uniqueness for movies delete and organize modals
+* 486b2c3ae59ac96f5878c9aace1313cc6127d7a7 Fix disappearing movies from Discover after being added to library
+* c7c11aafd52861c5c36ebd616f4e6b31049f9674 Bump .NET to 10.0.16
+* 68dd818a7a213ea1e5557c6092a8f8afce4c29e9 Bump to 7.1.2
+* 9353e56fe1d9f313443d829c3350a92951ba0ba8 Retry tests using flaky update API
+* e8411014fa1719a9815b24efa1c18c3377abe2c8 Improve retrying only on HttpRequestException
+* 9deb1d9d5e6db63a3e072b16a21a49554516e47e Multiple Translations updated by Weblate
+* 4881fc7b8fdb502c99b7e2d871152655360c6256 Update frontend libraries
+* baf55ead2b6f83022897346f7fc9d9445ffaec47 Fixed: Keep multiple Set-Cookie response headers separate
+* 66189b5e654597400944f5087fcea6e26e6e6d05 Retry failing real HttpClient test
+* f3dcc8fc9a03b9e7178eb04ccac4b715ff9d25b8 New: Support for parsing release titles with H.266
+* 6f372979f2b85ba6774868240b6df2295369a319 New: Support for VVC/H266 in media info
+* 33b361f3b2dffe73535387a6798c43c20e48147e Fix selecting original for movie info language
+* d20831d75aa22254b2b56575b8655c1e2c74aa7b Bump ubuntu image to 26.04
+* 8f01852890a8c4d1dcfb9d0f159af6308cd0fd78 Fixed: Manual import error for a download that is not completed [ #11844 ]
+* 748f922fdaa5cb2c0157bc2c6d0fe7ebed5c065f Fixed: Prevent starting an update while the update client is still running
+* bcb4522dd7d7c67cb426d44215904ff7a3fe5feb Fixed: Parse a year inside a movie title as part of the title - #12176⁠
+* b1927a519d8a31d91a902e0883af528397f435a7 Optimize search worker performance
+* d52a7c979755e8942214e3c2aa23cc68aedba925 Automated API Docs update
+* 3d5216c8966bafbf5df9cf780edc452347b3d75e Cleanse API keys in JSON-escaped query strings from logs
+* 401f1afbf47a5cf9ba552c17fe41b589581ec1cc New: Ensure housekeeping task doesn't run while other tasks are running
+* 131bf152540047c50b2689964cabef9c1548973a Bump to 7.1.1
+* d86218b6bab3f010ba868eeea97e58240914ac21 Multiple Translations updated by Weblate
+* 34d724c2d67f49dffbb02557814a9222be4e7ebe Support virtiofs mounts in Disk Space
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/Radarr/Radarr/releases/tag/v7.1.2.11103)
+
+
 ## 7.0.3.10918-ls331.3 (2026-12-23)
 
 - Runtime HA integration moved into the shared `ha_common.sh` module (`ha::apply_tz`, `ha::env_vars`, `ha::secret`, `ha::require`, `ha::export_options`; option export is loaded from `/run/ha.env` instead of rewriting scripts); the duplicated per-script blocks were removed.
