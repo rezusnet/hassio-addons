@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 5.0.4-ls235 (2026-12-25)
+
+Upstream image rebuild (`v5.0.4-ls234` → `v5.0.4-ls235`) — packaging / base-image refresh, no application changes (Mastodon **5.0.4**).
+
+
 ## 5.0.4-ls234.4 (2026-12-23)
 
 - Runtime HA integration moved into the shared `ha_common.sh` module (`ha::apply_tz`, `ha::env_vars`, `ha::secret`, `ha::require`, `ha::export_options`; option export is loaded from `/run/ha.env` instead of rewriting scripts); the duplicated per-script blocks were removed.

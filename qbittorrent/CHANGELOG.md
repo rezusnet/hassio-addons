@@ -1,6 +1,30 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 5.3.2_v2.1.3-ls496 (2026-12-25)
+
+Updated to upstream qBittorrent **5.3.2** (image `5.3.2_v2.1.3-ls496`):
+
+- BUGFIX: Correctly update item-by-path mapping on folder renamed (glassez) #25135
+- BUGFIX: Ignore invalid port mapping handles (jsavyasachi) #25260
+- BUGFIX: Suppress the misleading Qt translation warning for English (pederbe) #25453
+- BUGFIX: Fix crash when exiting after downloads complete (droplet-gag-saint) #25459
+- BUGFIX: Query torrent and files progress with the same granularity (glassez) #25474
+- BUGFIX: Avoid separate event loop in RaisedMessageBox static methods (glassez) #25547
+- BUGFIX: Fix crash when merging trackers to removed torrent (savef) #25556
+- WEBUI: Open Transfers if the saved tab is hidden (ThanhNguyxn07) #25559
+- WEBUI: Don't expire connections mid-request (zichen0116) #25563
+- PLUGINS: Expose TorrentOperatingMode to Lua (glassez) #25418
+- PLUGINS: Make ShareLimitsMode fields writable by Lua plugins (glassez) #25419
+- PLUGINS: Fix Lua functions cannot be called with some argument types (glassez) #25430
+- PLUGINS: Expose Tag to Lua (glassez) #25431
+- WINDOWS: NSIS: Revise "start qBittorrent on Windows startup" (Chocobo1) #25342
+- WINDOWS: NSIS: Prevent finish page re-entrancy hang (matheusmonteiro15) #25584
+- MACOS: Fix deletion checkbox alignment (tirlarim) #25274
+
+[Full release notes](https://github.com/qbittorrent/qBittorrent/releases/tag/release-5.3.2)
+
+
 ## 5.3.1_v2.1.3-ls495.3 (2026-12-23)
 
 - Runtime HA integration moved into the shared `ha_common.sh` module (`ha::apply_tz`, `ha::env_vars`, `ha::secret`, `ha::require`, `ha::export_options`; option export is loaded from `/run/ha.env` instead of rewriting scripts); the duplicated per-script blocks were removed.
