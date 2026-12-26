@@ -1,12 +1,11 @@
 {
-  "build_suffix": ".5",
-  "last_update": "2026-12-16",
+  "last_update": "2026-12-26",
   "paused": false,
   "slug": "minio",
   "source": "github",
   "tag_strategy": "direct",
   "upstream_repo": "pgsty/silo",
-  "upstream_version": "RELEASE.2026-12-16T00-00-00Z",
+  "upstream_version": "RELEASE.2026-12-26T00-00-00Z",
   "app_repo": "pgsty/silo",
   "app_name": "MinIO"
 }
