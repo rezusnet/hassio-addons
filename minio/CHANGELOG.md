@@ -1,6 +1,35 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## RELEASE.2026-12-26T00-00-00Z (2026-12-26)
+
+Updated to upstream MinIO **RELEASE.2026-12-26T00-00-00Z**:
+
+SILO 20261226 restores notification rules after transient startup failures, avoids accidental bucket changes on unsupported S3 requests and speeds up prefix listings in wide versioned buckets. The package version is `20261226000000.0.0`.
+
+> [!WARNING]
+> **Defer upgrades for sites that purge delete markers by exact version across replicas.** In [#217](https://github.com/pgsty/silo/issues/217), a delayed marker creation can arrive after the purge and hide the current object at one site. In controlled tests, one site kept returning `NoSuchKey` for at least 1,050 seconds while the other sites returned data. The original version remained readable by ID. Both 20261216 and 20261226 showed this divergence. Restarting, upgrading or rolling back did not reliably repair it. Pause further purges on affected keys, preserve version IDs and replication logs, and verify both current and historical reads at each site.
+
+### Upgrade and rollback
+
+1. Preserve independent backups, IAM and bucket configuration, certificates, the KES backend and key history, notification queues and previous packages. For installations older than 20261216, first follow the [20261216 checklist](https://silo.pgsty.com/release/silo/20261216/#upgrade). Review lifecycle rules and quotas. Pause mirrors at both ends.
+2. Verify the release files, stage the **same version on every node** and drain traffic. Stop and start the entire distributed cluster together. Plan for an interruption. Mixed-version rolling upgrades are unsupported.
+3. Check `silo healthcheck ready` and `silo healthcheck cluster`. Test application permissions, historical reads, an encrypted write and readback, listings, and the first notification after restart. Compare replicas and review fresh mirror previews before resuming.
+4. On an unexpected change in access or data, stop the rollout. Keep the volumes, queues and key store intact. Restore the previous verified 20261216 package and configuration across the entire cluster, then repeat the checks. Recover missed events and reconcile divergent versions separately.
+
+### Notifications and startup
+
+- [#434](https://github.com/pgsty/silo/issues/434) restores rules once bucket metadata becomes readable. Affected requests fail before modifying data if metadata remains unreadable. Deleted bucket names can be reused during recovery. Imported rules take effect immediately. See [#443](https://github.com/pgsty/silo/pull/443) and [#445](https://github.com/pgsty/silo/pull/445).
+- With `MINIO_SYNC_BOOT=on`, requests wait for startup before checking notification readiness. During asynchronous startup, retry `503 XMinioServerNotInitialized` with backoff.
+- **A successful PUT does not guarantee webhook delivery.** Events can be lost without a persistent queue or when the queue is full. With a limit of eight and 24 accepted writes during a simulated outage, just eight events replayed. Size persistent storage per target and node, alert on backlog, disk capacity and `minio_notification_events_errors_total`, make receivers idempotent and reconcile against business records. Defer adoption where missed events cannot be recovered.
+
+### Listings, S3 and identity
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-12-26T00-00-00Z)
+
+
 ## RELEASE.2026-12-16T00-00-00Z.5 (2026-12-23)
 
 - Runtime HA integration moved into the shared `ha_common.sh` module (`ha::apply_tz`, `ha::env_vars`, `ha::secret`, `ha::require`, `ha::export_options`; option export is loaded from `/run/ha.env` instead of rewriting scripts); the duplicated per-script blocks were removed.
