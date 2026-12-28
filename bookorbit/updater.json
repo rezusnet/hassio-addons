@@ -1,8 +1,7 @@
 {
   "app_name": "BookOrbit",
   "app_repo": "bookorbit/bookorbit",
-  "build_suffix": ".3",
-  "last_update": "2026-12-20",
+  "last_update": "2026-12-28",
   "github_beta": false,
   "paused": false,
   "repository": "rezusnet/hassio-addons",
@@ -11,5 +10,5 @@
   "tag_keep_v": false,
   "tag_strategy": "direct",
   "upstream_repo": "bookorbit/bookorbit",
-  "upstream_version": "v3.13.0"
+  "upstream_version": "v3.14.0"
 }

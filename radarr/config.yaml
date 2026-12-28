@@ -82,4 +82,4 @@ schema:
 slug: radarr
 udev: true
 url: https://radarr.video
-version: "7.1.2.11103-ls332"
+version: "7.1.2.11103-ls333"
