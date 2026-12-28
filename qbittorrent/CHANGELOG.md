@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 5.3.2_v2.1.3-ls497 (2026-12-28)
+
+Upstream image rebuild (`5.3.2_v2.1.3-ls496` → `5.3.2_v2.1.3-ls497`) — packaging / base-image refresh, no application changes (qBittorrent **5.3.2**).
+
+
 ## 5.3.2_v2.1.3-ls496 (2026-12-25)
 
 Updated to upstream qBittorrent **5.3.2** (image `5.3.2_v2.1.3-ls496`):
