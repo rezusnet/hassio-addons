@@ -1,6 +1,12 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 3.2.31 (2026-12-29)
+
+- Update to upstream v3.2.31
+- Upstream release notes: https://www.mail-archive.com/search?l=haproxy%40formilux.org&q=%223.2.31%22
+
+
 ## 3.2.29.3 (2026-12-23)
 
 - Runtime HA integration moved into the shared `ha_common.sh` module (`ha::apply_tz`, `ha::env_vars`, `ha::secret`, `ha::require`, `ha::export_options`; option export is loaded from `/run/ha.env` instead of rewriting scripts); the duplicated per-script blocks were removed.

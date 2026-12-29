@@ -1,6 +1,28 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 2.7.0 (2026-12-29)
+
+Updated to upstream OpenCode **2.7.0**:
+
+### Highlights
+
+- **Call OpenCode from Code Mode**: Scripts can now call allowlisted OpenCode API routes with `fetch("opencode:///api/...")`, controlled by the new `opencode_api` permission. ([#76688](https://github.com/anomalyco/opencode/pull/76688), [#76081](https://github.com/anomalyco/opencode/pull/76081), [#77067](https://github.com/anomalyco/opencode/pull/77067), [#77072](https://github.com/anomalyco/opencode/pull/77072))
+- **Web fetching moves into Code Mode**: Replaced the standalone `webfetch` tool with `fetch()` inside Code Mode, still gated by the `webfetch` permission, and enabled `execute` on `explore` by default. ([#75741](https://github.com/anomalyco/opencode/pull/75741), [#75480](https://github.com/anomalyco/opencode/pull/75480), [#77063](https://github.com/anomalyco/opencode/pull/77063))
+- **Subagents and background jobs stay in sync**: Subagents now wait for their background work before reporting, `persistent: true` keeps servers running, and compaction checkpoints retain subagents and active jobs. ([#75744](https://github.com/anomalyco/opencode/pull/75744), [#75467](https://github.com/anomalyco/opencode/pull/75467))
+- **Cleaner Markdown tables on Desktop**: Tables now use balanced column sizing, break out of narrow prose columns with soft edge fades, and reflow live as you resize panes. ([#75195](https://github.com/anomalyco/opencode/pull/75195), [#76767](https://github.com/anomalyco/opencode/pull/76767), [#77029](https://github.com/anomalyco/opencode/pull/77029))
+
+### Upgrade notes
+
+- **Removed `webfetch` tool**: Web fetching now goes through Code Mode `fetch`, still gated by the `webfetch` permission. Built-in `explore` now allows `execute` by default; custom agents that deny `execute` need to allow it to fetch URLs directly. ([#75741](https://github.com/anomalyco/opencode/pull/75741), [#77063](https://github.com/anomalyco/opencode/pull/77063))
+- **New `opencode_api` permission**: `opencode://` requests use `opencode_api` (for example `POST /api/session`) instead of `shell` rules for `opencode api`. The built-in `plan` agent denies `opencode_api` by default, requests targeting other directories check `external_directory`, and saved approvals match the specific route pattern. Add an `opencode_api` rule if you restrict `shell` or run locked-down custom agents. ([#76081](https://github.com/anomalyco/opencode/pull/76081), [#76688](https://github.com/anomalyco/opencode/pull/76688), [#77067](https://github.com/anomalyco/opencode/pull/77067), [#77072](https://github.com/anomalyco/opencode/pull/77072))
+- **Graduated and removed flags**: `subagent_join`, `codemode_shell_timeout`, `opencode_api`, `compaction_jobs`, and `litellm_gateways` are now always on, and `no_project` was replaced by the experimental Desktop Home folder setting. Leftover `experimental.<flag>` entries in config are ignored, so `false` opt-outs no longer apply. ([#75744](https://github.com/anomalyco/opencode/pull/75744), [#75726](https://github.com/anomalyco/opencode/pull/75726), [#75467](https://github.com/anomalyco/opencode/pull/75467), [#75096](https://github.com/anomalyco/opencode/pull/75096), [#75716](https://github.com/anomalyco/opencode/pull/75716))
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)
+
+
 ## 2.6.7.5 (2026-12-23)
 
 - Runtime HA integration moved into the shared `ha_common.sh` module (`ha::apply_tz`, `ha::env_vars`, `ha::secret`, `ha::require`, `ha::export_options`; option export is loaded from `/run/ha.env` instead of rewriting scripts); the duplicated per-script blocks were removed.
