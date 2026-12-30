@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 1.6.3-ls379 (2026-12-30)
+
+Upstream image rebuild (`v1.6.3-ls378` → `v1.6.3-ls379`) — packaging / base-image refresh, no application changes (Bazarr **1.6.3**).
+
+
 ## 1.6.3-ls378.3 (2026-12-23)
 
 - Runtime HA integration moved into the shared `ha_common.sh` module (`ha::apply_tz`, `ha::env_vars`, `ha::secret`, `ha::require`, `ha::export_options`; option export is loaded from `/run/ha.env` instead of rewriting scripts); the duplicated per-script blocks were removed.
