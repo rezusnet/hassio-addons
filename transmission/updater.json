@@ -1,13 +1,12 @@
 {
-  "last_update": "2026-12-23",
+  "last_update": "2026-12-30",
   "paused": false,
   "repository": "rezusnet/hassio-addons",
   "slug": "transmission",
   "source": "github",
   "tag_strategy": "lsio-latest",
   "upstream_repo": "linuxserver/docker-transmission",
-  "upstream_version": "4.1.5-r0-ls377",
+  "upstream_version": "4.1.5-r0-ls378",
   "app_repo": "transmission/transmission",
-  "app_name": "Transmission",
-  "build_suffix": ".3"
+  "app_name": "Transmission"
 }
