@@ -1,6 +1,40 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## RELEASE.2027-01-01T00-00-00Z (2027-01-02)
+
+Updated to upstream MinIO **RELEASE.2027-01-01T00-00-00Z**:
+
+SILO 20270101 fixes conditional object writes and reads, batch expiration and key rotation filters, notification replay, and S3 Select results. The package version is `20270101000000.0.0`. The storage format is unchanged.
+
+> [!WARNING]
+> **Defer this upgrade if you purge delete markers by exact version across sites.** A delayed marker can hide the current object at one site. Pause affected purges, retain version IDs and replication logs, and check both current and historical reads at every site. A rollback may leave the divergence in place. [#217](https://github.com/pgsty/silo/issues/217)
+
+> [!IMPORTANT]
+> **Stop affected batch expiration and key rotation jobs before upgrading.** Compare saved jobs with the original YAML before resuming. Earlier servers could drop an explicit zero size bound or a `kmskey` filter when saving a job. Recreate affected jobs with verified filters. SILO cannot recover omitted values.
+
+### Upgrade and rollback
+
+1. Back up data, configuration, IAM, certificates, the KES backend and key history, notification target IDs and queues. Retain the previous packages. Review lifecycle rules, notification table schemas and replica state.
+2. Verify the release files and stage the same version on every node. Drain writes and pause mirrors at both ends. Stop, upgrade and start all nodes together. Allow for downtime.
+3. Run `silo healthcheck ready` and `silo healthcheck cluster`. Check application access, encrypted writes and reads, current and historical versions, and the first notification after restart. Compare replicas before resuming mirrors.
+4. If access or data changes unexpectedly, stop the rollout. Preserve volumes, queues and keys. Restore the previous verified packages and configuration on all nodes, then repeat the checks. Reconcile missed events and divergent replicas separately.
+
+### Object operations and retention
+
+- Conditional creates on cold, odd-sized erasure sets avoid duplicate writes. Keep the original conditions when retrying a 503. Bulk deletes check each ETag under the write lock. Inspect per-object errors even after HTTP 200.
+- Batch expiration uses the object size reported by HEAD, including for compressed and encrypted multipart uploads. Omit unused bounds. Explicit bounds must be positive signed 64-bit integers and exclude equality. A match on the latest version can remove the entire history. [#546](https://github.com/pgsty/silo/pull/546)
+- Batch rotation matches `kmskey` and legacy `kmskeyid` against the source key. Omit unused filters. Empty or conflicting key IDs are rejected. Both time boundaries are exclusive. [#548](https://github.com/pgsty/silo/pull/548) and [#549](https://github.com/pgsty/silo/pull/549)
+- GET and HEAD handle ETag lists and prioritize a failed `If-Match` over a cache hit. Encrypted ZIP entries use the public ETag for conditional HEAD. Other fixes cover zero-byte objects, ZIP pagination, multipart uploads with gaps, and encrypted POST responses.
+- FTP and SFTP directory removal stays within the directory and its subtree. To upload into a new directory over SFTP, create the directory first.
+
+### Replication, notifications and monitoring
+
+*(…release notes truncated — follow the link below for the full list)*
+
+[Full release notes](https://github.com/pgsty/silo/releases/tag/RELEASE.2027-01-01T00-00-00Z)
+
+
 ## RELEASE.2026-12-26T00-00-00Z (2026-12-26)
 
 Updated to upstream MinIO **RELEASE.2026-12-26T00-00-00Z**:

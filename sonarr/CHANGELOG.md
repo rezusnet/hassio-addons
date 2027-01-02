@@ -1,6 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- Changelog entries mirror upstream release notes verbatim; upstream formatting is intentionally preserved, so style rules are disabled for this file. -->
 
+## 4.0.20.3014-ls12 (2027-01-02)
+
+Upstream image rebuild (`4.0.20.3014-ls11` → `4.0.20.3014-ls12`) — packaging / base-image refresh, no application changes (Sonarr **4.0.20.3014**).
+
+
 ## 4.0.20.3014-ls11 (2026-12-26)
 
 Upstream image rebuild (`4.0.20.3014-ls10` → `4.0.20.3014-ls11`) — packaging / base-image refresh, no application changes (Sonarr **4.0.20.3014**).
