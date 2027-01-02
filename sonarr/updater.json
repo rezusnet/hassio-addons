@@ -1,12 +1,12 @@
 {
-  "last_update": "2026-12-26",
+  "last_update": "2027-01-02",
   "paused": false,
   "repository": "rezusnet/hassio-addons",
   "slug": "sonarr",
   "source": "github",
   "tag_strategy": "lsio-latest",
   "upstream_repo": "linuxserver/docker-sonarr",
-  "upstream_version": "4.0.20.3014-ls11",
+  "upstream_version": "4.0.20.3014-ls12",
   "app_repo": "Sonarr/Sonarr",
   "app_name": "Sonarr"
 }
